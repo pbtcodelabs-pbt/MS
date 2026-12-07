@@ -137,6 +137,16 @@
   }
   .scanimg { width: 100%; max-height: 220px; object-fit: contain; border-radius: 12px; background: #f1f5f9; }
   .ocrlines { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .scanbig { display: block; width: 100%; margin: 6px 0 4px; padding: 12px 10px; border: 0; border-radius: 22px; background: linear-gradient(180deg, #a78bfa, #6d28d9); color: #fff; font: inherit; font-size: 19px; font-weight: 700; line-height: 1.6; box-shadow: 0 5px 0 #4c1d95, 0 8px 16px rgba(0,0,0,.2); cursor: pointer; }
+  .scanbig small { display: block; font-size: 14px; font-weight: 400; opacity: .9; }
+  .scanbig:active { transform: translateY(3px); box-shadow: 0 2px 0 #4c1d95; }
+  .pfrow { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .sres { margin: 8px 0; padding: 6px 8px; border-radius: 14px; background: #f5f3ff; }
+  .sres .sl { font-weight: 700; color: #4c1d95; }
+  .ocrlines button.on { background: linear-gradient(180deg, #34d399, #059669) !important; color: #fff !important; }
+  .pot { font-size: 15px; color: #6d28d9; font-weight: 700; }
+  .pot span { font-family: Arial, sans-serif; }
+  .pot b { background: #ede9fe; border-radius: 999px; padding: 0 8px; font-size: 13px; }
   .ocrlines button {
     border: 1.5px solid var(--main2); background: #f0fdfa; color: var(--ink); border-radius: 12px;
     padding: 4px 12px; font-family: system-ui, sans-serif; font-size: 15px; cursor: pointer; direction: ltr;
@@ -467,10 +477,10 @@
       <button class="menu-btn" onclick="openBox('menuBox')" aria-label="مینو">☰</button>
     </div>
   </div>
-  <div class="sub" style="display:flex;justify-content:space-between;align-items:center">دوائیوں کا مکمل ریکارڈ <span class="badge" id="homeVersionBadge">MS#015</span></div>
+  <div class="sub" style="display:flex;justify-content:space-between;align-items:center">دوائیوں کا مکمل ریکارڈ <span class="badge" id="homeVersionBadge">MS#016</span></div>
   <div class="search">
     <span>🔍</span>
-    <input id="q" type="search" dir="auto" placeholder="دوائی، کمپنی، نام، بیماری یا تاریخ لکھیں…" autocomplete="off" oninput="render()">
+    <input id="q" type="search" dir="auto" placeholder="دوائی، طاقت، نام، بیماری یا تاریخ لکھیں…" autocomplete="off" oninput="render()">
     <button class="clear" id="clearBtn" onclick="clearSearch()">✕</button>
   </div>
   <div class="tabs">
@@ -504,25 +514,20 @@
 <div class="overlay" id="formBox" onclick="if(event.target===this)closeBox('formBox')">
   <div class="sheet">
     <h2 id="formTitle">نئی دوائی</h2>
-    <div class="hint">📷 دبا کر ڈبے کا وہ حصہ اسکین کریں جہاں نام / کمپنی / قیمت لکھی ہو</div>
+    <!-- MS#016 (مالک کا حکم): ایک ہی اسکین — ڈبے / پتے / سیرپ کی ایک تصویر سے نام، طاقت، قسم اور تصویر خود؛ کمپنی کا خانہ اور ہر خانے کے الگ کیمرے ختم -->
+    <button type="button" class="scanbig" onclick="startScan()">📷 دوائی کا ڈبہ / پتہ / سیرپ اسکین کریں<small>نام، طاقت (پوٹینسی) اور تصویر خود لگ جائیں گے</small></button>
 
     <label>دوائی کا نام * <span class="hint">(اردو یا انگلش)</span></label>
-    <div class="frow">
-      <input class="field" id="fName" dir="auto" placeholder="Panadol / پیناڈول">
-      <button class="scan" onclick="startScan('name')" aria-label="اسکین">📷</button>
-    </div>
+    <input class="field" id="fName" dir="auto" placeholder="Panadol / پیناڈول">
+    <input type="hidden" id="fCompany">
 
-    <label>بنانے والی کمپنی <span class="hint">(اردو یا انگلش)</span></label>
-    <div class="frow">
-      <input class="field" id="fCompany" dir="auto" placeholder="GSK / جی ایس کے">
-      <button class="scan" onclick="startScan('company')" aria-label="اسکین">📷</button>
+    <div class="pfrow">
+      <div><label>طاقت (پوٹینسی)</label><input class="field" id="fPot" dir="ltr" placeholder="500 mg"></div>
+      <div><label>قسم</label><select class="field" id="fForm"><option value="">—</option><option>گولی</option><option>کیپسول</option><option>سیرپ</option><option>قطرے</option><option>انجکشن</option><option>کریم / مرہم</option><option>ساشے</option><option>انہیلر</option><option>دیگر</option></select></div>
     </div>
 
     <label>قیمت (روپے)</label>
-    <div class="frow">
-      <input class="field num" id="fPrice" type="number" inputmode="decimal" placeholder="0">
-      <button class="scan" onclick="startScan('price')" aria-label="اسکین">📷</button>
-    </div>
+    <input class="field num" id="fPrice" type="number" inputmode="decimal" placeholder="0">
 
     <label>کس تاریخ کو استعمال ہوئی؟</label>
     <input class="field num" id="fDate" type="date">
@@ -575,10 +580,11 @@
     <img id="scanImg" class="scanimg" alt="">
     <div id="scanStatus" class="hint"></div>
     <div class="bar"><div id="scanBar"></div></div>
-    <div class="hint" id="scanPick" style="display:none;margin-top:6px">درست لفظ پر ٹیپ کریں — خانے میں لگ جائے گا:</div>
-    <div class="ocrlines" id="ocrLines"></div>
+    <div id="scanPick" style="display:none;margin-top:6px"></div>
+    <div class="ocrlines" id="ocrLines" style="display:none"></div>
     <div class="row">
-      <button class="btn save" onclick="document.getElementById('camFile').click()">📷 دوبارہ اسکین</button>
+      <button class="btn save" id="scanOk" onclick="applyScan()" style="display:none">✔ یہ لگا دیں</button>
+      <button class="btn edit" onclick="document.getElementById('camFile').click()">📷 دوبارہ</button>
       <button class="btn cancel" onclick="closeBox('scanBox')">واپس</button>
     </div>
   </div>
@@ -619,7 +625,7 @@
     <input type="file" id="restoreFile" accept=".json,application/json" style="display:none" onchange="restore(this)">
     <input type="file" id="recvFile" accept=".json,application/json" style="display:none" onchange="receiveFile(this)">
     <button id="btnDriveOff" hidden>🔌 ڈرائیو سے الگ کریں</button>
-    <p class="hint" style="text-align:center">ورژن <span class="num">MS#015</span> — ڈیٹا اسی فون میں محفوظ ہے، وقتاً فوقتاً بیک اپ بنا لیں</p>
+    <p class="hint" style="text-align:center">ورژن <span class="num">MS#016</span> — ڈیٹا اسی فون میں محفوظ ہے، وقتاً فوقتاً بیک اپ بنا لیں</p>
   </div>
 </div>
 
@@ -636,7 +642,7 @@
 <div class="toast" id="toast"></div>
 
 <script>
-const APP_VERSION = 'MS#015';
+const APP_VERSION = 'MS#016';
 const KEY = 'medicineShelf.v1';
 const KEY_BAK = 'medicineShelf.v1.bak';
 const OCR_SRC = 'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';
@@ -733,13 +739,13 @@ function visibleList() {
       let score = -1;
       if (n.startsWith(q)) score = 0;
       else if (n.includes(q)) score = 1;
-      else if (norm(m.company).includes(q)) score = 2;
+      else if (norm(m.company).includes(q) || norm(m.potency).includes(q) || norm(m.form).includes(q)) score = 2;
       else if (norm(m.uses).includes(q) || norm(m.note).includes(q)) score = 3;
       else if (norm(m.who).includes(q)) score = 4;
       else if (norm(fmtDate(m.date)).includes(q) || norm(m.date).includes(q)) score = 5;
       else if (words.length > 1) {
         // کئی الفاظ: کسی بھی ترتیب میں، ہر لفظ کسی نہ کسی خانے میں ہو
-        const hay = [m.name, m.company, m.uses, m.note, m.who, fmtDate(m.date)].map(norm).join('|');
+        const hay = [m.name, m.potency, m.form, m.company, m.uses, m.note, m.who, fmtDate(m.date)].map(norm).join('|');
         if (words.every(w => hay.includes(w))) score = 6;
       }
       return { m, score };
@@ -771,7 +777,7 @@ function setTab(t) {
   if (selMode) toggleSelect(false);
   $('tabMeds').classList.toggle('on', t === 'meds');
   $('tabRx').classList.toggle('on', t === 'rx');
-  $('q').placeholder = t === 'rx' ? 'نام، ڈاکٹر، دوائی یا تاریخ لکھیں…' : 'دوائی، کمپنی، نام، بیماری یا تاریخ لکھیں…';
+  $('q').placeholder = t === 'rx' ? 'نام، ڈاکٹر، دوائی یا تاریخ لکھیں…' : 'دوائی، طاقت، نام، بیماری یا تاریخ لکھیں…';
   render();
 }
 function render() {
@@ -803,6 +809,7 @@ function render() {
         ${selMode ? `<div class="check">${selected.has(m.id) ? '✓' : ''}</div>` : ''}
         <div class="nbox">
           <div class="name ${isLatin(m.name) ? 'en' : ''}" dir="auto">${hl(m.name, raw)}</div>
+          ${(m.potency || m.form) ? `<div class="pot"><span dir="ltr">${hl(m.potency || '', raw)}</span>${m.form ? ` <b>${esc(m.form)}</b>` : ''}</div>` : ''}
           ${m.company ? `<div class="company">🏭 <span class="${isLatin(m.company) ? 'en' : ''}" dir="auto">${hl(m.company, raw)}</span></div>` : ''}
         </div>
         ${m.price !== '' && m.price != null ? `<div class="price num">${fmtPrice(m.price)}</div>` : ''}
@@ -844,6 +851,8 @@ function openForm(id) {
   $('formTitle').textContent = id ? 'دوائی تبدیل کریں' : 'نئی دوائی';
   $('fName').value = m.name || '';
   $('fCompany').value = m.company || '';
+  $('fPot').value = m.potency || '';
+  $('fForm').value = m.form || '';
   $('fPrice').value = m.price ?? '';
   $('fWho').value = m.who || '';
   $('fDate').value = m.date || (id ? '' : today());
@@ -870,6 +879,8 @@ async function saveMed() {
   const data = {
     name,
     company: $('fCompany').value.trim(),
+    potency: $('fPot').value.trim(),
+    form: $('fForm').value,
     price: priceVal === '' ? '' : Number(priceVal),
     who: $('fWho').value.trim(),
     date: $('fDate').value,
@@ -1027,8 +1038,7 @@ function loadOCR() {
   });
   return ocrLoading;
 }
-function startScan(field) {
-  scanField = field;
+function startScan() {
   loadOCR().catch(() => {});
   $('camFile').click();
 }
@@ -1036,11 +1046,11 @@ function shrink(file) {
   return new Promise((res, rej) => {
     const img = new Image();
     img.onload = () => {
-      const max = 1600, k = Math.min(1, max / Math.max(img.width, img.height));
+      const max = 1800, k = Math.min(1, max / Math.max(img.width, img.height));
       const c = document.createElement('canvas');
       c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
       const g = c.getContext('2d');
-      g.filter = 'grayscale(1) contrast(1.4)';
+      g.filter = 'grayscale(1) contrast(1.5)';
       g.drawImage(img, 0, 0, c.width, c.height);
       URL.revokeObjectURL(img.src);
       res(c.toDataURL('image/jpeg', .9));
@@ -1049,66 +1059,88 @@ function shrink(file) {
     img.src = URL.createObjectURL(file);
   });
 }
+/* MS#016: ایک تصویر → (1) دوائی کی رنگین تصویر خود محفوظ، (2) سب سے بڑے حروف والا نام، (3) طاقت (mg / ml…)، (4) قسم (سیرپ، گولی…) — پورا صفحہ نہیں، صرف یہ تین */
+let scanRes = null;
+const STOP = /^(tablets?|tabs?|capsules?|caps?|syrup|suspension|injection|drops?|cream|ointment|gel|sachets?|film|coated|each|contains?|composition|usp|bp|ip|ph\.?eur|for|oral|use|only|keep|out|of|reach|children|store|below|dry|place|protect|from|light|batch|b\.?no|mfg|mfd|exp|expiry|date|price|retail|rs|pkr|mrp|reg|no|drug|manufactured|marketed|by|pakistan|ltd|limited|pvt|pharma|pharmaceuticals?|laboratories|labs?|industries|the|and|with|dosage|directions?|see|leaflet|insert|warning|caution|prescription|medicine|sugar|free|flavou?r|orange|strawberry|mint|each\.|ml|mg|mcg|gm?|iu|blister|strips?|pack|x|n|w|v|plus|forte)$/i;
+const FORMS = [[/syrup|suspension|elixir|linctus|\bsusp\b/i, 'سیرپ'], [/capsule|\bcaps?\b/i, 'کیپسول'], [/tablet|\btabs?\b|caplet/i, 'گولی'], [/injection|\binj\b|vial|ampoule|ampule/i, 'انجکشن'], [/drops?\b/i, 'قطرے'], [/cream|ointment|gel\b|lotion/i, 'کریم / مرہم'], [/sachet|granules|powder/i, 'ساشے'], [/inhaler|respules|nebul/i, 'انہیلر']];
+function potencies(text) {
+  const re = /(\d+(?:[.,]\d+)?)\s*(mg|mcg|µg|μg|gm|g|ml|iu|%)\b(?:\s*(?:\/|per)\s*(\d+(?:[.,]\d+)?)?\s*(ml|g|tab))?/gi, out = {};
+  let mm; while ((mm = re.exec(text))) {
+    let v = mm[1].replace(',', '.') + ' ' + mm[2].toLowerCase().replace('μg', 'mcg').replace('µg', 'mcg').replace('gm', 'g');
+    if (mm[4]) v += ' / ' + (mm[3] ? mm[3].replace(',', '.') + ' ' : '') + mm[4].toLowerCase();
+    if (/^0 /.test(v)) continue;
+    out[v] = (out[v] || 0) + 1;
+  }
+  return Object.keys(out).sort((a, b) => out[b] - out[a] || (/\//.test(b) ? 1 : 0) - (/\//.test(a) ? 1 : 0)).slice(0, 4);
+}
+function nameCands(data) {
+  const cands = [];
+  (data.lines || []).forEach(l => {
+    const ws = (l.words || []).filter(w => w.confidence > 45 && /^[A-Za-z][A-Za-z\-+]{2,}$/.test(w.text.replace(/[®™©.,:;()]/g, '')) && !STOP.test(w.text.replace(/[®™©.,:;()]/g, '')));
+    if (!ws.length) return;
+    const h = ws.reduce((s, w) => s + (w.bbox.y1 - w.bbox.y0), 0) / ws.length;
+    const big = ws.filter(w => (w.bbox.y1 - w.bbox.y0) >= h * 0.75).map(w => w.text.replace(/[®™©.,:;()]/g, ''));
+    const txt = tidy(big.slice(0, 3).join(' '));
+    if (txt.length >= 3) cands.push({ t: txt, h: h * (big.length > 3 ? .8 : 1) });
+  });
+  const seen = new Set();
+  return cands.sort((a, b) => b.h - a.h).filter(c => { const k = c.t.toLowerCase(); if (seen.has(k)) return false; seen.add(k); return true; }).slice(0, 5).map(c => c.t);
+}
 async function onScanImage(input) {
   const f = input.files[0];
   input.value = '';
   if (!f) return;
-  const titles = { name: 'دوائی کا نام اسکین', company: 'کمپنی کا نام اسکین', price: 'قیمت اسکین' };
-  $('scanTitle').textContent = titles[scanField];
-  $('ocrLines').innerHTML = ''; $('scanPick').style.display = 'none';
+  scanRes = null;
+  $('scanTitle').textContent = '📷 دوائی اسکین';
+  $('ocrLines').innerHTML = ''; $('scanPick').style.display = 'none'; $('scanOk').style.display = 'none';
   $('scanBar').style.width = '5%';
   $('scanStatus').textContent = 'تصویر پڑھی جا رہی ہے… (پہلی بار انٹرنیٹ ضروری ہے)';
   openBox('scanBox');
+  let photoBlob = null;
+  try { photoBlob = await compressPhoto(f); formPhoto.blob = photoBlob; formPhoto.removed = false; showFormPhoto(); } catch (e) {}
   try {
     const data = await shrink(f);
-    $('scanImg').src = data;
+    $('scanImg').src = photoBlob ? URL.createObjectURL(photoBlob) : data;
     await loadOCR();
     const r = await Tesseract.recognize(data, 'eng', {
       logger: m => { if (m.status === 'recognizing text') $('scanBar').style.width = Math.max(10, m.progress * 100) + '%'; }
     });
     $('scanBar').style.width = '100%';
-    showOcrResult(r.data.text || '');
+    showScanResult(r.data);
   } catch (e) {
-    $('scanStatus').textContent = 'اسکین نہیں ہو سکا — انٹرنیٹ چیک کریں یا دوبارہ کوشش کریں';
+    $('scanStatus').textContent = photoBlob ? '✅ تصویر لگ گئی — لکھائی نہیں پڑھی جا سکی (انٹرنیٹ چیک کریں)، نام خود لکھ دیں' : 'اسکین نہیں ہو سکا — دوبارہ کوشش کریں';
   }
 }
-function showOcrResult(text) {
-  const lines = text.split('\n').map(s => s.replace(/[|_~`^*{}\[\]<>]+/g, ' ').replace(/\s+/g, ' ').trim())
-    .filter(s => /[A-Za-z0-9]{2,}/.test(s));
-  let options = [];
-  if (scanField === 'price') {
-    // قیمت: Rs / MRP / Price کے ساتھ والے نمبر پہلے
-    const pri = [], rest = [];
-    lines.forEach(l => {
-      const nums = (l.match(/\d+(?:[.,]\d{1,2})?/g) || []).map(n => n.replace(',', '.'))
-        .filter(n => Number(n) >= 1 && Number(n) <= 100000);
-      (/(rs|mrp|price|retail|pkr|rupee)/i.test(l) ? pri : rest).push(...nums);
-    });
-    options = [...new Set([...pri, ...rest])].slice(0, 20);
-  } else {
-    const set = new Set();
-    lines.forEach(l => {
-      set.add(l);
-      // ہر لائن کے الگ الفاظ بھی، تاکہ صرف نام چنا جا سکے
-      l.split(' ').filter(w => /[A-Za-z]{3,}/.test(w)).forEach(w => set.add(w.replace(/[^A-Za-z0-9+\-.&]/g, '')));
-    });
-    options = [...set].filter(Boolean).slice(0, 40);
-  }
-  if (!options.length) {
-    $('scanStatus').textContent = 'کچھ نہیں پڑھا جا سکا — ڈبہ قریب اور روشنی میں رکھ کر دوبارہ اسکین کریں';
-    return;
-  }
+function showScanResult(data) {
+  const text = data.text || '';
+  const names = nameCands(data), pots = potencies(text);
+  let form = ''; for (const [re, ur] of FORMS) if (re.test(text)) { form = ur; break; }
+  if (!form && pots.some(p => /ml/.test(p))) form = 'سیرپ';
+  scanRes = { name: names[0] || '', pot: pots[0] || '', form };
+  const chips = (arr, key) => arr.map((v, i) => `<button type="button" class="${i === 0 ? 'on' : ''}" data-k="${key}" data-v="${esc(v)}" dir="auto">${esc(v)}</button>`).join('');
+  let h = '';
+  h += `<div class="sres"><div class="sl">💊 دوائی کا نام</div>${names.length ? `<div class="ocrlines">${chips(names, 'name')}</div>` : '<div class="hint">نام نہیں پڑھا جا سکا — خود لکھ دیں</div>'}</div>`;
+  h += `<div class="sres"><div class="sl">⚖️ طاقت (پوٹینسی)</div>${pots.length ? `<div class="ocrlines">${chips(pots, 'pot')}</div>` : '<div class="hint">طاقت نہیں ملی</div>'}</div>`;
+  h += `<div class="sres"><div class="sl">🧴 قسم</div><div class="ocrlines">${['گولی', 'کیپسول', 'سیرپ', 'قطرے', 'انجکشن', 'کریم / مرہم', 'ساشے', 'انہیلر'].map(v => `<button type="button" class="${v === form ? 'on' : ''}" data-k="form" data-v="${v}">${v}</button>`).join('')}</div></div>`;
+  h += '<div class="hint">✅ تصویر لگ گئی۔ درست چیز پر ٹیپ کریں، پھر «یہ لگا دیں»</div>';
   $('scanStatus').textContent = '';
-  $('scanPick').style.display = 'block';
-  $('ocrLines').innerHTML = options.map((o, i) => `<button data-i="${i}">${esc(o)}</button>`).join('');
-  $('ocrLines').querySelectorAll('button').forEach(b => b.onclick = () => pickOcr(options[b.dataset.i]));
+  $('scanPick').innerHTML = h; $('scanPick').style.display = 'block'; $('scanOk').style.display = '';
+  $('scanPick').querySelectorAll('button[data-k]').forEach(b => b.onclick = () => {
+    const k = b.dataset.k, was = b.classList.contains('on');
+    $('scanPick').querySelectorAll(`button[data-k="${k}"]`).forEach(x => x.classList.remove('on'));
+    if (!was || k !== 'form') b.classList.add('on');
+    scanRes[k] = b.classList.contains('on') ? b.dataset.v : '';
+  });
 }
-function pickOcr(val) {
-  const map = { name: 'fName', company: 'fCompany', price: 'fPrice' };
-  if (scanField !== 'price') val = tidy(val);
-  $(map[scanField]).value = val;
+function applyScan() {
+  if (scanRes) {
+    if (scanRes.name) $('fName').value = scanRes.name;
+    if (scanRes.pot) $('fPot').value = scanRes.pot;
+    if (scanRes.form) $('fForm').value = scanRes.form;
+  }
   closeBox('scanBox');
-  toast('خانے میں لگ گیا ✔');
+  toast('✔ نام، طاقت اور تصویر لگ گئے — علامات خود لکھیں');
+  setTimeout(() => { try { $('fUses').focus(); } catch (e) {} }, 300);
 }
 function tidy(s) {
   s = s.trim();
@@ -1158,11 +1190,11 @@ function b64dec(s) {
   return new TextDecoder().decode(Uint8Array.from(bin, c => c.charCodeAt(0)));
 }
 function packMeds(list) {
-  return list.map(m => ({ n: m.name, c: m.company || '', p: m.price ?? '', w: m.who || '', u: m.uses || '', t: m.note || '', d: m.date || '' }));
+  return list.map(m => ({ n: m.name, o: m.potency || '', f: m.form || '', c: m.company || '', p: m.price ?? '', w: m.who || '', u: m.uses || '', t: m.note || '', d: m.date || '' }));
 }
 function unpackMeds(arr) {
   return arr.filter(x => x && (x.n || x.name)).map(x => ({
-    name: x.n ?? x.name, company: x.c ?? x.company ?? '', price: x.p ?? x.price ?? '',
+    name: x.n ?? x.name, potency: x.o ?? x.potency ?? '', form: x.f ?? x.form ?? '', company: x.c ?? x.company ?? '', price: x.p ?? x.price ?? '',
     who: x.w ?? x.who ?? '', uses: x.u ?? x.uses ?? '', note: x.t ?? x.note ?? '', date: x.d ?? x.date ?? ''
   }));
 }
@@ -1180,6 +1212,8 @@ async function shareMeds(ids, rx) {
   text += '\n';
   list.forEach((m, i) => {
     text += `${i + 1}) *${m.name}*`;
+    if (m.potency) text += ` ${m.potency}`;
+    if (m.form) text += ` (${m.form})`;
     if (m.company) text += ` — ${m.company}`;
     if (m.price !== '' && m.price != null) text += ` — ${fmtPrice(m.price)}`;
     text += '\n';
@@ -1320,6 +1354,6 @@ if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catc
 </script>
 <script src="rx.js"></script>
 <script src="drive.js"></script>
-<script src="https://pbtcodelabs-pbt.github.io/help/widget.js" data-app="MS" data-ver="MS#015" defer></script> <!-- 🆘 MS0511TH014: PBT Help Desk -->
+<script src="https://pbtcodelabs-pbt.github.io/help/widget.js" data-app="MS" data-ver="MS#016" defer></script> <!-- 🆘 MS0511TH014: PBT Help Desk -->
 </body>
 </html>
