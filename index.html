@@ -316,8 +316,17 @@
   .dstatus.ok { background: #dcfce7; color: #166534; }
   .dstatus.warn { background: #ffedd5; color: #9a3412; }
   .dstatus.busy { background: #e0f2fe; color: #075985; }
-  .dchip.ok { background: linear-gradient(180deg, #bbf7d0, #22c55e); }
-  .dchip.warn { background: linear-gradient(180deg, #fed7aa, #f97316); }
+  /* MS#018: گول ڈرائیو آئیکن (مدرسہ ایپ والا) */
+  .dchip { position: relative; width: 38px; height: 38px; min-width: 0; padding: 0 !important; border-radius: 50% !important; border: 2px solid #e53935 !important; background: #fff !important; box-shadow: 0 2px 6px rgba(0,0,0,.25) !important; display: inline-flex; align-items: center; justify-content: center; flex: none; margin-bottom: 14px; }
+  .dchip .dl { width: 21px; height: 19px; }
+  .dchip .lb { position: absolute; top: 100%; left: 50%; transform: translateX(-50%); white-space: nowrap; font: 400 12px/1.5 'NooriKasheeda', 'Noori', serif; color: #fff; margin-top: 1px; }
+  .dchip .bd { position: absolute; top: -3px; right: -3px; width: 14px; height: 14px; border-radius: 50%; font: 900 9px/14px Arial; color: #fff; text-align: center; border: 1.5px solid #fff; }
+  .dchip .bd.ok { background: #188038; } .dchip .bd.no { background: #d93025; }
+  .dchip.warn { border-color: #e53935 !important; }
+  .dchip.warn::before { content: ''; position: absolute; inset: -3px; border-radius: 50%; pointer-events: none; box-shadow: 0 0 6px 3px rgba(229,57,53,.55), 0 0 0 2px rgba(229,57,53,.25); animation: g233glow 3.6s ease-in-out infinite; }
+  .dchip.ok { border-color: #1e9e4a !important; }
+  @keyframes g233glow { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) { .dchip.warn::before { animation: none; opacity: .7; } }
   .dfile {
     display: flex; justify-content: space-between; align-items: center; gap: 8px; width: 100%; margin-top: 10px;
     border: 0; border-radius: 40px; padding: 8px 18px; font: inherit; font-size: 17px; cursor: pointer; text-align: right;
@@ -408,6 +417,23 @@
   }
   .tab.on { background: linear-gradient(180deg, #fff, #fef3c7); color: #9a3412; text-shadow: 0 1px 0 #fff; box-shadow: 0 4px 0 #c2410c, 0 6px 10px rgba(0,0,0,.2); font-weight: 700; }
   .tab:active { transform: translateY(3px); }
+  .tabs .tab { padding: 4px 2px; font-size: 16px; white-space: nowrap; }
+  .scansearch { flex: none; border: 0; border-radius: 12px; background: linear-gradient(180deg, #a78bfa, #6d28d9); color: #fff; font-size: 20px; padding: 2px 10px; margin-inline-start: 6px; cursor: pointer; box-shadow: 0 2px 0 #4c1d95; }
+  /* MS#017: ڈاکٹر / مریض کے ریکارڈ */
+  .reccard { background: linear-gradient(180deg, #fff, #f0f9ff); border-radius: 22px; padding: 10px 14px; margin-bottom: 12px; box-shadow: 0 5px 0 rgba(37,99,235,.18), 0 10px 20px rgba(15,23,42,.08); border-right: 7px solid #2563eb; }
+  .reccard.pt { background: linear-gradient(180deg, #fff, #f0fdf4); border-right-color: #16a34a; box-shadow: 0 5px 0 rgba(22,163,74,.2), 0 10px 20px rgba(15,23,42,.08); }
+  .reccard .rn { font-size: 21px; font-weight: 700; color: #1e40af; }
+  .reccard.pt .rn { color: #166534; }
+  .reccard .rs { font-size: 15px; color: var(--muted); }
+  .reccard .rbtns { display: flex; gap: 8px; margin-top: 6px; flex-wrap: wrap; }
+  .reccard .rbtns .btn { flex: 1; padding: 2px 8px; font-size: 16px; white-space: nowrap; }
+  .sres .conf { font-size: 14px; color: #6d28d9; }
+  .dbhit { background: linear-gradient(180deg, #faf5ff, #ede9fe); border-radius: 16px; padding: 8px 12px; margin-top: 8px; font-size: 16px; line-height: 1.7; }
+  .dbhit b { color: #4c1d95; }
+  .dbhit .en { direction: ltr; unicode-bidi: isolate; }
+  .rxbar { flex-wrap: wrap; }
+  .rxbar .btn { flex: 1 1 40%; }
+  .btn.wa { background: linear-gradient(180deg, #86efac, #16a34a); color: #052e16; }
   .rxchip { display: inline-block; background: linear-gradient(180deg, #fef3c7, #fcd34d); color: #78350f; border-radius: 20px; padding: 0 8px; font-size: 13px; line-height: 1.8; white-space: nowrap; cursor: pointer; box-shadow: 0 2px 0 rgba(0,0,0,.12); }
 
   /* ---------- نسخے ---------- */
@@ -473,19 +499,22 @@
     <h1>💊 میڈیسن شیلف</h1>
     <div style="display:flex;gap:8px;align-items:center">
       <button class="menu-btn" onclick="openHelpDesk()" title="PBT Help Desk"><span class="pbthd-sos" style="display:inline-flex;align-items:center;gap:4px;background:linear-gradient(#fde047,#facc15);color:#111;border-radius:999px;padding:2px 9px;font:800 12px/1.35 Arial,sans-serif;box-shadow:0 2px 0 #ca8a04;white-space:nowrap;vertical-align:middle;direction:ltr"><b style="background:#111;color:#facc15;border-radius:50%;width:15px;height:15px;display:inline-flex;align-items:center;justify-content:center;font-size:11px">?</b>Help Desk</span></button>
-      <button class="menu-btn dchip warn" id="driveChip" onclick="openBox('menuBox')" aria-label="ڈرائیو">⚠️</button>
+      <button class="menu-btn dchip warn" id="driveChip" onclick="openBox('menuBox')" aria-label="ڈرائیو"><svg class="dl" viewBox="0 0 87.3 78" xmlns="http://www.w3.org/2000/svg"><path d="m6.6 66.85 3.85 6.65c.8 1.4 1.95 2.5 3.3 3.3l13.75-23.8h-27.5c0 1.55.4 3.1 1.2 4.5z" fill="#0066da"/><path d="m43.65 25-13.75-23.8c-1.35.8-2.5 1.9-3.3 3.3l-25.4 44a9.06 9.06 0 0 0 -1.2 4.5h27.5z" fill="#00ac47"/><path d="m73.55 76.8c1.35-.8 2.5-1.9 3.3-3.3l1.6-2.75 7.65-13.25c.8-1.4 1.2-2.95 1.2-4.5h-27.502l5.852 11.5z" fill="#ea4335"/><path d="m43.65 25 13.75-23.8c-1.35-.8-2.9-1.2-4.5-1.2h-18.5c-1.6 0-3.15.45-4.5 1.2z" fill="#00832d"/><path d="m59.8 53h-32.3l-13.75 23.8c1.35.8 2.9 1.2 4.5 1.2h50.8c1.6 0 3.15-.45 4.5-1.2z" fill="#2684fc"/><path d="m73.4 26.5-12.7-22c-.8-1.4-1.95-2.5-3.3-3.3l-13.75 23.8 16.15 28h27.45c0-1.55-.4-3.1-1.2-4.5z" fill="#ffba00"/></svg><span class="lb">بیک اپ</span><span class="bd no">؟</span></button>
       <button class="menu-btn" onclick="openBox('menuBox')" aria-label="مینو">☰</button>
     </div>
   </div>
-  <div class="sub" style="display:flex;justify-content:space-between;align-items:center">دوائیوں کا مکمل ریکارڈ <span class="badge" id="homeVersionBadge">MS#016</span></div>
+  <div class="sub" style="display:flex;justify-content:space-between;align-items:center">دوائیوں کا مکمل ریکارڈ <span class="badge" id="homeVersionBadge">MS#018</span></div>
   <div class="search">
     <span>🔍</span>
     <input id="q" type="search" dir="auto" placeholder="دوائی، طاقت، نام، بیماری یا تاریخ لکھیں…" autocomplete="off" oninput="render()">
     <button class="clear" id="clearBtn" onclick="clearSearch()">✕</button>
+    <button class="scansearch" id="scanSearchBtn" onclick="startSearchScan()" aria-label="اسکین کر کے تلاش">📷</button>
   </div>
   <div class="tabs">
     <button class="tab on" id="tabMeds" onclick="setTab('meds')">💊 دوائیاں</button>
     <button class="tab" id="tabRx" onclick="setTab('rx')">📋 نسخے</button>
+    <button class="tab" id="tabDr" onclick="setTab('dr')">👨‍⚕️ ڈاکٹر</button>
+    <button class="tab" id="tabPt" onclick="setTab('pt')">👤 مریض</button>
   </div>
   <div class="cats" id="cats"></div>
 </header>
@@ -499,13 +528,14 @@
   <div id="list"></div>
 </main>
 
-<button class="fab" id="fab" onclick="curTab === 'rx' ? openRxForm() : openForm()" aria-label="نیا">+</button>
+<button class="fab" id="fab" onclick="curTab === 'meds' ? openForm() : openRxForm()" aria-label="نیا">+</button>
 
 <div class="selbar" id="selbar">
   <span id="selCount">0 منتخب</span>
   <div style="display:flex;gap:8px">
     <button class="btn" style="background:#334155;color:#fff" onclick="selectAllVisible()">سب</button>
     <button class="btn share" onclick="shareSelected()">📤 شیئر کریں</button>
+    <button class="btn wa" onclick="msShareSelected()">🖼️ تصویر کے ساتھ</button>
     <button class="btn cancel" onclick="toggleSelect(false)">✕</button>
   </div>
 </div>
@@ -584,6 +614,7 @@
     <div class="ocrlines" id="ocrLines" style="display:none"></div>
     <div class="row">
       <button class="btn save" id="scanOk" onclick="applyScan()" style="display:none">✔ یہ لگا دیں</button>
+      <button class="btn share" id="scanAdd" onclick="scanToForm()" style="display:none">➕ شیلف میں شامل</button>
       <button class="btn edit" onclick="document.getElementById('camFile').click()">📷 دوبارہ</button>
       <button class="btn cancel" onclick="closeBox('scanBox')">واپس</button>
     </div>
@@ -625,7 +656,7 @@
     <input type="file" id="restoreFile" accept=".json,application/json" style="display:none" onchange="restore(this)">
     <input type="file" id="recvFile" accept=".json,application/json" style="display:none" onchange="receiveFile(this)">
     <button id="btnDriveOff" hidden>🔌 ڈرائیو سے الگ کریں</button>
-    <p class="hint" style="text-align:center">ورژن <span class="num">MS#016</span> — ڈیٹا اسی فون میں محفوظ ہے، وقتاً فوقتاً بیک اپ بنا لیں</p>
+    <p class="hint" style="text-align:center">ورژن <span class="num">MS#018</span> — ڈیٹا اسی فون میں محفوظ ہے، وقتاً فوقتاً بیک اپ بنا لیں</p>
   </div>
 </div>
 
@@ -642,7 +673,8 @@
 <div class="toast" id="toast"></div>
 
 <script>
-const APP_VERSION = 'MS#016';
+const APP_VERSION = 'MS#018';
+const UPDATE_NOTE = 'نیا: گول ڈرائیو بیک اپ آئیکن — بیک اپ ہو تو سبز ✓، نہ ہو تو سرخ ✕ (ساتھ MS#017 کی سب خوبیاں)';
 const KEY = 'medicineShelf.v1';
 const KEY_BAK = 'medicineShelf.v1.bak';
 const OCR_SRC = 'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';
@@ -777,10 +809,14 @@ function setTab(t) {
   if (selMode) toggleSelect(false);
   $('tabMeds').classList.toggle('on', t === 'meds');
   $('tabRx').classList.toggle('on', t === 'rx');
-  $('q').placeholder = t === 'rx' ? 'نام، ڈاکٹر، دوائی یا تاریخ لکھیں…' : 'دوائی، طاقت، نام، بیماری یا تاریخ لکھیں…';
+  $('tabDr').classList.toggle('on', t === 'dr');
+  $('tabPt').classList.toggle('on', t === 'pt');
+  $('q').placeholder = t === 'rx' ? 'نام، ڈاکٹر، دوائی یا تاریخ لکھیں…' : t === 'dr' ? 'ڈاکٹر یا کلینک کا نام لکھیں…' : t === 'pt' ? 'مریض کا نام لکھیں…' : 'دوائی، طاقت، نام، بیماری یا تاریخ لکھیں…';
+  $('scanSearchBtn').style.display = t === 'meds' ? '' : 'none';
   render();
 }
 function render() {
+  if ((curTab === 'dr' || curTab === 'pt') && window.renderRec) { $('cats').innerHTML = ''; window.renderRec(curTab); return; }
   if (curTab === 'rx' && window.renderRx) { if (curCat && curCat !== '-' && !rxs.some(r => r.who === curCat)) curCat = ''; renderCats(); window.renderRx(); return; }
   $('selToggle').hidden = false;
   if (curCat && curCat !== '-' && !(curTab === 'rx' ? rxs : meds).some(m => m.who === curCat)) curCat = '';
@@ -820,6 +856,7 @@ function render() {
         <div class="tags">${m.who ? `<span class="who">👤 ${hl(m.who, raw)}</span>` : ''}${m.date ? `<span class="date num">📅 ${fmtDate(m.date)}</span>` : ''}${rxChip(m.id)}</div>
         ${selMode ? '' : `<div class="actions">
           <button class="ibtn share" onclick="shareMeds(['${m.id}'])" aria-label="شیئر">📤</button>
+          <button class="ibtn share" onclick="msShareImage(['${m.id}'])" aria-label="تصویر کے ساتھ شیئر">🖼️</button>
           <button class="ibtn edit" onclick="openForm('${m.id}')" aria-label="تبدیل">✏️</button>
           <button class="ibtn del" onclick="delMed('${m.id}')" aria-label="حذف">🗑️</button>
         </div>`}
@@ -1038,19 +1075,27 @@ function loadOCR() {
   });
   return ocrLoading;
 }
+let scanMode = 'form', scanPhotoBlob = null;
 function startScan() {
+  scanMode = 'form';
   loadOCR().catch(() => {});
   $('camFile').click();
 }
-function shrink(file) {
+// MS#017: تلاش والے خانے کے کیمرے سے — دوائی کا نام، کمپنی، طاقت، قسم اور علامات سامنے
+function startSearchScan() {
+  scanMode = 'search';
+  loadOCR().catch(() => {});
+  $('camFile').click();
+}
+function shrink(file, invert) {
   return new Promise((res, rej) => {
     const img = new Image();
     img.onload = () => {
-      const max = 1800, k = Math.min(1, max / Math.max(img.width, img.height));
+      const max = 2000, k = Math.min(1.5, max / Math.max(img.width, img.height));
       const c = document.createElement('canvas');
       c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
       const g = c.getContext('2d');
-      g.filter = 'grayscale(1) contrast(1.5)';
+      g.filter = invert ? 'grayscale(1) invert(1) contrast(1.6)' : 'grayscale(1) contrast(1.5)';
       g.drawImage(img, 0, 0, c.width, c.height);
       URL.revokeObjectURL(img.src);
       res(c.toDataURL('image/jpeg', .9));
@@ -1086,61 +1131,146 @@ function nameCands(data) {
   const seen = new Set();
   return cands.sort((a, b) => b.h - a.h).filter(c => { const k = c.t.toLowerCase(); if (seen.has(k)) return false; seen.add(k); return true; }).slice(0, 5).map(c => c.t);
 }
+
+// کمپنی کا نام: «Manufactured by …» یا Pharma / Ltd / Laboratories والی لائن
+const COMP_RE = /(pharma|pharmaceuticals?|laborator(?:y|ies)|\blabs?\b|\bltd\b|limited|industries|healthcare|gsk|glaxo|abbott|getz|searle|sami\b|hilton|high\s?noon|martin\s?dow|macter|bosch|ferozsons|sanofi|pfizer|novartis|merck|bayer|reckitt|roche|atco|werrick|platinum|genix|cibex|wilshire|efroze|tabros|nabi\s?qasim|barrett|bryon|continental|pharmedic|zafa|rotex|oscar|surge)/i;
+function companyCands(text) {
+  const out = [], seen = new Set();
+  String(text || '').split(/\n+/).forEach(line => {
+    let l = line.replace(/\b(manufactured|marketed|mfd|mfg|made|distributed|packed)\b\s*(by|in|for)?\s*[:\-]?/ig, ' ').replace(/[^A-Za-z0-9&.,'\- ]+/g, ' ').replace(/\s+/g, ' ').trim();
+    l = l.replace(/^[^A-Za-z]+|[^A-Za-z.)]+$/g, '');
+    if (l.length < 4 || l.length > 48 || !COMP_RE.test(l)) return;
+    if ((l.match(/[A-Za-z]/g) || []).length < l.length * 0.6) return;
+    if (!/[A-Za-z]{4,}/.test(l)) return;
+    l = tidy(l);
+    const k = l.toLowerCase(); if (seen.has(k)) return; seen.add(k); out.push(l);
+  });
+  return out.slice(0, 3);
+}
+// دو بار پڑھنا: عام تصویر اور الٹے رنگ کی (گہرے ڈبے پر سفید لکھائی کے لیے)
+async function runOCR(file, onProg) {
+  const imgs = [await shrink(file, false), await shrink(file, true)];
+  const results = [];
+  let worker = null;
+  try {
+    let pass = 0;
+    worker = await Tesseract.createWorker('eng', 1, { logger: m => { if (m.status === 'recognizing text') onProg((pass + m.progress) / imgs.length); } });
+    try { await worker.setParameters({ tessedit_pageseg_mode: '11' }); } catch (e) {}
+    for (; pass < imgs.length; pass++) {
+      try { const r = await worker.recognize(imgs[pass]); results.push(r.data); } catch (e) {}
+    }
+  } catch (e) {
+    if (!results.length) {
+      const r = await Tesseract.recognize(imgs[0], 'eng', { logger: m => { if (m.status === 'recognizing text') onProg(m.progress); } });
+      results.push(r.data);
+    }
+  } finally { try { worker && await worker.terminate(); } catch (e) {} }
+  if (!results.length) throw new Error('ocr');
+  const names = [], seen = new Set();
+  results.forEach(d => nameCands(d).forEach(n => { const k = n.toLowerCase(); if (!seen.has(k)) { seen.add(k); names.push(n); } }));
+  return { text: results.map(d => d.text || '').join('\n'), names: names.slice(0, 6) };
+}
 async function onScanImage(input) {
   const f = input.files[0];
   input.value = '';
   if (!f) return;
-  scanRes = null;
-  $('scanTitle').textContent = '📷 دوائی اسکین';
-  $('ocrLines').innerHTML = ''; $('scanPick').style.display = 'none'; $('scanOk').style.display = 'none';
+  scanRes = null; scanPhotoBlob = null;
+  const search = scanMode === 'search';
+  $('scanTitle').textContent = search ? '🔎 اسکین سے تلاش' : '📷 دوائی اسکین';
+  $('ocrLines').innerHTML = ''; $('scanPick').style.display = 'none'; $('scanOk').style.display = 'none'; $('scanAdd').style.display = 'none';
   $('scanBar').style.width = '5%';
-  $('scanStatus').textContent = 'تصویر پڑھی جا رہی ہے… (پہلی بار انٹرنیٹ ضروری ہے)';
+  $('scanStatus').textContent = 'تصویر پڑھی جا رہی ہے… (پہلی بار انٹرنیٹ ضروری ہے، دو بار پڑھتا ہے اس لیے تھوڑا انتظار)';
   openBox('scanBox');
   let photoBlob = null;
-  try { photoBlob = await compressPhoto(f); formPhoto.blob = photoBlob; formPhoto.removed = false; showFormPhoto(); } catch (e) {}
   try {
-    const data = await shrink(f);
-    $('scanImg').src = photoBlob ? URL.createObjectURL(photoBlob) : data;
+    photoBlob = await compressPhoto(f); scanPhotoBlob = photoBlob;
+    if (!search) { formPhoto.blob = photoBlob; formPhoto.removed = false; showFormPhoto(); }
+  } catch (e) {}
+  try {
+    $('scanImg').src = photoBlob ? URL.createObjectURL(photoBlob) : '';
     await loadOCR();
-    const r = await Tesseract.recognize(data, 'eng', {
-      logger: m => { if (m.status === 'recognizing text') $('scanBar').style.width = Math.max(10, m.progress * 100) + '%'; }
-    });
+    const res = await runOCR(f, p => { $('scanBar').style.width = Math.max(10, p * 100) + '%'; });
     $('scanBar').style.width = '100%';
-    showScanResult(r.data);
+    showScanResult(res);
   } catch (e) {
-    $('scanStatus').textContent = photoBlob ? '✅ تصویر لگ گئی — لکھائی نہیں پڑھی جا سکی (انٹرنیٹ چیک کریں)، نام خود لکھ دیں' : 'اسکین نہیں ہو سکا — دوبارہ کوشش کریں';
+    $('scanStatus').textContent = photoBlob ? (search ? '✅ تصویر لے لی — لکھائی نہیں پڑھی جا سکی (انٹرنیٹ چیک کریں)، نام خود لکھ کر تلاش کریں' : '✅ تصویر لگ گئی — لکھائی نہیں پڑھی جا سکی (انٹرنیٹ چیک کریں)، نام خود لکھ دیں') : 'اسکین نہیں ہو سکا — دوبارہ کوشش کریں';
+    if (search && photoBlob) $('scanAdd').style.display = '';
   }
 }
-function showScanResult(data) {
-  const text = data.text || '';
-  const names = nameCands(data), pots = potencies(text);
-  let form = ''; for (const [re, ur] of FORMS) if (re.test(text)) { form = ur; break; }
+function showScanResult(res) {
+  const text = res.text || '';
+  const search = scanMode === 'search';
+  const hits = window.MedDB ? MedDB.find(text) : [];
+  const pots = potencies(text);
+  const comps = [...new Set([...hits.map(h => h.company).filter(Boolean).slice(0, 1), ...companyCands(text)])].slice(0, 4);
+  const seen = new Set(), names = [];
+  [...hits.map(h => h.brand), ...res.names].forEach(n => { const k = n.toLowerCase(); if (!seen.has(k)) { seen.add(k); names.push(n); } });
+  const top = hits[0] || null;
+  let form = top && top.form ? top.form : '';
+  if (!form) for (const [re, ur] of FORMS) if (re.test(text)) { form = ur; break; }
   if (!form && pots.some(p => /ml/.test(p))) form = 'سیرپ';
-  scanRes = { name: names[0] || '', pot: pots[0] || '', form };
+  scanRes = { name: names[0] || '', pot: pots[0] || '', form, company: comps[0] || '', uses: top ? top.uses : '', hit: top };
   const chips = (arr, key) => arr.map((v, i) => `<button type="button" class="${i === 0 ? 'on' : ''}" data-k="${key}" data-v="${esc(v)}" dir="auto">${esc(v)}</button>`).join('');
   let h = '';
+  if (top) {
+    h += `<div class="dbhit">🔎 <b class="en">${esc(top.brand)}</b>${top.generic && top.generic !== top.brand ? ` (<span class="en">${esc(top.generic)}</span>)` : ''}${top.company ? ` — 🏭 <span class="en">${esc(top.company)}</span>` : ''}${top.uses ? `<br>علامات: ${esc(top.uses)}` : ''}<br><span class="hint">یہ اندازہ ہے — ڈبے پر لکھی معلومات اور ڈاکٹر کی ہدایت ہی آخری ہے</span></div>`;
+  }
+  const nn = norm(text);
+  const mine = meds.filter(m => norm(m.name).length >= 4 && nn.includes(norm(m.name))).slice(0, 3);
+  if (mine.length) h += `<div class="dbhit">✅ آپ کی شیلف میں پہلے سے ہے: ${mine.map(m => `<b dir="auto">${esc(m.name)}</b>${m.potency ? ' ' + esc(m.potency) : ''}${m.company ? ' — ' + esc(m.company) : ''}`).join('، ')}</div>`;
   h += `<div class="sres"><div class="sl">💊 دوائی کا نام</div>${names.length ? `<div class="ocrlines">${chips(names, 'name')}</div>` : '<div class="hint">نام نہیں پڑھا جا سکا — خود لکھ دیں</div>'}</div>`;
+  h += `<div class="sres"><div class="sl">🏭 کمپنی</div>${comps.length ? `<div class="ocrlines">${chips(comps, 'company')}</div>` : '<div class="hint">کمپنی نہیں ملی</div>'}</div>`;
   h += `<div class="sres"><div class="sl">⚖️ طاقت (پوٹینسی)</div>${pots.length ? `<div class="ocrlines">${chips(pots, 'pot')}</div>` : '<div class="hint">طاقت نہیں ملی</div>'}</div>`;
   h += `<div class="sres"><div class="sl">🧴 قسم</div><div class="ocrlines">${['گولی', 'کیپسول', 'سیرپ', 'قطرے', 'انجکشن', 'کریم / مرہم', 'ساشے', 'انہیلر'].map(v => `<button type="button" class="${v === form ? 'on' : ''}" data-k="form" data-v="${v}">${v}</button>`).join('')}</div></div>`;
-  h += '<div class="hint">✅ تصویر لگ گئی۔ درست چیز پر ٹیپ کریں، پھر «یہ لگا دیں»</div>';
+  h += search ? '<div class="hint">درست چیز پر ٹیپ کریں۔ «تلاش کریں» سے شیلف میں ڈھونڈیں، یا «شیلف میں شامل» سے نئی دوائی بنا لیں</div>' : '<div class="hint">✅ تصویر لگ گئی۔ درست چیز پر ٹیپ کریں، پھر «یہ لگا دیں»</div>';
   $('scanStatus').textContent = '';
-  $('scanPick').innerHTML = h; $('scanPick').style.display = 'block'; $('scanOk').style.display = '';
+  $('scanPick').innerHTML = h; $('scanPick').style.display = 'block';
+  $('scanOk').textContent = search ? '🔎 تلاش کریں' : '✔ یہ لگا دیں';
+  $('scanOk').style.display = '';
+  $('scanAdd').style.display = search ? '' : 'none';
   $('scanPick').querySelectorAll('button[data-k]').forEach(b => b.onclick = () => {
     const k = b.dataset.k, was = b.classList.contains('on');
     $('scanPick').querySelectorAll(`button[data-k="${k}"]`).forEach(x => x.classList.remove('on'));
     if (!was || k !== 'form') b.classList.add('on');
     scanRes[k] = b.classList.contains('on') ? b.dataset.v : '';
+    if (k === 'name') {
+      const hh = hits.find(x => x.brand.toLowerCase() === (scanRes.name || '').toLowerCase());
+      scanRes.hit = hh || null; scanRes.uses = hh ? hh.uses : '';
+    }
   });
 }
 function applyScan() {
-  if (scanRes) {
-    if (scanRes.name) $('fName').value = scanRes.name;
-    if (scanRes.pot) $('fPot').value = scanRes.pot;
-    if (scanRes.form) $('fForm').value = scanRes.form;
+  const r = scanRes || {};
+  if (scanMode === 'search') {
+    closeBox('scanBox');
+    const q = r.name || r.company || r.pot || '';
+    if (!q) { toast('نام نہیں ملا — خود لکھ کر تلاش کریں'); return; }
+    $('q').value = q;
+    curCat = '';
+    if (curTab !== 'meds') setTab('meds'); else render();
+    toast(`🔎 تلاش: ${q}`);
+    return;
   }
+  if (r.name) $('fName').value = r.name;
+  if (r.pot) $('fPot').value = r.pot;
+  if (r.form) $('fForm').value = r.form;
+  if (r.company) $('fCompany').value = r.company;
+  if (r.uses && !$('fUses').value.trim()) $('fUses').value = r.uses;
   closeBox('scanBox');
-  toast('✔ نام، طاقت اور تصویر لگ گئے — علامات خود لکھیں');
+  toast(r.uses ? '✔ نام، کمپنی، طاقت، علامات اور تصویر لگ گئے — ڈبے سے ایک بار چیک کر لیں' : '✔ نام، کمپنی، طاقت اور تصویر لگ گئے — علامات خود لکھیں');
   setTimeout(() => { try { $('fUses').focus(); } catch (e) {} }, 300);
+}
+// اسکین سے سیدھا نئی دوائی بنانا (تلاش والے اسکین کے بعد)
+function scanToForm() {
+  const r = scanRes || {};
+  closeBox('scanBox');
+  openForm();
+  if (r.name) $('fName').value = r.name;
+  if (r.pot) $('fPot').value = r.pot;
+  if (r.form) $('fForm').value = r.form;
+  if (r.company) $('fCompany').value = r.company;
+  if (r.uses) $('fUses').value = r.uses;
+  if (scanPhotoBlob) { formPhoto = { id: null, blob: scanPhotoBlob, removed: false }; showFormPhoto(); }
 }
 function tidy(s) {
   s = s.trim();
@@ -1170,6 +1300,10 @@ function updateSelBar() {
 function shareSelected() {
   if (!selected.size) { toast('پہلے دوائیاں منتخب کریں'); return; }
   shareMeds([...selected]);
+}
+function msShareSelected() {
+  if (!selected.size) { toast('پہلے دوائیاں منتخب کریں'); return; }
+  msShareImage([...selected]);
 }
 function shareAll() {
   closeBox('menuBox');
@@ -1353,7 +1487,8 @@ if (navigator.storage && navigator.storage.persist) navigator.storage.persist().
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 </script>
 <script src="rx.js"></script>
+<script src="meddb.js"></script>
 <script src="drive.js"></script>
-<script src="https://pbtcodelabs-pbt.github.io/help/widget.js" data-app="MS" data-ver="MS#016" defer></script> <!-- 🆘 MS0511TH014: PBT Help Desk -->
+<script src="https://pbtcodelabs-pbt.github.io/help/widget.js" data-app="MS" data-ver="MS#018" defer></script> <!-- 🆘 MS0511TH014: PBT Help Desk -->
 </body>
 </html>

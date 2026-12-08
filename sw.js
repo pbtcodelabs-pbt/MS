@@ -1,5 +1,5 @@
-const CACHE_NAME = 'medicine-shelf-MS#016';
-const FILES = ['./', './index.html', './manifest.json', './icon.svg', './icon-192.png', './icon-512.png', './drive.js', './rx.js',
+const CACHE_NAME = 'medicine-shelf-MS#018';
+const FILES = ['./', './index.html', './manifest.json', './icon.svg', './icon-192.png', './icon-512.png', './drive.js', './rx.js', './meddb.js',
   './fonts/JameelNooriNastaleeq.woff2', './fonts/JameelNooriNastaleeqKasheeda.woff2'];
 
 self.addEventListener('install', e => {
