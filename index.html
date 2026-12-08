@@ -316,7 +316,7 @@
   .dstatus.ok { background: #dcfce7; color: #166534; }
   .dstatus.warn { background: #ffedd5; color: #9a3412; }
   .dstatus.busy { background: #e0f2fe; color: #075985; }
-  /* MS#018: گول ڈرائیو آئیکن (مدرسہ ایپ والا) */
+  /* MS#019: گول ڈرائیو آئیکن (مدرسہ ایپ والا) */
   .dchip { position: relative; width: 38px; height: 38px; min-width: 0; padding: 0 !important; border-radius: 50% !important; border: 2px solid #e53935 !important; background: #fff !important; box-shadow: 0 2px 6px rgba(0,0,0,.25) !important; display: inline-flex; align-items: center; justify-content: center; flex: none; margin-bottom: 14px; }
   .dchip .dl { width: 21px; height: 19px; }
   .dchip .lb { position: absolute; top: 100%; left: 50%; transform: translateX(-50%); white-space: nowrap; font: 400 12px/1.5 'NooriKasheeda', 'Noori', serif; color: #fff; margin-top: 1px; }
@@ -490,6 +490,14 @@
   .rpick { margin-top: 10px; background: rgba(255,255,255,.8); border-radius: 20px; padding: 10px; max-height: 320px; overflow-y: auto; }
   .rpick[hidden] { display: none; }
   .pkrow { display: flex; align-items: center; gap: 8px; padding: 6px 4px; border-bottom: 1px solid #e2e8f0; font-size: 16px; color: #0f172a; margin: 0; font-weight: normal; text-shadow: none; }
+  /* MS#019 (#624): اوپر کے تینوں بٹن (Help Desk، ڈرائیو، مینو) ایک لائن میں، ایک جیسی اونچائی/سائز، ایک جیسا فاصلہ */
+  .hdrBtns { display: flex; flex-direction: row; flex-wrap: nowrap; align-items: center; justify-content: center; gap: 12px; margin-bottom: 14px; }
+  .hdrBtns > .menu-btn { box-sizing: border-box; height: 42px; min-width: 42px; margin: 0 !important; padding: 0 !important; display: inline-flex; align-items: center; justify-content: center; flex: none; line-height: 1; vertical-align: middle; }
+  .hdrBtns > .menu-btn:last-child { width: 42px; border-radius: 50%; font-size: 22px; }
+  .hdrBtns > .dchip { width: 42px; border-radius: 50% !important; }
+  .hdrBtns > .dchip .dl { width: 23px; height: 21px; }
+  .hdrBtns > .menu-btn:first-child { background: none !important; box-shadow: none !important; border-radius: 999px; }
+  .hdrBtns .pbthd-sos { box-sizing: border-box; height: 42px; padding: 0 14px !important; font-size: 14px !important; border-radius: 999px !important; }
 </style>
 </head>
 <body>
@@ -497,13 +505,13 @@
 <header>
   <div class="top">
     <h1>💊 میڈیسن شیلف</h1>
-    <div style="display:flex;gap:8px;align-items:center">
+    <div class="hdrBtns">
       <button class="menu-btn" onclick="openHelpDesk()" title="PBT Help Desk"><span class="pbthd-sos" style="display:inline-flex;align-items:center;gap:4px;background:linear-gradient(#fde047,#facc15);color:#111;border-radius:999px;padding:2px 9px;font:800 12px/1.35 Arial,sans-serif;box-shadow:0 2px 0 #ca8a04;white-space:nowrap;vertical-align:middle;direction:ltr"><b style="background:#111;color:#facc15;border-radius:50%;width:15px;height:15px;display:inline-flex;align-items:center;justify-content:center;font-size:11px">?</b>Help Desk</span></button>
       <button class="menu-btn dchip warn" id="driveChip" onclick="openBox('menuBox')" aria-label="ڈرائیو"><svg class="dl" viewBox="0 0 87.3 78" xmlns="http://www.w3.org/2000/svg"><path d="m6.6 66.85 3.85 6.65c.8 1.4 1.95 2.5 3.3 3.3l13.75-23.8h-27.5c0 1.55.4 3.1 1.2 4.5z" fill="#0066da"/><path d="m43.65 25-13.75-23.8c-1.35.8-2.5 1.9-3.3 3.3l-25.4 44a9.06 9.06 0 0 0 -1.2 4.5h27.5z" fill="#00ac47"/><path d="m73.55 76.8c1.35-.8 2.5-1.9 3.3-3.3l1.6-2.75 7.65-13.25c.8-1.4 1.2-2.95 1.2-4.5h-27.502l5.852 11.5z" fill="#ea4335"/><path d="m43.65 25 13.75-23.8c-1.35-.8-2.9-1.2-4.5-1.2h-18.5c-1.6 0-3.15.45-4.5 1.2z" fill="#00832d"/><path d="m59.8 53h-32.3l-13.75 23.8c1.35.8 2.9 1.2 4.5 1.2h50.8c1.6 0 3.15-.45 4.5-1.2z" fill="#2684fc"/><path d="m73.4 26.5-12.7-22c-.8-1.4-1.95-2.5-3.3-3.3l-13.75 23.8 16.15 28h27.45c0-1.55-.4-3.1-1.2-4.5z" fill="#ffba00"/></svg><span class="lb">بیک اپ</span><span class="bd no">؟</span></button>
       <button class="menu-btn" onclick="openBox('menuBox')" aria-label="مینو">☰</button>
     </div>
   </div>
-  <div class="sub" style="display:flex;justify-content:space-between;align-items:center">دوائیوں کا مکمل ریکارڈ <span class="badge" id="homeVersionBadge">MS#018</span></div>
+  <div class="sub" style="display:flex;justify-content:space-between;align-items:center">دوائیوں کا مکمل ریکارڈ <span class="badge" id="homeVersionBadge">MS#019</span></div>
   <div class="search">
     <span>🔍</span>
     <input id="q" type="search" dir="auto" placeholder="دوائی، طاقت، نام، بیماری یا تاریخ لکھیں…" autocomplete="off" oninput="render()">
@@ -656,7 +664,7 @@
     <input type="file" id="restoreFile" accept=".json,application/json" style="display:none" onchange="restore(this)">
     <input type="file" id="recvFile" accept=".json,application/json" style="display:none" onchange="receiveFile(this)">
     <button id="btnDriveOff" hidden>🔌 ڈرائیو سے الگ کریں</button>
-    <p class="hint" style="text-align:center">ورژن <span class="num">MS#018</span> — ڈیٹا اسی فون میں محفوظ ہے، وقتاً فوقتاً بیک اپ بنا لیں</p>
+    <p class="hint" style="text-align:center">ورژن <span class="num">MS#019</span> — ڈیٹا اسی فون میں محفوظ ہے، وقتاً فوقتاً بیک اپ بنا لیں</p>
   </div>
 </div>
 
@@ -673,8 +681,8 @@
 <div class="toast" id="toast"></div>
 
 <script>
-const APP_VERSION = 'MS#018';
-const UPDATE_NOTE = 'نیا: گول ڈرائیو بیک اپ آئیکن — بیک اپ ہو تو سبز ✓، نہ ہو تو سرخ ✕ (ساتھ MS#017 کی سب خوبیاں)';
+const APP_VERSION = 'MS#019';
+const UPDATE_NOTE = 'اوپر کے تینوں بٹن (Help Desk، ڈرائیو، مینو) ایک لائن میں، ایک سائز اور برابر فاصلے پر';
 const KEY = 'medicineShelf.v1';
 const KEY_BAK = 'medicineShelf.v1.bak';
 const OCR_SRC = 'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';
@@ -1489,6 +1497,6 @@ if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catc
 <script src="rx.js"></script>
 <script src="meddb.js"></script>
 <script src="drive.js"></script>
-<script src="https://pbtcodelabs-pbt.github.io/help/widget.js" data-app="MS" data-ver="MS#018" defer></script> <!-- 🆘 MS0511TH014: PBT Help Desk -->
+<script src="https://pbtcodelabs-pbt.github.io/help/widget.js" data-app="MS" data-ver="MS#019" defer></script> <!-- 🆘 MS0511TH014: PBT Help Desk -->
 </body>
 </html>

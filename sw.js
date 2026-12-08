@@ -1,4 +1,4 @@
-const CACHE_NAME = 'medicine-shelf-MS#018';
+const CACHE_NAME = 'medicine-shelf-MS#019';
 const FILES = ['./', './index.html', './manifest.json', './icon.svg', './icon-192.png', './icon-512.png', './drive.js', './rx.js', './meddb.js',
   './fonts/JameelNooriNastaleeq.woff2', './fonts/JameelNooriNastaleeqKasheeda.woff2'];
 
