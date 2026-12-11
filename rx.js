@@ -26,72 +26,140 @@
 </div>
 
 <div class="overlay rxpgov" id="rxFormBox" style="z-index:18">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+    <symbol id="rx-back" viewBox="0 0 24 24"><path d="M20 12H5m6-6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="rx-dots" viewBox="0 0 24 24"><circle cx="12" cy="4.5" r="2.3" fill="currentColor"/><circle cx="12" cy="12" r="2.3" fill="currentColor"/><circle cx="12" cy="19.5" r="2.3" fill="currentColor"/></symbol>
+    <symbol id="rx-cam" viewBox="0 0 24 24"><path d="M3.5 8.2A2.2 2.2 0 0 1 5.7 6h1.6l1.3-2h6.8l1.3 2h1.6a2.2 2.2 0 0 1 2.2 2.2v9.6a2.2 2.2 0 0 1-2.2 2.2H5.7a2.2 2.2 0 0 1-2.2-2.2z" fill="currentColor"/><circle cx="12" cy="13" r="4.2" fill="var(--lens,#4c1d95)"/><circle cx="12" cy="13" r="2.5" fill="currentColor" opacity=".92"/></symbol>
+    <symbol id="rx-bolt" viewBox="0 0 24 24"><path d="M13.5 2 5 13.5h5.5L9.5 22 19 9.5h-5.8z" fill="currentColor"/></symbol>
+    <symbol id="rx-zoomp" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="m15.5 15.5 5.5 5.5" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/><path d="M10.5 7.8v5.4M7.8 10.5h5.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="rx-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="m15.5 15.5 5.5 5.5" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></symbol>
+    <symbol id="rx-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.6" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+    <symbol id="rx-crop" viewBox="0 0 24 24"><path d="M6.5 2v14.5A1.5 1.5 0 0 0 8 18h14M2 6.5h14.5A1.5 1.5 0 0 1 18 8v14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="rx-cal" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="17" rx="3" fill="currentColor"/><rect x="7" y="2" width="2.4" height="5" rx="1.2" fill="currentColor" stroke="#fff" stroke-width=".8"/><rect x="14.6" y="2" width="2.4" height="5" rx="1.2" fill="currentColor" stroke="#fff" stroke-width=".8"/><g fill="#fff"><rect x="6" y="10.5" width="3" height="2.6" rx=".6"/><rect x="10.5" y="10.5" width="3" height="2.6" rx=".6"/><rect x="15" y="10.5" width="3" height="2.6" rx=".6"/><rect x="6" y="15" width="3" height="2.6" rx=".6"/><rect x="10.5" y="15" width="3" height="2.6" rx=".6"/><rect x="15" y="15" width="3" height="2.6" rx=".6"/></g></symbol>
+    <symbol id="rx-clip" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="18" rx="3" fill="currentColor"/><rect x="8.5" y="2" width="7" height="4" rx="1.6" fill="currentColor" stroke="#fff" stroke-width="1"/><circle cx="12" cy="11.5" r="2.6" fill="#fff"/><path d="M7.5 19c.4-3 2.2-4.2 4.5-4.2s4.1 1.2 4.5 4.2z" fill="#fff"/></symbol>
+    <symbol id="rx-note" viewBox="0 0 26 24"><rect x="2" y="4.5" width="14" height="17.5" rx="2.6" fill="currentColor"/><path d="M6 2.5v3.5M9 2.5v3.5M12 2.5v3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M5.5 10h7M5.5 14h5M5.5 18h3" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/><path d="m15.5 15.5 5.4-8.4 2.3 1.5-5.4 8.4-3.1 1z" fill="currentColor" stroke="#fff" stroke-width=".8"/></symbol>
+    <symbol id="rx-check" viewBox="0 0 24 24"><path d="m5 12.5 4.6 4.6L19 7.5" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="rx-plus" viewBox="0 0 24 24"><path d="M12 4.5v15M4.5 12h15" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></symbol>
+    <symbol id="rx-trash" viewBox="0 0 24 24"><path d="M4 7h16M9.5 7V4.5h5V7M6 7l1 13h10l1-13M10 11v6M14 11v6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="rx-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="currentColor"/><circle cx="12" cy="7" r="1.7" fill="#fff"/><path d="M12 10.5v7" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></symbol>
+    <symbol id="rx-chev" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="rx-globe" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M2.5 12h19M4 7h16M4 17h16"/></g></symbol>
+    <symbol id="rx-print" viewBox="0 0 24 24"><path d="M7 8V3.5h10V8" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><rect x="2.5" y="8" width="19" height="9" rx="2.4" fill="currentColor"/><rect x="7" y="13.5" width="10" height="7" rx="1" fill="#fff" stroke="currentColor" stroke-width="1.8"/></symbol>
+    <symbol id="rx-save" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h10.5L21 7.5V19a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z" fill="currentColor"/><rect x="7" y="3" width="8" height="5.5" rx=".8" fill="#fff" opacity=".95"/><rect x="7.5" y="13" width="9" height="8" rx="1" fill="#fff" opacity=".95"/></symbol>
+    <symbol id="rx-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3" fill="currentColor"/><circle cx="6" cy="12" r="3" fill="currentColor"/><circle cx="18" cy="19" r="3" fill="currentColor"/><path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="rx-pen" viewBox="0 0 24 24"><path d="m4 20 1-4.5L16.5 4a2 2 0 0 1 2.8 0l.7.7a2 2 0 0 1 0 2.8L8.5 19z" fill="currentColor"/></symbol>
+  </defs></svg>
+
   <div class="rxpage">
     <div class="rxphead">
-      <span class="rxpico">🩺</span>
-      <div class="rxptitle"><h2 id="rxFormTitle">ڈاکٹر کا نسخہ</h2><div class="rxpmode" id="rxFormMode">نیا نسخہ</div></div>
-      <button type="button" class="rxpback" onclick="closeBox('rxFormBox')" aria-label="واپس">←</button>
+      <button type="button" class="rxpdots" onclick="rxSoon('مینو')" aria-label="مینو"><svg class="i"><use href="#rx-dots"/></svg></button>
+      <div class="rxptitle">
+        <h2 id="rxFormTitle">ڈاکٹر کا نسخہ</h2>
+        <svg class="st" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="#22d3ee" stroke-width="5" stroke-linecap="round"><path d="M14 8v18a15 15 0 0 0 30 0V8"/><path d="M29 41v6a11 11 0 0 0 22 0v-4"/></g><circle cx="14" cy="7" r="3.5" fill="#22d3ee"/><circle cx="44" cy="7" r="3.5" fill="#22d3ee"/><circle cx="51" cy="37" r="7" fill="#7dd3fc" stroke="#22d3ee" stroke-width="3"/></svg>
+        <div id="rxFormMode" hidden></div>
+      </div>
+      <button type="button" class="rxpback" onclick="closeBox('rxFormBox')" aria-label="واپس"><svg class="i"><use href="#rx-back"/></svg></button>
     </div>
+
     <div class="rxpbody" id="rxFormBody">
-      <div class="rxpc">
-        <div class="rxpph">
-          <div class="rxphbox" id="rxPhBox" onclick="$('rxPhCam').click()"><span>📷<br>تصویر</span></div>
-          <div class="rxphtxt">
-            <b>نسخے کی تصویر لیں</b>
-            <div class="hint">کیمرے سے پورا نسخہ اسکین کریں</div>
-            <div class="rxphbtns">
-              <button type="button" class="btn save" onclick="$('rxPhCam').click()">📷 تصویر لیں</button>
-              <button type="button" class="btn edit" onclick="$('rxPhGal').click()">🖼️ گیلری</button>
-              <button type="button" class="btn del" id="rxPhDel" onclick="rxPhotoRemove()" hidden>🗑️ ہٹائیں</button>
-            </div>
+      <!-- ۱) نسخے کی تصویر -->
+      <section class="rxscan">
+        <button type="button" class="rxcambig" onclick="$('rxPhCam').click()"><svg class="i"><use href="#rx-cam"/></svg><span>تصویر لیں</span></button>
+        <div class="rxscmid">
+          <b>نسخے کی تصویر لیں</b>
+          <div class="sb">کیمرے سے پورا نسخہ اسکین کریں</div>
+          <div class="rxtools">
+            <button type="button" class="rxtool" onclick="rxSoon('کراپ')"><svg class="i"><use href="#rx-crop"/></svg><span>کراپ</span></button>
+            <button type="button" class="rxtool" onclick="rxZoomView()"><svg class="i"><use href="#rx-search"/></svg><span>زوم</span></button>
+            <button type="button" class="rxtool sun" onclick="rxSoon('روشنی (لائٹ)')"><svg class="i"><use href="#rx-sun"/></svg><span>روشنی<br>(لائٹ)</span></button>
           </div>
+        </div>
+        <div class="rxvf">
+          <div class="vfimg" id="rxPhBox" onclick="rxThumbTap()"></div>
+          <i class="vb tl"></i><i class="vb tr"></i><i class="vb bl"></i><i class="vb br"></i>
+          <button type="button" class="vfflash" onclick="rxSoon('فلیش')" aria-label="فلیش"><svg class="i"><use href="#rx-bolt"/></svg></button>
+          <button type="button" class="vfzoom" onclick="rxZoomView()" aria-label="زوم"><svg class="i"><use href="#rx-zoomp"/></svg></button>
+          <button type="button" class="vfdel" id="rxPhDel" onclick="rxPhotoRemove()" aria-label="تصویر ہٹائیں" hidden>×</button>
+          <button type="button" class="vfpill" onclick="$('rxPhGal').click()"><span>تصویر لیں</span><svg class="i"><use href="#rx-cam"/></svg></button>
         </div>
         <input type="file" id="rxPhCam" accept="image/*" capture="environment" style="display:none" onchange="rxPhotoPick(this)">
         <input type="file" id="rxPhGal" accept="image/*" style="display:none" onchange="rxPhotoPick(this)">
-      </div>
+      </section>
 
-      <div class="rxpc">
-        <label>کس کا نسخہ ہے؟</label>
-        <input class="field" id="rWho" dir="auto" list="whoList" placeholder="مثلاً عبدالحفیظ" onchange="rxWhoChanged()">
-        <div class="rxg2">
-          <div><label>ڈاکٹر کا نام</label><input class="field" id="rDoctor" dir="auto" list="doctorList" placeholder="مثلاً ڈاکٹر احمد" onchange="rxDoctorChanged()"><datalist id="doctorList"></datalist></div>
-          <div><label>تاریخ</label><input class="field num" id="rDate" type="date"></div>
+      <!-- ۲) تاریخ، ڈاکٹر، مریض -->
+      <section class="rxinfo">
+        <div class="rxcols">
+          <div class="rxcol dt">
+            <div class="rxch"><span>تاریخ:</span><svg class="i"><use href="#rx-cal"/></svg></div>
+            <div class="rxpill"><svg class="i"><use href="#rx-cal"/></svg><input id="rDate" type="date"></div>
+          </div>
+          <div class="rxcol dr">
+            <div class="rxch"><span>ڈاکٹر کا نام:</span><svg class="i"><use href="#rx-clip"/></svg></div>
+            <div class="rxpill"><input id="rDoctor" dir="auto" list="doctorList" placeholder="ڈاکٹر احمد" onchange="rxDoctorChanged()"><datalist id="doctorList"></datalist></div>
+          </div>
+          <div class="rxcol pt">
+            <div class="cm">
+              <div class="rxch"><span>مریض کا نام:</span></div>
+              <div class="rxpill"><input id="rWho" dir="auto" list="whoList" placeholder="مثلاً عبدالحفیظ" onchange="rxWhoChanged()"></div>
+            </div>
+            <div class="rxavatar">
+              <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="50" fill="#dbe9ff"/><path d="M10 100c2-24 17-32 40-32s38 8 40 32z" fill="#2f7cf6"/><rect x="41" y="56" width="18" height="18" rx="6" fill="#e9a97a"/><ellipse cx="31" cy="45" rx="3.5" ry="5" fill="#eaa77a"/><ellipse cx="69" cy="45" rx="3.5" ry="5" fill="#eaa77a"/><ellipse cx="50" cy="43" rx="19" ry="22" fill="#f4bf94"/><path d="M30 42c-3-19 9-28 21-26 13 0 21 9 19 26-3-8-8-12-14-12-8 3-18 1-26 12z" fill="#1f1b2e"/><circle cx="43" cy="45" r="2" fill="#2a2a2a"/><circle cx="57" cy="45" r="2" fill="#2a2a2a"/><path d="M44 54c4 3 8 3 12 0" stroke="#a5532f" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+              <button type="button" class="pen" onclick="$('rWho').focus()" aria-label="نام لکھیں"><svg class="i"><use href="#rx-pen"/></svg></button>
+            </div>
+          </div>
         </div>
-        <div class="rxg2">
-          <div><label>عمر</label><input class="field num" id="rAge" inputmode="numeric" dir="ltr" placeholder="35"></div>
-          <div><label>جنس</label><select class="field" id="rSex"><option value="">—</option><option>مرد</option><option>عورت</option><option>بچہ</option></select></div>
-        </div>
-        <label>کلینک / اسپتال <span class="hint">(اختیاری)</span></label>
-        <input class="field" id="rClinic" dir="auto" list="clinicList" placeholder="مثلاً الاحمد میڈیکل سنٹر"><datalist id="clinicList"></datalist>
-      </div>
+      </section>
 
-      <div class="rxpc">
-        <div class="rxmh"><b>💊 اس نسخے کی دوائیاں</b></div>
+      <!-- ۳) آن لائن چیک -->
+      <section class="rxweb">
+        <div class="b"><button type="button" class="rxwebbtn" onclick="rxOnlineCheck()"><svg class="i"><use href="#rx-globe"/></svg><span>چیک کریں</span></button></div>
+        <div class="a">
+          <div class="tx"><b>آن لائن چیک کریں</b><div class="sb">اس دوائی کے بارے میں معلومات حاصل کریں</div></div>
+          <svg viewBox="0 0 138 104" aria-hidden="true"><g fill="none" stroke="#2f6df0" stroke-width="5"><circle cx="58" cy="50" r="38"/><ellipse cx="58" cy="50" rx="15" ry="38"/><path d="M20 50h76M26 30h64M26 70h64"/></g><circle cx="98" cy="68" r="19" fill="#eaf1ff" fill-opacity=".85" stroke="#1d4ed8" stroke-width="6"/><path d="m112 82 18 18" stroke="#1d4ed8" stroke-width="9" stroke-linecap="round"/></svg>
+        </div>
+      </section>
+
+      <!-- ۴) دوائیں -->
+      <section class="rxmeds">
+        <div class="rxmh">
+          <button type="button" class="rxaddbtn" onclick="rxAddRow()"><svg class="i"><use href="#rx-plus"/></svg><span>نئی دوا شامل کریں</span></button>
+          <div class="tt"><span>دوائیں (مریض کے نسخے کے مطابق)</span><span class="ck2"><svg class="i"><use href="#rx-check"/></svg></span></div>
+        </div>
+        <div id="rxScan" class="rxscanst" hidden></div>
         <div id="rMeds"></div>
-        <div class="rmadd">
-          <button type="button" class="btn save" onclick="rxAddRow()">➕ نئی دوائی لکھیں</button>
-          <button type="button" class="btn edit" onclick="rxTogglePick()">📂 پہلے سے موجود دوائی چنیں</button>
-        </div>
+        <button type="button" class="rxpickbtn" onclick="rxTogglePick()">📂 شیلف سے پہلے سے موجود دوا چنیں</button>
         <div id="rPick" class="rpick" hidden>
-          <input class="field" id="rPickQ" dir="auto" placeholder="🔍 دوائی تلاش کریں…" oninput="rxRenderPick()">
+          <input id="rPickQ" dir="auto" placeholder="🔍 دوائی تلاش کریں…" oninput="rxRenderPick()">
           <div id="rPickList"></div>
         </div>
         <datalist id="rxMedNames"></datalist>
-      </div>
+      </section>
 
-      <div class="rxpc">
-        <label>نوٹ <span class="hint">(بیماری، اسپتال وغیرہ)</span></label>
-        <textarea class="field" id="rNote" dir="auto" placeholder="مثلاً بخار اور گلا خراب"></textarea>
-      </div>
+      <!-- ۵) نوٹ -->
+      <section class="rxnote">
+        <div class="rxnh"><span>نسخے سے متعلق نوٹ (اختیاری)</span><svg class="i"><use href="#rx-note"/></svg></div>
+        <textarea id="rNote" dir="auto" placeholder="مثلاً بخار اور گلا خراب"></textarea>
+      </section>
     </div>
+
     <div class="rxpbar">
-      <button type="button" class="btn share" onclick="rxFormShare()">📤 شیئر</button>
-      <button type="button" class="btn save" onclick="saveRx()">✔ نسخہ محفوظ کریں</button>
-      <button type="button" class="btn edit" onclick="rxFormPrint()">🖨️ پرنٹ</button>
+      <button type="button" class="rxbtn share" onclick="rxFormShare()"><span>شیئر کریں</span><svg class="i"><use href="#rx-share"/></svg></button>
+      <button type="button" class="rxbtn save" onclick="saveRx()"><span>نسخہ محفوظ کریں</span><svg class="i"><use href="#rx-save"/></svg></button>
+      <button type="button" class="rxbtn print" onclick="rxFormPrint()"><span>نسخہ پرنٹ کریں</span><svg class="i"><use href="#rx-print"/></svg></button>
+    </div>
+    <div class="rxchk" id="rxChk" hidden onclick="if(event.target===this)rxChkClose()">
+      <div class="rxchkbox">
+        <div class="rxchkh"><button type="button" class="rxchkx" onclick="rxChkClose()" aria-label="بند">×</button><b>🌐 آن لائن چیک</b></div>
+        <div class="rxchkchips" id="rxChkChips"></div>
+        <div class="rxchkres" id="rxChkRes"></div>
+      </div>
     </div>
   </div>
+</div>
 </div>`);
 
+  const RX_PH = '<svg viewBox="0 0 200 140" preserveAspectRatio="xMidYMid slice"><rect width="200" height="140" fill="#9aa7b8"/><rect width="200" height="140" fill="#b9c4d2" opacity=".6"/><g transform="rotate(-8 100 70)"><rect x="42" y="-5" width="128" height="160" rx="4" fill="#fbfcff" stroke="#d7dde8"/><path d="M52 26h108M52 40h108M52 54h108M52 68h108M52 82h108" stroke="#e4e9f2"/><text x="60" y="40" font-family="Georgia,serif" font-size="26" fill="#333">R<tspan font-size="16" dy="5">x</tspan></text><g fill="none" stroke="#2748b8" stroke-width="1.6" stroke-linecap="round"><path d="M62 58c8-6 14 4 22-2s12 2 20-2"/><path d="M62 74c10-6 14 4 24-1s14 3 26-2"/><path d="M62 90c8-5 16 3 22-1s14 3 22 0"/></g></g></svg>';
+  const RX_PACK = '<svg viewBox="0 0 120 80" aria-hidden="true"><path d="M8 20 62 10l10 44-54 10z" fill="#eef4ff" stroke="#b6c9ea" stroke-width="2"/><path d="M8 20 62 10l2 9L10 30z" fill="#4f86e8"/><path d="M20 40l30-5M22 48l22-4" stroke="#9fb4d8" stroke-width="3" stroke-linecap="round"/><ellipse cx="86" cy="62" rx="22" ry="9" fill="#fff" stroke="#c9d3e2" stroke-width="2"/><ellipse cx="98" cy="48" rx="14" ry="6" fill="#fff" stroke="#c9d3e2" stroke-width="2"/><rect x="74" y="38" width="22" height="10" rx="5" fill="#ef4444" transform="rotate(-20 85 43)"/></svg>';
   const medById = id => meds.find(m => m.id === id);
   const rxMeds = r => (r.meds || []).map(medById).filter(Boolean);
   const rxTotal = list => list.reduce((s, m) => s + (Number(m.price) || 0), 0);
@@ -220,7 +288,7 @@
   window.recNewRx = (who, doctor, clinic) => {
     openRxForm();
     if (who) { $('rWho').value = who; rxWhoChanged(); }
-    if (doctor) { $('rDoctor').value = doctor; $('rClinic').value = clinic || ''; }
+    if (doctor) { $('rDoctor').value = doctor; }
   };
 
   // ---------- کھلا نسخہ ----------
@@ -481,12 +549,11 @@
     const r = rxs.find(x => x.id === id) || { who: curCat && curCat !== '-' ? curCat : '', date: today() };
     $('rxFormMode').textContent = id ? 'نسخہ تبدیل کریں' : 'نیا نسخہ';
     $('rWho').value = r.who || ''; $('rDoctor').value = r.doctor || ''; $('rDate').value = r.date || ''; $('rNote').value = r.note || '';
-    $('rAge').value = r.age || ''; $('rSex').value = r.sex || ''; $('rClinic').value = r.clinic || '';
     formRows = (r.meds || []).map(medById).filter(Boolean).map(m => rowFromMed(m, !!(m.uses || m.note)));
     if (!formRows.length) formRows.push(blankRow());
     rxPh = { id: r.photo || null, blob: null, removed: false };
+    rxScanTok++; $('rxScan').hidden = true;
     $('doctorList').innerHTML = [...new Set(rxs.map(x => x.doctor).filter(Boolean))].map(d => `<option value="${esc(d)}">`).join('');
-    $('clinicList').innerHTML = [...new Set(rxs.map(x => x.clinic).filter(Boolean))].map(d => `<option value="${esc(d)}">`).join('');
     $('whoList').innerHTML = [...new Set([...meds, ...rxs].map(m => m.who).filter(Boolean))].map(n => `<option value="${esc(n)}">`).join('');
     const names = new Set(meds.map(m => m.name).filter(Boolean));
     if (window.MedDB) MedDB.all.forEach(e => { if (e.brand) names.add(e.brand); });
@@ -501,26 +568,24 @@
   function renderFormMeds() {
     const box = $('rMeds');
     box.innerHTML = formRows.length ? formRows.map((r, i) => `
-      <div class="rmrow" data-i="${i}">
-        <div class="rmph ${r.photo ? 'has' : ''}" data-photo="${esc(r.photo || '')}">💊</div>
-        <div class="rmbody">
-          <label>دوائی کا نام</label>
-          <input class="field" data-k="name" dir="auto" list="rxMedNames" value="${esc(r.name)}" placeholder="مثلاً Panadol" oninput="rxRowSet(${i},'name',this.value)" onchange="rxRowName(${i})">
+      <div class="rmrow ${r.open ? 'open' : ''}" data-i="${i}">
+        <div class="rmmain">
+          <button type="button" class="rmchev" onclick="rxRowToggle(${i})" aria-label="تفصیل"><svg class="i"><use href="#rx-chev"/></svg></button>
+          <button type="button" class="rminfo" onclick="rxRowToggle(${i})"><svg class="i"><use href="#rx-info"/></svg><span>معلومات</span></button>
+          <label class="rmc pot"><span>پوٹینسی:</span><input data-k="potency" dir="ltr" value="${esc(r.potency)}" placeholder="500mg" oninput="rxRowSet(${i},'potency',this.value)"></label>
+          <label class="rmc com"><span>کمپنی:</span><input data-k="company" dir="auto" value="${esc(r.company)}" oninput="rxRowSet(${i},'company',this.value)"></label>
+          <label class="rmc nam"><span>نام:</span><input data-k="name" dir="auto" list="rxMedNames" value="${esc(r.name)}" placeholder="Panadol" oninput="rxRowSet(${i},'name',this.value)" onchange="rxRowName(${i})"></label>
+          <div class="rmph ${r.photo ? 'has' : ''}" data-photo="${esc(r.photo || '')}">${RX_PACK}</div>
+          <button type="button" class="rmdel" onclick="rxRowDel(${i})" aria-label="نسخے سے ہٹائیں"><svg class="i"><use href="#rx-trash"/></svg></button>
+        </div>
+        <div class="rmmore" ${r.open ? '' : 'hidden'}>
+          <label>علامات / کس بیماری کے لیے</label>
+          <textarea data-k="uses" dir="auto" placeholder="مثلاً بخار، سر درد، جسم درد" oninput="rxRowSet(${i},'uses',this.value)">${esc(r.uses)}</textarea>
           <div class="rxg2">
-            <div><label>کمپنی</label><input class="field" data-k="company" dir="auto" value="${esc(r.company)}" oninput="rxRowSet(${i},'company',this.value)"></div>
-            <div><label>طاقت (پوٹینسی)</label><input class="field" data-k="potency" dir="ltr" value="${esc(r.potency)}" placeholder="500 mg" oninput="rxRowSet(${i},'potency',this.value)"></div>
-          </div>
-          <button type="button" class="rminfo" onclick="rxRowToggle(${i})">ℹ️ معلومات</button>
-          <div class="rmmore" ${r.open ? '' : 'hidden'}>
-            <label>علامات / کس بیماری کے لیے</label>
-            <textarea class="field" data-k="uses" dir="auto" placeholder="مثلاً بخار، سر درد، جسم درد" oninput="rxRowSet(${i},'uses',this.value)">${esc(r.uses)}</textarea>
-            <div class="rxg2">
-              <div><label>قسم</label><select class="field" data-k="form" onchange="rxRowSet(${i},'form',this.value)">${['', 'گولی', 'کیپسول', 'سیرپ', 'قطرے', 'انجکشن', 'کریم / مرہم', 'ساشے', 'انہیلر', 'دیگر'].map(o => `<option value="${o}" ${o === r.form ? 'selected' : ''}>${o || '—'}</option>`).join('')}</select></div>
-              <div><label>طریقۂ استعمال</label><input class="field" data-k="note" dir="auto" value="${esc(r.note)}" placeholder="دن میں دو بار" oninput="rxRowSet(${i},'note',this.value)"></div>
-            </div>
+            <div><label>قسم</label><select data-k="form" onchange="rxRowSet(${i},'form',this.value)">${['', 'گولی', 'کیپسول', 'سیرپ', 'قطرے', 'انجکشن', 'کریم / مرہم', 'ساشے', 'انہیلر', 'دیگر'].map(o => `<option value="${o}" ${o === r.form ? 'selected' : ''}>${o || '—'}</option>`).join('')}</select></div>
+            <div><label>طریقۂ استعمال</label><input data-k="note" dir="auto" value="${esc(r.note)}" placeholder="دن میں دو بار" oninput="rxRowSet(${i},'note',this.value)"></div>
           </div>
         </div>
-        <button type="button" class="rmdel" onclick="rxRowDel(${i})" aria-label="نسخے سے ہٹائیں">🗑️</button>
       </div>`).join('')
       : '<div class="hint">ابھی کوئی دوائی نہیں — نیچے سے شامل کریں</div>';
     if (!$('rPick').hidden) rxRenderPick();
@@ -532,7 +597,7 @@
   window.rxRowSet = (i, k, v) => { if (formRows[i]) formRows[i][k] = v; };
   window.rxRowToggle = i => {
     const r = formRows[i], el = rowEl(i); if (!r || !el) return;
-    r.open = !r.open; el.querySelector('.rmmore').hidden = !r.open;
+    r.open = !r.open; el.querySelector('.rmmore').hidden = !r.open; el.classList.toggle('open', r.open);
   };
   window.rxRowDel = i => {
     const r = formRows[i]; if (!r) return;
@@ -561,10 +626,126 @@
       r[k] = src[k]; inp.value = src[k]; changed = true;
     });
     if (changed) {
-      if (r.uses || r.note) { r.open = true; el.querySelector('.rmmore').hidden = false; }
+      if (r.uses || r.note) { r.open = true; el.querySelector('.rmmore').hidden = false; el.classList.add('open'); }
       toast('دوائی کی معلومات خود بھر دی گئیں');
     }
   };
+
+  // ---------- MS#021: نسخے کی تصویر سے دوائیں خود پڑھنا (OCR) ----------
+  // چھپی ہوئی لکھائی / Tab. Cap. Syp. والی لائنیں اور شیلف کی جانی پہچانی دوائیں پہچانتا ہے؛ ہاتھ کی لکھائی کمزور پڑھتا ہے
+  let rxScanTok = 0;
+  const lev = (a, b) => {
+    const d = Array.from({ length: a.length + 1 }, (_, i) => [i]);
+    for (let j = 1; j <= b.length; j++) d[0][j] = j;
+    for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++)
+      d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    return d[a.length][b.length];
+  };
+  function rxKnownNames() {
+    const m = new Map();
+    meds.forEach(x => { if (x.name && /[a-z]/i.test(x.name)) m.set(norm(x.name), x.name); });
+    if (window.MedDB) MedDB.all.forEach(e => { if (e.brand) m.set(norm(e.brand), e.brand); });
+    return m;
+  }
+  function rxExtract(data) {
+    const known = rxKnownNames(), out = [], seen = new Set();
+    const add = (name, potency, form) => {
+      name = tidy(String(name).trim()); const k = norm(name);
+      if (name.length < 3 || seen.has(k)) return; seen.add(k);
+      out.push({ name, potency: potency || '', form: form || '' });
+    };
+    const lines = String(data.text || '').split('\n').map(l => l.replace(/\s+/g, ' ').trim()).filter(Boolean);
+    for (const line of lines) {
+      const pot = (potencies(line) || [])[0] || '';
+      const fm = FORMS.find(f => f[0].test(line)); const form = fm ? fm[1] : '';
+      let hit = null;
+      for (const w of line.split(/[^A-Za-z0-9\-]+/)) {
+        if (w.length < 4) continue;
+        const nw = norm(w);
+        if (known.has(nw)) { hit = known.get(nw); break; }
+        if (w.length >= 6) for (const [k, v] of known) if (Math.abs(k.length - nw.length) <= 1 && lev(k, nw) <= 1) { hit = v; break; }
+        if (hit) break;
+      }
+      if (hit) { add(hit, pot, form); continue; }
+      const m = line.match(/^[\W\d]*(?:tab|tabs|tablet|cap|caps|capsule|syp|syrup|susp|inj|injection|drops?|cream|oint(?:ment)?|gel|sach(?:et)?)\.?\s+([A-Za-z][A-Za-z0-9\-]{2,}(?:\s+[A-Za-z][A-Za-z0-9\-]{2,})?)/i);
+      if (m) add(m[1], pot, form);
+    }
+    return out.slice(0, 10);
+  }
+  async function rxScanPhoto(blob) {
+    const tok = ++rxScanTok, box = $('rxScan');
+    const say = (cls, txt) => { if (tok !== rxScanTok) return; box.hidden = false; box.className = 'rxscanst ' + cls; box.textContent = txt; };
+    say('busy', '🔍 نسخے کی تصویر سے دوائیں پڑھ رہا ہوں… (انٹرنیٹ چاہیے، پہلی بار کچھ دیر لگے گی)');
+    try {
+      await loadOCR();
+      const url = await shrink(blob);
+      const r = await Tesseract.recognize(url, 'eng', { logger: m => { if (m.status === 'recognizing text') say('busy', `🔍 دوائیں پڑھ رہا ہوں… ${Math.round(m.progress * 100)}٪`); } });
+      if (tok !== rxScanTok) return;
+      const found = rxExtract(r.data).filter(f => !formRows.some(x => norm(x.name) === norm(f.name)));
+      if (!found.length) { say('', 'تصویر سے کوئی دوا نہیں پہچانی — ہاتھ کی لکھائی پڑھنا مشکل ہوتا ہے، دوائیں خود لکھ لیں۔'); return; }
+      if (formRows.length === 1 && !rowHas(formRows[0]) && !formRows[0].mid) formRows = [];
+      const start = formRows.length;
+      found.forEach(f => { const row = blankRow(); row.name = f.name; row.potency = f.potency; row.form = f.form; row.open = false; formRows.push(row); });
+      renderFormMeds();
+      found.forEach((_, j) => rxRowName(start + j));
+      say('ok', `✔ تصویر سے ${found.length} دوائیں پڑھ کر نیچے لگا دی ہیں — غلط ہوں تو درست کر لیں یا لال بٹن سے ہٹا دیں، پھر محفوظ کریں۔`);
+    } catch (e) {
+      say('', 'تصویر پڑھی نہیں جا سکی — انٹرنیٹ چیک کریں یا دوائیں خود لکھیں۔');
+    }
+  }
+
+  // ---------- MS#021: آن لائن چیک (امریکی FDA کی کھلی ڈرگ لیبل ڈیٹا بیس + گوگل / Drugs.com کے لنک) ----------
+  let chkRow = -1, chkTok = 0;
+  const chkCut = (t, n) => { t = Array.isArray(t) ? t.join(' ') : String(t || ''); t = t.replace(/\s+/g, ' ').trim(); return t.length > n ? t.slice(0, n).replace(/\s\S*$/, '') + '…' : t; };
+  async function fdaLookup(name) {
+    const tries = [name, name.split(/\s+/)[0]].filter((v, i, a) => v && a.indexOf(v) === i);
+    for (const n of tries) {
+      const q = encodeURIComponent('"' + n + '"');
+      const url = `https://api.fda.gov/drug/label.json?search=openfda.generic_name:${q}+OR+openfda.brand_name:${q}+OR+openfda.substance_name:${q}&limit=1`;
+      try {
+        const res = await fetch(url);
+        if (!res.ok) continue;
+        const j = await res.json();
+        if (j.results && j.results[0]) return j.results[0];
+      } catch (e) { if (!navigator.onLine) throw e; }
+    }
+    return null;
+  }
+  window.rxOnlineCheck = () => {
+    const rows = formRows.map((r, i) => ({ r, i })).filter(x => x.r.name.trim());
+    if (!rows.length) { toast('پہلے کوئی دوائی لکھیں'); return; }
+    $('rxChkChips').innerHTML = rows.map(x => `<button type="button" data-i="${x.i}" onclick="rxChkPick(${x.i})" dir="auto">${esc(x.r.name.trim())}</button>`).join('');
+    $('rxChk').hidden = false;
+    rxChkPick(rows[0].i);
+  };
+  window.rxChkClose = () => { chkTok++; $('rxChk').hidden = true; };
+  window.rxChkPick = async i => {
+    const r = formRows[i]; if (!r) return;
+    chkRow = i; const tok = ++chkTok, name = r.name.trim(), res = $('rxChkRes');
+    document.querySelectorAll('#rxChkChips button').forEach(b => b.classList.toggle('on', +b.dataset.i === i));
+    const links = `<div class="lk"><a href="https://www.google.com/search?q=${encodeURIComponent(name + ' medicine uses side effects')}" target="_blank" rel="noopener">🔎 گوگل پر دیکھیں</a><a href="https://www.drugs.com/search.php?searchterm=${encodeURIComponent(name)}" target="_blank" rel="noopener">💊 Drugs.com</a></div>`;
+    res.innerHTML = '<div class="hint">🔍 معلومات ڈھونڈ رہا ہوں…</div>';
+    let d = null, err = false;
+    try { d = await fdaLookup(name); } catch (e) { err = true; }
+    if (tok !== chkTok) return;
+    if (err) { res.innerHTML = '<div class="wr">انٹرنیٹ نہیں ملا — انٹرنیٹ چلا کر دوبارہ کوشش کریں۔</div>' + links; return; }
+    if (!d) { res.innerHTML = `<div class="wr">«${esc(name)}» کی معلومات FDA ڈیٹا بیس میں نہیں ملیں (پاکستانی برانڈز اکثر نہیں ہوتے)۔ نیچے کے لنک سے دیکھ لیں۔</div>` + links; return; }
+    const o = d.openfda || {};
+    const sec = (title, txt, n) => txt && String(txt).length ? `<h4>${title}</h4><p>${esc(chkCut(txt, n))}</p>` : '';
+    const ind = chkCut(d.indications_and_usage, 600);
+    res.innerHTML =
+      `<p><b>${esc((o.brand_name || [name])[0])}</b>${o.generic_name ? ' — ' + esc(o.generic_name[0]) : ''}${o.manufacturer_name ? '<br>' + esc(o.manufacturer_name[0]) : ''}</p>` +
+      sec('کس کے لیے (Uses)', d.indications_and_usage, 600) + sec('مقدار (Dosage)', d.dosage_and_administration, 500) +
+      sec('احتیاط (Warnings)', d.boxed_warning || d.warnings || d.warnings_and_cautions, 500) + sec('مضر اثرات (Side effects)', d.adverse_reactions, 400) +
+      `<div class="lk">${ind ? `<button type="button" onclick="rxChkApply()">⬇️ «کس کے لیے» نسخے کی دوا میں لگا دیں</button>` : ''}</div>` +
+      `<div class="wr">یہ معلومات امریکی FDA کے لیبل سے انگریزی میں ہیں۔ دوا لینے سے پہلے ڈاکٹر یا فارماسسٹ سے تصدیق ضرور کریں۔</div>` + links;
+    res._ind = ind;
+  };
+  window.rxChkApply = () => {
+    const r = formRows[chkRow], ind = $('rxChkRes')._ind; if (!r || !ind) return;
+    r.uses = chkCut(ind, 160); r.open = true; renderFormMeds(); rxChkClose(); toast('معلومات دوا میں لگا دی گئیں');
+  };
+
 
   // ---------- نسخے کی تصویر ----------
   function packPhoto(file) {
@@ -587,16 +768,19 @@
     let u = null;
     if (rxPh.blob) u = rxPhUrl = URL.createObjectURL(rxPh.blob);
     else if (rxPh.id && !rxPh.removed) u = await Photos.url(rxPh.id).catch(() => null);
-    $('rxPhBox').innerHTML = u ? `<img src="${u}" alt="">` : '<span>📷<br>تصویر</span>';
+    $('rxPhBox').innerHTML = u ? `<img src="${u}" alt="">` : RX_PH;
     $('rxPhDel').hidden = !u;
   }
   window.rxPhotoPick = async inp => {
     const f = inp.files && inp.files[0]; inp.value = '';
     if (!f) return;
-    try { rxPh.blob = await packPhoto(f); rxPh.removed = false; showRxPhoto(); }
+    try { rxPh.blob = await packPhoto(f); rxPh.removed = false; showRxPhoto(); rxScanPhoto(rxPh.blob); }
     catch (e) { toast('تصویر نہیں کھل سکی'); }
   };
   window.rxPhotoRemove = () => { rxPh.blob = null; rxPh.removed = true; showRxPhoto(); };
+  window.rxSoon = what => toast(what + ' — یہ سہولت جلد شامل ہو گی');
+  window.rxThumbTap = () => { const b = $('rxPhBox'); if (b.querySelector('img')) rxPicOpen(b); else $('rxPhCam').click(); };
+  window.rxZoomView = () => { const b = $('rxPhBox'); if (b.querySelector('img')) rxPicOpen(b); else toast('پہلے نسخے کی تصویر لیں'); };
   window.rxPicOpen = el => {
     const im = el.querySelector('img'); if (!im) return;
     const box = document.createElement('div'); box.className = 'rxlight';
@@ -629,16 +813,8 @@
   };
 
   // مریض کا نام چنیں تو پچھلے نسخے سے عمر / جنس خود آ جائے؛ ڈاکٹر چنیں تو اس کا کلینک
-  window.rxWhoChanged = () => {
-    const w = norm($('rWho').value); if (!w) return;
-    const last = rxs.filter(x => norm(x.who) === w && (x.age || x.sex)).sort((a, b) => (b.created || 0) - (a.created || 0))[0];
-    if (last) { if (!$('rAge').value) $('rAge').value = last.age || ''; if (!$('rSex').value) $('rSex').value = last.sex || ''; }
-  };
-  window.rxDoctorChanged = () => {
-    const d = norm($('rDoctor').value); if (!d || $('rClinic').value) return;
-    const last = rxs.filter(x => norm(x.doctor) === d && x.clinic).sort((a, b) => (b.created || 0) - (a.created || 0))[0];
-    if (last) $('rClinic').value = last.clinic;
-  };
+  window.rxWhoChanged = () => {};
+  window.rxDoctorChanged = () => {};
 
   // ---------- محفوظ کرنا ----------
   // دوائیاں شیلف میں (نئی بنتی ہیں یا پرانی کی معلومات بدلتی ہیں)، پھر نسخہ؛ کامیاب ہو تو نسخے کا id، ورنہ null
@@ -669,7 +845,7 @@
       try { await Photos.put(pid, rxPh.blob); if (photo) Photos.del(photo); photo = pid; }
       catch (e) { toast('تصویر محفوظ نہیں ہو سکی'); }
     } else if (rxPh.removed && photo) { Photos.del(photo); photo = ''; }
-    const data = { who, doctor, date, note: $('rNote').value.trim(), age: $('rAge').value.trim(), sex: $('rSex').value, clinic: $('rClinic').value.trim(), meds: ids, photo, updated: Date.now() };
+    const data = { who, doctor, date, note: $('rNote').value.trim(), meds: ids, photo, updated: Date.now() };
     let id = formRxId;
     if (id) { const r = rxs.find(x => x.id === id); if (r) Object.assign(r, data); else id = null; }
     if (!id) { id = 'r' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5); rxs.push({ id, created: Date.now(), ...data }); }
@@ -708,7 +884,7 @@
     let u = null;
     if (rxPh.blob) u = URL.createObjectURL(rxPh.blob);
     else if (rxPh.id && !rxPh.removed) u = await Photos.url(rxPh.id).catch(() => null);
-    const sex = $('rSex').value, age = $('rAge').value.trim(), clinic = $('rClinic').value.trim(), date = $('rDate').value, note = $('rNote').value.trim();
+    const sex = '', age = '', clinic = '', date = $('rDate').value, note = $('rNote').value.trim();
     const info = [who ? `مریض: <b>${esc(who)}</b>${age || sex ? ' (' + esc([age ? age + ' سال' : '', sex].filter(Boolean).join(' / ')) + ')' : ''}` : '', doctor ? `ڈاکٹر: <b>${esc(doctor)}</b>` : '', clinic ? `کلینک: ${esc(clinic)}` : '', date ? `تاریخ: ${esc(fmtDate(date))}` : ''].filter(Boolean).join(' &nbsp;|&nbsp; ');
     area.innerHTML = `<h1>📋 ڈاکٹر کا نسخہ</h1><div>${info}</div>
       ${rows.length ? `<table><tr><th>#</th><th>دوائی</th><th>طاقت</th><th>کمپنی</th><th>قسم</th><th>علامات</th><th>طریقۂ استعمال</th></tr>${rows.map((r, i) => `<tr><td>${i + 1}</td><td dir="auto"><b>${esc(r.name)}</b></td><td dir="ltr">${esc(r.potency)}</td><td dir="auto">${esc(r.company)}</td><td>${esc(r.form)}</td><td dir="auto">${esc(r.uses)}</td><td dir="auto">${esc(r.note)}</td></tr>`).join('')}</table>` : ''}
