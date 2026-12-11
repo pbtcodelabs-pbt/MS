@@ -122,12 +122,12 @@
       <!-- ۴) دوائیں -->
       <section class="rxmeds">
         <div class="rxmh">
-          <button type="button" class="rxaddbtn" onclick="rxAddRow()"><svg class="i"><use href="#rx-plus"/></svg><span>نئی دوا شامل کریں</span></button>
+          <button type="button" class="rxaddbtn" onclick="rxScanMed()"><svg class="i"><use href="#rx-plus"/></svg><span>نئی دوا شامل کریں</span></button>
           <div class="tt"><span>دوائیں (مریض کے نسخے کے مطابق)</span><span class="ck2"><svg class="i"><use href="#rx-check"/></svg></span></div>
         </div>
         <div id="rxScan" class="rxscanst" hidden></div>
         <div id="rMeds"></div>
-        <button type="button" class="rxpickbtn" onclick="rxTogglePick()">📂 شیلف سے پہلے سے موجود دوا چنیں</button>
+        <div class="rxlistbtns"><button type="button" class="rxpickbtn" onclick="rxAddRow()">✏️ ہاتھ سے لکھیں</button><button type="button" class="rxpickbtn" onclick="rxTogglePick()">📂 شیلف سے چنیں</button></div>
         <div id="rPick" class="rpick" hidden>
           <input id="rPickQ" dir="auto" placeholder="🔍 دوائی تلاش کریں…" oninput="rxRenderPick()">
           <div id="rPickList"></div>
@@ -540,7 +540,7 @@
   // ---------- نسخہ بنانا / بدلنا (پورا صفحہ) ----------
   // ہر دوائی صفحے پر ہی لکھی جاتی ہے (نام، کمپنی، پوٹینسی، علامات)؛ محفوظ کرتے ہی وہ شیلف میں شامل ہو کر سرچ بار میں ملتی ہے۔
   let formRxId = null, formRows = [], rxPh = { id: null, blob: null, removed: false }, rxPhUrl = null, rxSaving = false;
-  const blankRow = () => ({ mid: null, name: '', company: '', potency: '', form: '', uses: '', note: '', photo: '', open: true });
+  const blankRow = () => ({ mid: null, name: '', company: '', potency: '', form: '', uses: '', note: '', photo: '', open: false });
   const rowFromMed = (m, open) => ({ mid: m.id, name: m.name || '', company: m.company || '', potency: m.potency || '', form: m.form || '', uses: m.uses || '', note: m.note || '', photo: m.photo || '', open: !!open });
   const rowHas = r => !!(r.name.trim() || r.company.trim() || r.potency.trim() || r.uses.trim() || r.note.trim());
 
@@ -549,7 +549,7 @@
     const r = rxs.find(x => x.id === id) || { who: curCat && curCat !== '-' ? curCat : '', date: today() };
     $('rxFormMode').textContent = id ? 'نسخہ تبدیل کریں' : 'نیا نسخہ';
     $('rWho').value = r.who || ''; $('rDoctor').value = r.doctor || ''; $('rDate').value = r.date || ''; $('rNote').value = r.note || '';
-    formRows = (r.meds || []).map(medById).filter(Boolean).map(m => rowFromMed(m, !!(m.uses || m.note)));
+    formRows = (r.meds || []).map(medById).filter(Boolean).map(m => rowFromMed(m, false));
     if (!formRows.length) formRows.push(blankRow());
     rxPh = { id: r.photo || null, blob: null, removed: false };
     rxScanTok++; $('rxScan').hidden = true;
@@ -575,16 +575,13 @@
           <label class="rmc pot"><span>پوٹینسی:</span><input data-k="potency" dir="ltr" value="${esc(r.potency)}" placeholder="500mg" oninput="rxRowSet(${i},'potency',this.value)"></label>
           <label class="rmc com"><span>کمپنی:</span><input data-k="company" dir="auto" value="${esc(r.company)}" oninput="rxRowSet(${i},'company',this.value)"></label>
           <label class="rmc nam"><span>نام:</span><input data-k="name" dir="auto" list="rxMedNames" value="${esc(r.name)}" placeholder="Panadol" oninput="rxRowSet(${i},'name',this.value)" onchange="rxRowName(${i})"></label>
-          <div class="rmph ${r.photo ? 'has' : ''}" data-photo="${esc(r.photo || '')}">${RX_PACK}</div>
+          <div class="rmph ${r.photo ? 'has' : ''}" data-photo="${esc(r.photo || '')}">${r.blob ? `<img src="${(r.burl = r.burl || URL.createObjectURL(r.blob))}" alt="">` : RX_PACK}</div>
           <button type="button" class="rmdel" onclick="rxRowDel(${i})" aria-label="نسخے سے ہٹائیں"><svg class="i"><use href="#rx-trash"/></svg></button>
         </div>
         <div class="rmmore" ${r.open ? '' : 'hidden'}>
-          <label>علامات / کس بیماری کے لیے</label>
-          <textarea data-k="uses" dir="auto" placeholder="مثلاً بخار، سر درد، جسم درد" oninput="rxRowSet(${i},'uses',this.value)">${esc(r.uses)}</textarea>
-          <div class="rxg2">
-            <div><label>قسم</label><select data-k="form" onchange="rxRowSet(${i},'form',this.value)">${['', 'گولی', 'کیپسول', 'سیرپ', 'قطرے', 'انجکشن', 'کریم / مرہم', 'ساشے', 'انہیلر', 'دیگر'].map(o => `<option value="${o}" ${o === r.form ? 'selected' : ''}>${o || '—'}</option>`).join('')}</select></div>
-            <div><label>طریقۂ استعمال</label><input data-k="note" dir="auto" value="${esc(r.note)}" placeholder="دن میں دو بار" oninput="rxRowSet(${i},'note',this.value)"></div>
-          </div>
+          <div class="ln"><span>علامات:</span><textarea data-k="uses" rows="2" dir="auto" placeholder="مثلاً بخار، سر درد" oninput="rxRowSet(${i},'uses',this.value)">${esc(r.uses)}</textarea></div>
+          <div class="ln"><span>قسم:</span><select data-k="form" onchange="rxRowSet(${i},'form',this.value)">${['', 'گولی', 'کیپسول', 'سیرپ', 'قطرے', 'انجکشن', 'کریم / مرہم', 'ساشے', 'انہیلر', 'دیگر'].map(o => `<option value="${o}" ${o === r.form ? 'selected' : ''}>${o || '—'}</option>`).join('')}</select></div>
+          <div class="ln"><span>طریقۂ استعمال:</span><input data-k="note" dir="auto" value="${esc(r.note)}" placeholder="دن میں دو بار" oninput="rxRowSet(${i},'note',this.value)"></div>
         </div>
       </div>`).join('')
       : '<div class="hint">ابھی کوئی دوائی نہیں — نیچے سے شامل کریں</div>';
@@ -626,12 +623,12 @@
       r[k] = src[k]; inp.value = src[k]; changed = true;
     });
     if (changed) {
-      if (r.uses || r.note) { r.open = true; el.querySelector('.rmmore').hidden = false; el.classList.add('open'); }
+      
       toast('دوائی کی معلومات خود بھر دی گئیں');
     }
   };
 
-  // ---------- MS#021: نسخے کی تصویر سے دوائیں خود پڑھنا (OCR) ----------
+  // ---------- MS#022: نسخے کی تصویر سے دوائیں خود پڑھنا (OCR) ----------
   // چھپی ہوئی لکھائی / Tab. Cap. Syp. والی لائنیں اور شیلف کی جانی پہچانی دوائیں پہچانتا ہے؛ ہاتھ کی لکھائی کمزور پڑھتا ہے
   let rxScanTok = 0;
   const lev = (a, b) => {
@@ -694,7 +691,7 @@
     }
   }
 
-  // ---------- MS#021: آن لائن چیک (امریکی FDA کی کھلی ڈرگ لیبل ڈیٹا بیس + گوگل / Drugs.com کے لنک) ----------
+  // ---------- MS#022: آن لائن چیک (امریکی FDA کی کھلی ڈرگ لیبل ڈیٹا بیس + گوگل / Drugs.com کے لنک) ----------
   let chkRow = -1, chkTok = 0;
   const chkCut = (t, n) => { t = Array.isArray(t) ? t.join(' ') : String(t || ''); t = t.replace(/\s+/g, ' ').trim(); return t.length > n ? t.slice(0, n).replace(/\s\S*$/, '') + '…' : t; };
   async function fdaLookup(name) {
@@ -778,6 +775,16 @@
     catch (e) { toast('تصویر نہیں کھل سکی'); }
   };
   window.rxPhotoRemove = () => { rxPh.blob = null; rxPh.removed = true; showRxPhoto(); };
+  window.rxScanMed = () => { scanMode = 'rx'; loadOCR().catch(() => {}); $('camFile').click(); };
+  window.rxAddScanned = (r, blob) => {
+    if (formRows.length === 1 && !rowHas(formRows[0]) && !formRows[0].mid) formRows = [];
+    const row = blankRow(); row.name = r.name || ''; row.company = r.company || ''; row.potency = r.pot || ''; row.form = r.form || ''; row.uses = r.uses || '';
+    if (blob) row.blob = blob;
+    formRows.push(row); renderFormMeds();
+    const el = document.querySelector('#rMeds .rmrow:last-child [data-k="name"]');
+    if (el) { el.scrollIntoView({ block: 'center', behavior: 'smooth' }); if (!row.name) el.focus(); }
+    toast(row.name ? '✔ دوائی کی معلومات لگ گئیں — غلط ہو تو درست کر لیں' : 'لکھائی نہیں پڑھی گئی — دوائی کا نام خود لکھیں');
+  };
   window.rxSoon = what => toast(what + ' — یہ سہولت جلد شامل ہو گی');
   window.rxThumbTap = () => { const b = $('rxPhBox'); if (b.querySelector('img')) rxPicOpen(b); else $('rxPhCam').click(); };
   window.rxZoomView = () => { const b = $('rxPhBox'); if (b.querySelector('img')) rxPicOpen(b); else toast('پہلے نسخے کی تصویر لیں'); };
@@ -806,7 +813,7 @@
     if (on && !formRows.some(r => r.mid === id)) {
       // خالی پہلی لائن ہو تو اسی کی جگہ
       if (formRows.length === 1 && !rowHas(formRows[0]) && !formRows[0].mid) formRows = [];
-      formRows.push(rowFromMed(m, !!(m.uses || m.note)));
+      formRows.push(rowFromMed(m, false));
     }
     if (!on) formRows = formRows.filter(r => r.mid !== id);
     const keep = $('rPick').hidden; renderFormMeds(); $('rPick').hidden = keep;
@@ -837,6 +844,10 @@
       let mid;
       if (ex) { Object.assign(ex, f); mid = ex.id; }
       else { mid = newId(); meds.push({ id: mid, created: Date.now(), price: '', who, date, photo: '', ...f }); }
+      if (r.blob) {
+        const pid = 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+        try { await Photos.put(pid, r.blob); const mm = meds.find(x => x.id === mid); if (mm) { if (mm.photo) Photos.del(mm.photo); mm.photo = pid; } r.blob = null; } catch (e) {}
+      }
       ids.push(mid);
     }
     let photo = formRxId ? ((rxs.find(x => x.id === formRxId) || {}).photo || '') : '';
