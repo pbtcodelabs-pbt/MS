@@ -659,7 +659,7 @@
   .rxlight { position: fixed; inset: 0; z-index: 40; background: rgba(0,0,0,.88); display: flex; align-items: center; justify-content: center; padding: 12px; }
   .rxlight img { max-width: 100%; max-height: 100%; object-fit: contain; }
   /* =====================================================================
-     MS#026 — نیا یکساں ڈیزائن (صرف UI/UX): ایک ہی رنگ، نرم سائے، گول کارڈ، کم جگہ
+     MS#027 — نیا یکساں ڈیزائن (صرف UI/UX): ایک ہی رنگ، نرم سائے، گول کارڈ، کم جگہ
      منطق، ڈیٹا، بٹنوں کے نام اور ان کے فنکشن بالکل وہی ہیں
      ===================================================================== */
   :root {
@@ -935,7 +935,7 @@
       <button class="menu-btn" onclick="openBox('menuBox')" aria-label="مینو">☰</button>
     </div>
   </div>
-  <div class="sub" style="display:flex;justify-content:space-between;align-items:center">دوائیوں کا مکمل ریکارڈ <span class="badge" id="homeVersionBadge">MS#026</span></div>
+  <div class="sub" style="display:flex;justify-content:space-between;align-items:center">دوائیوں کا مکمل ریکارڈ <span class="badge" id="homeVersionBadge">MS#027</span></div>
   <div class="search">
     <span>🔍</span>
     <input id="q" type="search" dir="auto" placeholder="دوائی، طاقت، نام، بیماری یا تاریخ لکھیں…" autocomplete="off" oninput="render()">
@@ -981,7 +981,8 @@
 
     <label>دوائی کا نام * <span class="hint">(اردو یا انگلش)</span></label>
     <input class="field" id="fName" dir="auto" placeholder="Panadol / پیناڈول">
-    <input type="hidden" id="fCompany">
+    <label>کمپنی کا نام <span class="hint">(اختیاری)</span></label>
+    <input class="field" id="fCompany" dir="auto" placeholder="مثلاً GSK / ایبٹ">
 
     <div class="pfrow">
       <div><label>طاقت (پوٹینسی)</label><input class="field" id="fPot" dir="ltr" placeholder="500 mg"></div>
@@ -1088,7 +1089,7 @@
     <input type="file" id="restoreFile" accept=".json,application/json" style="display:none" onchange="restore(this)">
     <input type="file" id="recvFile" accept=".json,application/json" style="display:none" onchange="receiveFile(this)">
     <button id="btnDriveOff" hidden>🔌 ڈرائیو سے الگ کریں</button>
-    <p class="hint" style="text-align:center">ورژن <span class="num">MS#026</span> — ڈیٹا اسی فون میں محفوظ ہے، وقتاً فوقتاً بیک اپ بنا لیں</p>
+    <p class="hint" style="text-align:center">ورژن <span class="num">MS#027</span> — ڈیٹا اسی فون میں محفوظ ہے، وقتاً فوقتاً بیک اپ بنا لیں</p>
   </div>
 </div>
 
@@ -1105,7 +1106,7 @@
 <div class="toast" id="toast"></div>
 
 <script>
-const APP_VERSION = 'MS#026';
+const APP_VERSION = 'MS#027';
 const UPDATE_NOTE = 'نسخے کا نیا ڈیزائن: نسخے کی تصویر سے دوائیں خود پڑھ کر لگتی ہیں اور ہر دوا کا آن لائن چیک';
 const KEY = 'medicineShelf.v1';
 const KEY_BAK = 'medicineShelf.v1.bak';
@@ -1633,6 +1634,7 @@ async function onScanImage(input) {
   } catch (e) {
     if (scanMode === 'rx') { closeBox('scanBox'); rxAddScanned({}, photoBlob); return; }
     $('scanStatus').textContent = photoBlob ? (search ? '✅ تصویر لے لی — لکھائی نہیں پڑھی جا سکی (انٹرنیٹ چیک کریں)، نام خود لکھ کر تلاش کریں' : '✅ تصویر لگ گئی — لکھائی نہیں پڑھی جا سکی (انٹرنیٹ چیک کریں)، نام خود لکھ دیں') : 'اسکین نہیں ہو سکا — دوبارہ کوشش کریں';
+    if (scanMode === 'form' && photoBlob) { const _st = $('scanStatus').textContent; showScanResult({ text: '', names: [] }); $('scanStatus').textContent = _st; }
     if (search && photoBlob) $('scanAdd').style.display = '';
   }
 }
@@ -1650,6 +1652,7 @@ function showScanResult(res) {
   if (!form && pots.some(p => /ml/.test(p))) form = 'سیرپ';
   scanRes = { name: names[0] || '', pot: pots[0] || '', form, company: comps[0] || '', uses: top ? top.uses : '', hit: top };
   const chips = (arr, key) => arr.map((v, i) => `<button type="button" class="${i === 0 ? 'on' : ''}" data-k="${key}" data-v="${esc(v)}" dir="auto">${esc(v)}</button>`).join('');
+  const edt = (k, ph, d) => `<input type="text" class="field" data-e="${k}" dir="${d}" placeholder="${ph}" value="${esc(scanRes[k] || '')}" style="margin-top:6px">`;
   let h = '';
   if (top) {
     h += `<div class="dbhit">🔎 <b class="en">${esc(top.brand)}</b>${top.generic && top.generic !== top.brand ? ` (<span class="en">${esc(top.generic)}</span>)` : ''}${top.company ? ` — 🏭 <span class="en">${esc(top.company)}</span>` : ''}${top.uses ? `<br>علامات: ${esc(top.uses)}` : ''}<br><span class="hint">یہ اندازہ ہے — ڈبے پر لکھی معلومات اور ڈاکٹر کی ہدایت ہی آخری ہے</span></div>`;
@@ -1657,9 +1660,9 @@ function showScanResult(res) {
   const nn = norm(text);
   const mine = meds.filter(m => norm(m.name).length >= 4 && nn.includes(norm(m.name))).slice(0, 3);
   if (mine.length) h += `<div class="dbhit">✅ آپ کی شیلف میں پہلے سے ہے: ${mine.map(m => `<b dir="auto">${esc(m.name)}</b>${m.potency ? ' ' + esc(m.potency) : ''}${m.company ? ' — ' + esc(m.company) : ''}`).join('، ')}</div>`;
-  h += `<div class="sres"><div class="sl">💊 دوائی کا نام</div>${names.length ? `<div class="ocrlines">${chips(names, 'name')}</div>` : '<div class="hint">نام نہیں پڑھا جا سکا — خود لکھ دیں</div>'}</div>`;
-  h += `<div class="sres"><div class="sl">🏭 کمپنی</div>${comps.length ? `<div class="ocrlines">${chips(comps, 'company')}</div>` : '<div class="hint">کمپنی نہیں ملی</div>'}</div>`;
-  h += `<div class="sres"><div class="sl">⚖️ طاقت (پوٹینسی)</div>${pots.length ? `<div class="ocrlines">${chips(pots, 'pot')}</div>` : '<div class="hint">طاقت نہیں ملی</div>'}</div>`;
+  h += `<div class="sres"><div class="sl">💊 دوائی کا نام</div>${names.length ? `<div class="ocrlines">${chips(names, 'name')}</div>` : '<div class="hint">نام نہیں پڑھا جا سکا — خود لکھ دیں</div>'}${edt('name', 'دوائی کا نام خود لکھیں', 'auto')}</div>`;
+  h += `<div class="sres"><div class="sl">🏭 کمپنی</div>${comps.length ? `<div class="ocrlines">${chips(comps, 'company')}</div>` : '<div class="hint">کمپنی نہیں ملی</div>'}${edt('company', 'کمپنی کا نام خود لکھیں', 'auto')}</div>`;
+  h += `<div class="sres"><div class="sl">⚖️ طاقت (پوٹینسی)</div>${pots.length ? `<div class="ocrlines">${chips(pots, 'pot')}</div>` : '<div class="hint">طاقت نہیں ملی</div>'}${edt('pot', 'طاقت خود لکھیں (مثلاً 500 mg)', 'ltr')}</div>`;
   h += `<div class="sres"><div class="sl">🧴 قسم</div><div class="ocrlines">${['گولی', 'کیپسول', 'سیرپ', 'قطرے', 'انجکشن', 'کریم / مرہم', 'ساشے', 'انہیلر'].map(v => `<button type="button" class="${v === form ? 'on' : ''}" data-k="form" data-v="${v}">${v}</button>`).join('')}</div></div>`;
   h += search ? '<div class="hint">درست چیز پر ٹیپ کریں۔ «تلاش کریں» سے شیلف میں ڈھونڈیں، یا «شیلف میں شامل» سے نئی دوائی بنا لیں</div>' : '<div class="hint">✅ تصویر لگ گئی۔ درست چیز پر ٹیپ کریں، پھر «یہ لگا دیں»</div>';
   $('scanStatus').textContent = '';
@@ -1667,11 +1670,22 @@ function showScanResult(res) {
   $('scanOk').textContent = search ? '🔎 تلاش کریں' : (scanMode === 'rx' ? '✔ نسخے میں لگا دیں' : '✔ یہ لگا دیں');
   $('scanOk').style.display = '';
   $('scanAdd').style.display = search ? '' : 'none';
+  // ہاتھ سے درست کرنا: لکھتے ہی وہی قیمت لگ جائے، چنی ہوئی پٹی ہٹ جائے
+  $('scanPick').querySelectorAll('input[data-e]').forEach(inp => inp.oninput = () => {
+    const k = inp.dataset.e, v = inp.value.trim();
+    scanRes[k] = v;
+    $('scanPick').querySelectorAll(`button[data-k="${k}"]`).forEach(x => x.classList.toggle('on', x.dataset.v === v));
+    if (k === 'name') {
+      const hh = hits.find(x => x.brand.toLowerCase() === v.toLowerCase());
+      scanRes.hit = hh || null; scanRes.uses = hh ? hh.uses : '';
+    }
+  });
   $('scanPick').querySelectorAll('button[data-k]').forEach(b => b.onclick = () => {
     const k = b.dataset.k, was = b.classList.contains('on');
     $('scanPick').querySelectorAll(`button[data-k="${k}"]`).forEach(x => x.classList.remove('on'));
     if (!was || k !== 'form') b.classList.add('on');
     scanRes[k] = b.classList.contains('on') ? b.dataset.v : '';
+    const ei = $('scanPick').querySelector(`input[data-e="${k}"]`); if (ei) ei.value = scanRes[k];
     if (k === 'name') {
       const hh = hits.find(x => x.brand.toLowerCase() === (scanRes.name || '').toLowerCase());
       scanRes.hit = hh || null; scanRes.uses = hh ? hh.uses : '';
@@ -1926,9 +1940,9 @@ load(); render(); checkIncoming();
 if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 </script>
-<script src="rx.js?v=026"></script>
+<script src="rx.js?v=027"></script>
 <script src="meddb.js"></script>
 <script src="drive.js"></script>
-<script src="https://pbtcodelabs-pbt.github.io/help/widget.js" data-app="MS" data-ver="MS#026" defer></script> <!-- 🆘 MS0511TH014: PBT Help Desk -->
+<script src="https://pbtcodelabs-pbt.github.io/help/widget.js" data-app="MS" data-ver="MS#027" defer></script> <!-- 🆘 MS0511TH014: PBT Help Desk -->
 </body>
 </html>
