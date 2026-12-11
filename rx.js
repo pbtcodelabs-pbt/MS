@@ -64,7 +64,7 @@
     <div class="rxpbody" id="rxFormBody">
       <!-- ۱) نسخے کی تصویر -->
       <section class="rxscan">
-        <button type="button" class="rxcambig" onclick="$('rxPhCam').click()"><svg class="i"><use href="#rx-cam"/></svg><span>تصویر لیں</span></button>
+        <button type="button" class="rxcambig" onclick="rxCam(rxPhotoPick,'rxPhCam')"><svg class="i"><use href="#rx-cam"/></svg><span>تصویر لیں</span></button>
         <div class="rxscmid">
           <b>نسخے کی تصویر لیں</b>
           <div class="sb">کیمرے سے پورا نسخہ اسکین کریں</div>
@@ -628,7 +628,7 @@
     }
   };
 
-  // ---------- MS#022: نسخے کی تصویر سے دوائیں خود پڑھنا (OCR) ----------
+  // ---------- MS#023: نسخے کی تصویر سے دوائیں خود پڑھنا (OCR) ----------
   // چھپی ہوئی لکھائی / Tab. Cap. Syp. والی لائنیں اور شیلف کی جانی پہچانی دوائیں پہچانتا ہے؛ ہاتھ کی لکھائی کمزور پڑھتا ہے
   let rxScanTok = 0;
   const lev = (a, b) => {
@@ -691,7 +691,7 @@
     }
   }
 
-  // ---------- MS#022: آن لائن چیک (امریکی FDA کی کھلی ڈرگ لیبل ڈیٹا بیس + گوگل / Drugs.com کے لنک) ----------
+  // ---------- MS#023: آن لائن چیک (امریکی FDA کی کھلی ڈرگ لیبل ڈیٹا بیس + گوگل / Drugs.com کے لنک) ----------
   let chkRow = -1, chkTok = 0;
   const chkCut = (t, n) => { t = Array.isArray(t) ? t.join(' ') : String(t || ''); t = t.replace(/\s+/g, ' ').trim(); return t.length > n ? t.slice(0, n).replace(/\s\S*$/, '') + '…' : t; };
   async function fdaLookup(name) {
@@ -775,7 +775,28 @@
     catch (e) { toast('تصویر نہیں کھل سکی'); }
   };
   window.rxPhotoRemove = () => { rxPh.blob = null; rxPh.removed = true; showRxPhoto(); };
-  window.rxScanMed = () => { scanMode = 'rx'; loadOCR().catch(() => {}); $('camFile').click(); };
+  window.rxScanMed = () => { scanMode = 'rx'; loadOCR().catch(() => {}); rxCam(onScanImage, 'camFile'); };
+  // اپنا خاموش کیمرہ: فون کے کیمرے والی 3-2-1 گنتی اور ٹک ٹک آواز نہیں؛ نہ چلے تو پرانا طریقہ (فون کا کیمرہ)
+  window.rxCam = (cb, fallbackId) => {
+    const fb = () => { const el = $(fallbackId); if (el) el.click(); };
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { fb(); return; }
+    const box = document.createElement('div'); box.className = 'rxcamov';
+    box.innerHTML = '<video autoplay playsinline muted></video><button type="button" class="cx" aria-label="بند">×</button><button type="button" class="cs" aria-label="تصویر"></button>';
+    document.body.appendChild(box);
+    const v = box.querySelector('video'); v.muted = true;
+    let stream = null;
+    const close = () => { try { stream && stream.getTracks().forEach(t => t.stop()); } catch (e) {} box.remove(); };
+    box.querySelector('.cx').onclick = close;
+    navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' }, width: { ideal: 1920 } }, audio: false }).then(s => {
+      stream = s; v.srcObject = s; v.play().catch(() => {});
+      box.querySelector('.cs').onclick = () => {
+        if (!v.videoWidth) return;
+        const c = document.createElement('canvas'); c.width = v.videoWidth; c.height = v.videoHeight;
+        c.getContext('2d').drawImage(v, 0, 0);
+        c.toBlob(b => { close(); if (b) cb({ files: [new File([b], 'cam.jpg', { type: 'image/jpeg' })], value: '' }); }, 'image/jpeg', 0.92);
+      };
+    }).catch(() => { close(); fb(); });
+  };
   window.rxAddScanned = (r, blob) => {
     if (formRows.length === 1 && !rowHas(formRows[0]) && !formRows[0].mid) formRows = [];
     const row = blankRow(); row.name = r.name || ''; row.company = r.company || ''; row.potency = r.pot || ''; row.form = r.form || ''; row.uses = r.uses || '';
@@ -786,7 +807,7 @@
     toast(row.name ? '✔ دوائی کی معلومات لگ گئیں — غلط ہو تو درست کر لیں' : 'لکھائی نہیں پڑھی گئی — دوائی کا نام خود لکھیں');
   };
   window.rxSoon = what => toast(what + ' — یہ سہولت جلد شامل ہو گی');
-  window.rxThumbTap = () => { const b = $('rxPhBox'); if (b.querySelector('img')) rxPicOpen(b); else $('rxPhCam').click(); };
+  window.rxThumbTap = () => { const b = $('rxPhBox'); if (b.querySelector('img')) rxPicOpen(b); else rxCam(rxPhotoPick, 'rxPhCam'); };
   window.rxZoomView = () => { const b = $('rxPhBox'); if (b.querySelector('img')) rxPicOpen(b); else toast('پہلے نسخے کی تصویر لیں'); };
   window.rxPicOpen = el => {
     const im = el.querySelector('img'); if (!im) return;
