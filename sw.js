@@ -1,4 +1,4 @@
-const CACHE_NAME = 'medicine-shelf-MS#024';
+const CACHE_NAME = 'medicine-shelf-MS#026';
 const FILES = ['./', './index.html', './manifest.json', './icon.svg', './icon-192.png', './icon-512.png', './drive.js', './rx.js', './meddb.js',
   './fonts/JameelNooriNastaleeq.woff2', './fonts/JameelNooriNastaleeqKasheeda.woff2'];
 
@@ -22,6 +22,6 @@ self.addEventListener('fetch', e => {
       const copy = res.clone();
       caches.open(CACHE_NAME).then(c => c.put(e.request, copy)).catch(() => {});
       return res;
-    }).catch(() => caches.match(e.request))
+    }).catch(() => caches.match(e.request, { ignoreSearch: true }))
   );
 });

@@ -82,7 +82,7 @@
           <button type="button" class="vfdel" id="rxPhDel" onclick="rxPhotoRemove()" aria-label="تصویر ہٹائیں" hidden>×</button>
           <button type="button" class="vfpill" onclick="$('rxPhGal').click()"><span>تصویر لیں</span><svg class="i"><use href="#rx-cam"/></svg></button>
         </div>
-        <input type="file" id="rxPhCam" accept="image/*" style="display:none" onchange="rxPhotoPick(this)">
+        <input type="file" id="rxPhCam" accept="image/*" capture="environment" style="display:none" onchange="rxPhotoPick(this)">
         <input type="file" id="rxPhGal" accept="image/*" style="display:none" onchange="rxPhotoPick(this)">
       </section>
 
@@ -628,7 +628,7 @@
     }
   };
 
-  // ---------- MS#024: نسخے کی تصویر سے دوائیں خود پڑھنا (OCR) ----------
+  // ---------- MS#025: نسخے کی تصویر سے دوائیں خود پڑھنا (OCR) ----------
   // چھپی ہوئی لکھائی / Tab. Cap. Syp. والی لائنیں اور شیلف کی جانی پہچانی دوائیں پہچانتا ہے؛ ہاتھ کی لکھائی کمزور پڑھتا ہے
   let rxScanTok = 0;
   const lev = (a, b) => {
@@ -691,7 +691,7 @@
     }
   }
 
-  // ---------- MS#024: آن لائن چیک (امریکی FDA کی کھلی ڈرگ لیبل ڈیٹا بیس + گوگل / Drugs.com کے لنک) ----------
+  // ---------- MS#025: آن لائن چیک (امریکی FDA کی کھلی ڈرگ لیبل ڈیٹا بیس + گوگل / Drugs.com کے لنک) ----------
   let chkRow = -1, chkTok = 0;
   const chkCut = (t, n) => { t = Array.isArray(t) ? t.join(' ') : String(t || ''); t = t.replace(/\s+/g, ' ').trim(); return t.length > n ? t.slice(0, n).replace(/\s\S*$/, '') + '…' : t; };
   async function fdaLookup(name) {
@@ -778,8 +778,8 @@
   window.rxScanMed = () => { scanMode = 'rx'; loadOCR().catch(() => {}); rxCam(onScanImage, 'camFile'); };
   // اپنا خاموش کیمرہ: فون کے کیمرے والی 3-2-1 گنتی اور ٹک ٹک آواز نہیں؛ نہ چلے تو پرانا طریقہ (فون کا کیمرہ)
   window.rxCam = (cb, fallbackId) => {
-    // فون کے کیمرے (ٹائمر / ٹک ٹک آواز والے) پر واپس نہیں جاتے؛ نہ کھلے تو وجہ بتاتے ہیں
-    const fb = why => toast('کیمرہ نہیں کھلا' + (why ? ' (' + why + ')' : '') + ' — کیمرے کی اجازت دیں، یا گیلری سے تصویر چنیں');
+    // ایپ کا اپنا خاموش کیمرہ نہ کھلے تو وجہ بتا کر فون کا کیمرہ کھلتا ہے (تاکہ کیمرہ ہر حال میں ملے)
+    const fb = why => { toast('ایپ کا کیمرہ نہیں کھلا' + (why ? ' (' + why + ')' : '') + ' — فون کا کیمرہ کھول رہا ہوں'); setTimeout(() => { const el = $(fallbackId); if (el) el.click(); }, 900); };
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { fb('کیمرہ سپورٹ نہیں'); return; }
     const box = document.createElement('div'); box.className = 'rxcamov';
     box.innerHTML = '<video autoplay playsinline muted></video><button type="button" class="cx" aria-label="بند">×</button><button type="button" class="cs" aria-label="تصویر"></button>';
