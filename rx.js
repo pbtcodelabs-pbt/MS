@@ -139,6 +139,13 @@
       <section class="rxnote">
         <div class="rxnh"><span>نسخے سے متعلق نوٹ (اختیاری)</span><svg class="i"><use href="#rx-note"/></svg></div>
         <textarea id="rNote" dir="auto" placeholder="مثلاً بخار اور گلا خراب"></textarea>
+        <div class="rxdays">
+          <span class="dl">کتنے دن کی دوائی</span>
+          <input id="rDays" class="num" type="number" inputmode="numeric" min="1" max="365" placeholder="7">
+          <div class="dc">
+            <button type="button" onclick="$('rDays').value=3">3</button><button type="button" onclick="$('rDays').value=5">5</button><button type="button" onclick="$('rDays').value=7">7</button><button type="button" onclick="$('rDays').value=10">10</button><button type="button" onclick="$('rDays').value=15">15</button><button type="button" onclick="$('rDays').value=30">30</button>
+          </div>
+        </div>
       </section>
     </div>
 
@@ -398,7 +405,7 @@
     const isRx = !!(r && r.id);
     r = r || {};
     try { await Promise.all([document.fonts.load('40px Noori'), document.fonts.load('60px NooriKasheeda')]); } catch (e) {}
-    const W = 1080, PAD = 40, HEAD = 330, ROW = 340, FOOT = 170;
+    const W = 1080, PAD = 40, HEAD = 330, ROW = 640, FOOT = 170;
     const c = document.createElement('canvas');
     c.width = W; c.height = HEAD + ms.length * ROW + FOOT;
     const g = c.getContext('2d');
@@ -406,11 +413,11 @@
     const uf = (px, b) => `${b ? 'bold ' : ''}${px}px ${U}`, ef = (px, b) => `${b ? 'bold ' : ''}${px}px ${E}`;
     // پس منظر
     let bg = g.createLinearGradient(0, 0, W, c.height);
-    bg.addColorStop(0, '#ecfeff'); bg.addColorStop(.5, '#f5f3ff'); bg.addColorStop(1, '#fff1f2');
+    bg.addColorStop(0, '#e6f4f2'); bg.addColorStop(1, '#f4f7fa');
     g.fillStyle = bg; g.fillRect(0, 0, W, c.height);
     // سر
     let hg = g.createLinearGradient(0, 0, W, HEAD);
-    hg.addColorStop(0, '#0d9488'); hg.addColorStop(.5, '#0891b2'); hg.addColorStop(1, '#7c3aed');
+    hg.addColorStop(0, '#0f766e'); hg.addColorStop(1, '#0d9488');
     g.fillStyle = hg; rr(g, 0, 0, W, HEAD - 20, [0, 0, 50, 50]); g.fill();
     g.direction = 'rtl'; g.textAlign = 'right'; g.textBaseline = 'middle';
     const title = isRx ? '📋 نسخہ' : '💊 دوائیاں';
@@ -423,68 +430,79 @@
     g.font = uf(38);
     const line2 = [r.date ? `📅 ${fmtDate(r.date)}` : '', r.clinic ? `🏥 ${r.clinic}` : '', `${ms.length} دوائیاں`, r.note || ''].filter(Boolean).join('   •   ');
     g.fillText(fit(g, line2, W - 2 * PAD), W - PAD, 258);
-    // دوائیاں
+    // دوائیاں — بڑی صاف تصویر (پوری ڈبے کی، کٹے بغیر) اور بڑا نام، تاکہ میڈیکل سٹور والا آرام سے پہچان لے
+    // لکھائی کو چوڑائی میں سمیٹ کر کئی سطروں میں لکھنے والا مددگار
+    const wrapLines = (txt, max, maxLines) => {
+      const words = String(txt || '').split(/\s+/).filter(Boolean), out = []; let cur = '';
+      for (const w of words) {
+        const t = cur ? cur + ' ' + w : w;
+        if (g.measureText(t).width <= max || !cur) cur = t; else { out.push(cur); cur = w; }
+      }
+      if (cur) out.push(cur);
+      if (out.length > maxLines) { out.length = maxLines; out[maxLines - 1] = fit(g, out[maxLines - 1] + ' …', max); }
+      return out.map(x => fit(g, x, max));
+    };
     let y = HEAD;
     for (const m of ms) {
       g.save();
-      g.shadowColor = 'rgba(76,29,149,.18)'; g.shadowBlur = 20; g.shadowOffsetY = 8;
-      g.fillStyle = '#fff'; rr(g, PAD, y + 10, W - 2 * PAD, ROW - 30, 36); g.fill();
+      g.shadowColor = 'rgba(15,70,64,.2)'; g.shadowBlur = 22; g.shadowOffsetY = 8;
+      g.fillStyle = '#fff'; rr(g, PAD, y + 8, W - 2 * PAD, ROW - 26, 36); g.fill();
       g.restore();
-      // کیپسول پٹی
-      let cg = g.createLinearGradient(0, y + 40, 0, y + ROW - 50);
-      cg.addColorStop(0, '#f43f5e'); cg.addColorStop(.5, '#f43f5e'); cg.addColorStop(.5, '#fbbf24'); cg.addColorStop(1, '#fbbf24');
-      g.fillStyle = cg; rr(g, W - PAD - 26, y + 40, 12, ROW - 90, 6); g.fill();
-      // تصویر
-      const px = PAD + 24, py = y + 34, ps = ROW - 88;
-      g.fillStyle = '#ede9fe'; rr(g, px, py, ps, ps, 24); g.fill();
+      g.fillStyle = '#0f766e'; rr(g, W - PAD - 14, y + 8, 14, ROW - 26, [0, 36, 36, 0]); g.fill();
+      // بڑی تصویر (بائیں طرف) — سفید خانہ، پوری تصویر نظر آئے
+      const ps = ROW - 26 - 48, px = PAD + 24, py = y + 8 + 24;
+      g.fillStyle = '#f1f5f9'; rr(g, px, py, ps, ps, 26); g.fill();
       let img = null;
       if (m.photo) { try { const u = await Photos.url(m.photo); if (u) img = await loadImg(u); } catch (e) {} }
       g.textAlign = 'center';
       if (img) {
-        g.save(); rr(g, px, py, ps, ps, 24); g.clip();
-        const k = Math.max(ps / img.width, ps / img.height), iw = img.width * k, ih = img.height * k;
+        g.save(); rr(g, px, py, ps, ps, 26); g.clip();
+        g.fillStyle = '#fff'; g.fillRect(px, py, ps, ps);
+        g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high';
+        const k = Math.min(ps / img.width, ps / img.height), iw = img.width * k, ih = img.height * k;
         g.drawImage(img, px + (ps - iw) / 2, py + (ps - ih) / 2, iw, ih); g.restore();
-      } else { g.font = '90px sans-serif'; g.fillText('💊', px + ps / 2, py + ps / 2); }
-      // لکھائی
-      const tx = W - PAD - 50, tw = tx - (px + ps + 30);
-      g.textAlign = 'right'; g.fillStyle = '#0f766e';
-      g.font = isLatin(m.name) ? ef(52, true) : uf(56, true);
-      g.direction = isLatin(m.name) ? 'ltr' : 'rtl';
-      g.fillText(fit(g, m.name, tw - 170), tx, y + 70);
-      g.direction = 'rtl';
+        g.strokeStyle = '#cfe5e1'; g.lineWidth = 3; rr(g, px, py, ps, ps, 26); g.stroke();
+      } else { g.fillStyle = '#94a3b8'; g.font = '150px sans-serif'; g.fillText('💊', px + ps / 2, py + ps / 2); }
+      // لکھائی (دائیں طرف) — نام بہت بڑا
+      const tx = W - PAD - 40, tw = tx - (px + ps + 28);
+      g.textAlign = 'right'; g.direction = 'rtl';
+      const lat = isLatin(m.name);
+      g.fillStyle = '#0f766e'; g.font = lat ? ef(66, true) : uf(72, true);
+      g.direction = lat ? 'ltr' : 'rtl'; g.textAlign = lat ? 'left' : 'right';
+      const nx = lat ? tx - tw : tx;
+      let ly = py + 54;
+      for (const ln of wrapLines(m.name, tw, 2)) { g.fillText(ln, nx, ly); ly += lat ? 78 : 88; }
+      g.direction = 'rtl'; g.textAlign = 'right';
+      if (m.potency || m.form) {
+        g.fillStyle = '#b45309'; g.font = ef(54, true);
+        let fx = tx;
+        if (m.potency) { g.direction = 'ltr'; g.textAlign = 'right'; const pt = fit(g, m.potency, tw * 0.7); g.fillText(pt, fx, ly); fx -= g.measureText(pt).width + 28; }
+        if (m.form) { g.direction = 'rtl'; g.textAlign = 'right'; g.font = uf(50, true); g.fillText((m.potency ? '•  ' : '') + m.form, fx, ly); }
+        ly += 74; g.direction = 'rtl'; g.textAlign = 'right';
+      }
+      if (m.company) {
+        g.fillStyle = '#334155'; g.font = isLatin(m.company) ? ef(46, true) : uf(46, true);
+        g.fillText(fit(g, '🏭 ' + m.company, tw), tx, ly); ly += 64;
+      }
+      g.textAlign = 'right'; g.direction = 'rtl';
+      if (m.uses) { g.fillStyle = '#0f172a'; g.font = uf(40); for (const ln of wrapLines('علامات: ' + m.uses, tw, 2)) { g.fillText(ln, tx, ly); ly += 56; } }
+      if (m.note) { g.fillStyle = '#4b5d7a'; g.font = uf(38); for (const ln of wrapLines('💊 ' + m.note, tw, 2)) { g.fillText(ln, tx, ly); ly += 52; } }
       if (m.price !== '' && m.price != null) {
-        g.font = ef(36, true); const pt = fmtPrice(m.price), pw = g.measureText(pt).width + 36;
-        const bx = px + ps + 30;
-        g.fillStyle = '#ccfbf1'; rr(g, bx, y + 44, pw, 54, 27); g.fill();
-        g.fillStyle = '#0f766e'; g.textAlign = 'center'; g.direction = 'ltr'; g.fillText(pt, bx + pw / 2, y + 72);
+        g.font = ef(40, true); const pt = fmtPrice(m.price), pw = g.measureText(pt).width + 40;
+        const bx = px + ps + 28, by = y + ROW - 26 - 24 - 62;
+        g.fillStyle = '#d9f3ef'; rr(g, bx, by, pw, 62, 31); g.fill();
+        g.fillStyle = '#0f766e'; g.textAlign = 'center'; g.direction = 'ltr'; g.fillText(pt, bx + pw / 2, by + 33);
         g.direction = 'rtl'; g.textAlign = 'right';
       }
-      let ly = y + 130;
-      if (m.potency || m.form) {
-        g.fillStyle = '#b45309'; g.font = ef(40, true);
-        let fx = tx;
-        if (m.potency) {
-          g.direction = 'ltr'; const pt = fit(g, '⚖️ ' + m.potency, tw * 0.62);
-          g.fillText(pt, fx, ly); fx -= g.measureText(pt).width + 30;
-        }
-        if (m.form) { g.direction = 'rtl'; g.font = uf(40, true); g.fillText((m.potency ? '•  ' : '') + m.form, fx, ly); }
-        ly += 54; g.direction = 'rtl';
-      }
-      g.fillStyle = '#64748b'; g.font = isLatin(m.company) ? ef(36) : uf(36);
-      if (m.company) { g.fillText(fit(g, '🏭 ' + m.company, tw), tx, ly); ly += 52; }
-      g.fillStyle = '#0f172a'; g.font = uf(36);
-      if (m.uses) { g.fillText(fit(g, 'علامات: ' + m.uses, tw), tx, ly); ly += 52; }
-      g.fillStyle = '#6d28d9'; g.font = uf(34);
-      if (m.note) { g.fillText(fit(g, '💊 ' + m.note, tw), tx, ly); }
       y += ROW;
     }
     // پاؤں
     const tot = rxTotal(ms);
     g.fillStyle = '#0f766e'; g.textAlign = 'right'; g.font = uf(46, true);
     if (tot) g.fillText(`💰 کل قیمت: ${fmtPrice(tot)}`, W - PAD, y + 50);
-    g.fillStyle = '#7c3aed'; g.textAlign = 'left'; g.font = `44px NooriKasheeda, ${U}`;
+    g.fillStyle = '#0f766e'; g.textAlign = 'left'; g.font = `44px NooriKasheeda, ${U}`;
     g.fillText('💊 میڈیسن شیلف', PAD, y + 120);
-    const blob = await new Promise(res => c.toBlob(res, 'image/jpeg', .9));
+    const blob = await new Promise(res => c.toBlob(res, 'image/jpeg', .95));
     const base = (r.who || ms[0]?.name || 'rx').replace(/[^\w؀-ۿ]+/g, '-').slice(0, 30);
     const name = `${isRx ? 'nuskha' : 'dawai'}-${base}-${r.date || today()}.jpg`;
     return { blob, name, file: new File([blob], name, { type: 'image/jpeg' }) };
@@ -548,7 +566,7 @@
     formRxId = id || null;
     const r = rxs.find(x => x.id === id) || { who: curCat && curCat !== '-' ? curCat : '', date: today() };
     $('rxFormMode').textContent = id ? 'نسخہ تبدیل کریں' : 'نیا نسخہ';
-    $('rWho').value = r.who || ''; $('rDoctor').value = r.doctor || ''; $('rDate').value = r.date || ''; $('rNote').value = r.note || '';
+    $('rWho').value = r.who || ''; $('rDoctor').value = r.doctor || ''; $('rDate').value = r.date || ''; $('rNote').value = r.note || ''; $('rDays').value = r.days || '';
     formRows = (r.meds || []).map(medById).filter(Boolean).map(m => rowFromMed(m, false));
     if (!formRows.length) formRows.push(blankRow());
     rxPh = { id: r.photo || null, blob: null, removed: false };
@@ -878,7 +896,7 @@
       try { await Photos.put(pid, rxPh.blob); if (photo) Photos.del(photo); photo = pid; }
       catch (e) { toast('تصویر محفوظ نہیں ہو سکی'); }
     } else if (rxPh.removed && photo) { Photos.del(photo); photo = ''; }
-    const data = { who, doctor, date, note: $('rNote').value.trim(), meds: ids, photo, updated: Date.now() };
+    const data = { who, doctor, date, note: $('rNote').value.trim(), days: Math.max(0, Math.min(365, parseInt($('rDays').value, 10) || 0)) || '', meds: ids, photo, updated: Date.now() };
     let id = formRxId;
     if (id) { const r = rxs.find(x => x.id === id); if (r) Object.assign(r, data); else id = null; }
     if (!id) { id = 'r' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5); rxs.push({ id, created: Date.now(), ...data }); }
@@ -907,6 +925,29 @@
     } finally { rxSaving = false; }
   };
 
+  // ---------- خوراک (1+1+1) سے روزانہ تعداد اور کل تعداد ----------
+  const fmtNum = n => (Math.round(n * 100) / 100).toString();
+  function doseOf(txt) {
+    let t = String(txt || '').replace(/[۰-۹]/g, c => String(c.charCodeAt(0) - 0x06F0)).replace(/[٠-٩]/g, c => String(c.charCodeAt(0) - 0x0660)).replace(/[٫]/g, '.');
+    t = t.replace(/(\d)\s*½/g, '$1.5').replace(/½/g, '0.5');
+    const val = x => { const m = x.match(/^(\d+(?:\.\d+)?)\s*\/\s*(\d+)$/); return m ? Number(m[1]) / Number(m[2]) : Number(x); };
+    const m = t.match(/(\d+(?:[.\/]\d+)?(?:\s*[+\-–—×xX]\s*\d+(?:[.\/]\d+)?)+)/);
+    if (m && /[+\-–—]/.test(m[1])) { const parts = m[1].split(/\s*[+\-–—]\s*/).map(val).filter(n => !isNaN(n)); if (parts.length > 1) return parts.reduce((a, b) => a + b, 0); }
+    const W = { 'ایک': 1, 'دو': 2, 'تین': 3, 'چار': 4, 'پانچ': 5 };
+    const w = t.match(/(\d+|ایک|دو|تین|چار|پانچ)\s*(?:بار|دفعہ|مرتبہ|ٹائم)/);
+    if (w) return W[w[1]] || Number(w[1]) || 0;
+    const slots = ['صبح', 'دوپہر', 'شام', 'رات'].filter(x => t.includes(x)).length;
+    return slots;
+  }
+  // قسم کے مطابق گنتی کی اکائی؛ سیرپ/قطرے/کریم وغیرہ گنے نہیں جا سکتے
+  function unitOf(form) {
+    const f = String(form || '').trim();
+    if (!f || f === 'گولی') return 'گولیاں';
+    if (f === 'کیپسول') return 'کیپسول';
+    if (f === 'انجکشن') return 'انجکشن';
+    if (f === 'ساشے') return 'ساشے';
+    return '';
+  }
   // ---------- پرنٹ (جو صفحے پر لکھا ہے وہی) ----------
   window.rxFormPrint = async function () {
     const rows = formRows.filter(r => r.name.trim());
@@ -918,9 +959,21 @@
     if (rxPh.blob) u = URL.createObjectURL(rxPh.blob);
     else if (rxPh.id && !rxPh.removed) u = await Photos.url(rxPh.id).catch(() => null);
     const sex = '', age = '', clinic = '', date = $('rDate').value, note = $('rNote').value.trim();
-    const info = [who ? `مریض: <b>${esc(who)}</b>${age || sex ? ' (' + esc([age ? age + ' سال' : '', sex].filter(Boolean).join(' / ')) + ')' : ''}` : '', doctor ? `ڈاکٹر: <b>${esc(doctor)}</b>` : '', clinic ? `کلینک: ${esc(clinic)}` : '', date ? `تاریخ: ${esc(fmtDate(date))}` : ''].filter(Boolean).join(' &nbsp;|&nbsp; ');
-    area.innerHTML = `<h1>📋 ڈاکٹر کا نسخہ</h1><div>${info}</div>
-      ${rows.length ? `<table><tr><th>#</th><th>دوائی</th><th>طاقت</th><th>کمپنی</th><th>قسم</th><th>علامات</th><th>طریقۂ استعمال</th></tr>${rows.map((r, i) => `<tr><td>${i + 1}</td><td dir="auto"><b>${esc(r.name)}</b></td><td dir="ltr">${esc(r.potency)}</td><td dir="auto">${esc(r.company)}</td><td>${esc(r.form)}</td><td dir="auto">${esc(r.uses)}</td><td dir="auto">${esc(r.note)}</td></tr>`).join('')}</table>` : ''}
+    const days = Math.max(0, parseInt($('rDays').value, 10) || 0);
+    const info = [doctor ? `ڈاکٹر: <b>${esc(doctor)}</b>` : '', clinic ? `کلینک: ${esc(clinic)}` : '', date ? `تاریخ: ${esc(fmtDate(date))}` : ''].filter(Boolean).join(' &nbsp;|&nbsp; ');
+    let grand = 0, anyTot = false;
+    const body = rows.map((r, i) => {
+      const per = doseOf(r.note), tot = days && per ? Math.ceil(per * days - 1e-9) : 0, un = unitOf(r.form);
+      if (tot && un) { grand += 0; anyTot = true; }
+      const totTxt = tot && un ? `<b style="font-size:18px">${tot}</b> ${esc(un)}` : '—';
+      return `<tr><td>${i + 1}</td><td dir="auto"><b>${esc(r.name)}</b></td><td dir="ltr">${esc(r.potency)}</td><td dir="auto">${esc(r.company)}</td><td>${esc(r.form)}</td><td dir="auto">${esc(r.uses)}</td><td dir="auto">${esc(r.note)}</td><td>${per ? fmtNum(per) : '—'}</td><td>${totTxt}</td></tr>`;
+    }).join('');
+    area.innerHTML = `<h1>📋 ڈاکٹر کا نسخہ</h1>
+      <div style="font-size:24px;margin:2px 0 4px">مریض: <b>${who ? esc(who) : '________________'}</b></div>
+      ${days ? `<div style="font-size:21px;margin-bottom:4px"><b>${days} دن</b> کی دوائی</div>` : ''}
+      <div>${info}</div>
+      ${rows.length ? `<table><tr><th>#</th><th>دوائی</th><th>طاقت</th><th>کمپنی</th><th>قسم</th><th>علامات</th><th>طریقۂ استعمال</th><th>روزانہ</th><th>${days ? days + ' دن کی کل تعداد' : 'کل تعداد'}</th></tr>${body}</table>` : ''}
+      ${rows.length && !days ? '<div style="margin-top:6px;font-size:13px">کل تعداد کے لیے نسخے میں «کتنے دن کی دوائی» لکھیں</div>' : ''}
       ${note ? `<div style="margin-top:8px" dir="auto">📝 ${esc(note)}</div>` : ''}
       ${u ? `<div><img id="rxPrintImg" src="${u}" alt=""></div>` : ''}
       <div style="margin-top:10px;font-size:13px">💊 میڈیسن شیلف</div>`;

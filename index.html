@@ -659,7 +659,7 @@
   .rxlight { position: fixed; inset: 0; z-index: 40; background: rgba(0,0,0,.88); display: flex; align-items: center; justify-content: center; padding: 12px; }
   .rxlight img { max-width: 100%; max-height: 100%; object-fit: contain; }
   /* =====================================================================
-     MS#027 — نیا یکساں ڈیزائن (صرف UI/UX): ایک ہی رنگ، نرم سائے، گول کارڈ، کم جگہ
+     MS#029 — نیا یکساں ڈیزائن (صرف UI/UX): ایک ہی رنگ، نرم سائے، گول کارڈ، کم جگہ
      منطق، ڈیٹا، بٹنوں کے نام اور ان کے فنکشن بالکل وہی ہیں
      ===================================================================== */
   :root {
@@ -912,6 +912,13 @@
   .rxscanst.ok { background: #e6f7f3; border-color: #7fcbbf; color: var(--t-dark); }
   @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
 
+  /* MS#029: نسخے میں دنوں کا خانہ */
+  .rxdays { display: flex; flex-wrap: wrap; align-items: center; gap: calc(var(--u) * 10); margin-top: calc(var(--u) * 10); }
+  .rxdays .dl { font-size: calc(var(--u) * 33); font-weight: bold; color: var(--t-dark); }
+  .rxdays input { width: calc(var(--u) * 150); text-align: center; background: #fff; border: calc(var(--u) * 3) solid #9fd3cc; border-radius: calc(var(--u) * 20); font-size: calc(var(--u) * 38); font-weight: bold; padding: calc(var(--u) * 4) 0; font-family: system-ui, sans-serif; }
+  .rxdays .dc { display: flex; gap: calc(var(--u) * 8); flex-wrap: wrap; }
+  .rxdays .dc button { min-width: calc(var(--u) * 78); height: calc(var(--u) * 60); border-radius: calc(var(--u) * 30); background: var(--t-tint); border: calc(var(--u) * 2.5) solid var(--t-edge); color: var(--t-pri); font: bold calc(var(--u) * 32) system-ui, sans-serif; }
+  .rxdays .dc button:active { transform: scale(.94); }
   #rxPrintArea { display: none; }
   @media print {
     body { background: #fff !important; }
@@ -935,7 +942,7 @@
       <button class="menu-btn" onclick="openBox('menuBox')" aria-label="مینو">☰</button>
     </div>
   </div>
-  <div class="sub" style="display:flex;justify-content:space-between;align-items:center">دوائیوں کا مکمل ریکارڈ <span class="badge" id="homeVersionBadge">MS#027</span></div>
+  <div class="sub" style="display:flex;justify-content:space-between;align-items:center">دوائیوں کا مکمل ریکارڈ <span class="badge" id="homeVersionBadge">MS#029</span></div>
   <div class="search">
     <span>🔍</span>
     <input id="q" type="search" dir="auto" placeholder="دوائی، طاقت، نام، بیماری یا تاریخ لکھیں…" autocomplete="off" oninput="render()">
@@ -1089,7 +1096,7 @@
     <input type="file" id="restoreFile" accept=".json,application/json" style="display:none" onchange="restore(this)">
     <input type="file" id="recvFile" accept=".json,application/json" style="display:none" onchange="receiveFile(this)">
     <button id="btnDriveOff" hidden>🔌 ڈرائیو سے الگ کریں</button>
-    <p class="hint" style="text-align:center">ورژن <span class="num">MS#027</span> — ڈیٹا اسی فون میں محفوظ ہے، وقتاً فوقتاً بیک اپ بنا لیں</p>
+    <p class="hint" style="text-align:center">ورژن <span class="num">MS#029</span> — ڈیٹا اسی فون میں محفوظ ہے، وقتاً فوقتاً بیک اپ بنا لیں</p>
   </div>
 </div>
 
@@ -1106,7 +1113,7 @@
 <div class="toast" id="toast"></div>
 
 <script>
-const APP_VERSION = 'MS#027';
+const APP_VERSION = 'MS#029';
 const UPDATE_NOTE = 'نسخے کا نیا ڈیزائن: نسخے کی تصویر سے دوائیں خود پڑھ کر لگتی ہیں اور ہر دوا کا آن لائن چیک';
 const KEY = 'medicineShelf.v1';
 const KEY_BAK = 'medicineShelf.v1.bak';
@@ -1424,12 +1431,12 @@ function compressPhoto(file) {
   return new Promise((res, rej) => {
     const img = new Image();
     img.onload = () => {
-      const k = Math.min(1, 1000 / Math.max(img.width, img.height));
+      const k = Math.min(1, 1400 / Math.max(img.width, img.height));
       const c = document.createElement('canvas');
       c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
       c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
       URL.revokeObjectURL(img.src);
-      c.toBlob(b => b ? res(b) : rej(), 'image/jpeg', 0.82);
+      c.toBlob(b => b ? res(b) : rej(), 'image/jpeg', 0.88);
     };
     img.onerror = rej;
     img.src = URL.createObjectURL(file);
@@ -1940,9 +1947,9 @@ load(); render(); checkIncoming();
 if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 </script>
-<script src="rx.js?v=027"></script>
+<script src="rx.js?v=029"></script>
 <script src="meddb.js"></script>
 <script src="drive.js"></script>
-<script src="https://pbtcodelabs-pbt.github.io/help/widget.js" data-app="MS" data-ver="MS#027" defer></script> <!-- 🆘 MS0511TH014: PBT Help Desk -->
+<script src="https://pbtcodelabs-pbt.github.io/help/widget.js" data-app="MS" data-ver="MS#029" defer></script> <!-- 🆘 MS0511TH014: PBT Help Desk -->
 </body>
 </html>
