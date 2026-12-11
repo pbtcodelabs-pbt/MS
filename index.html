@@ -498,6 +498,61 @@
   .hdrBtns > .dchip .dl { width: 23px; height: 21px; }
   .hdrBtns > .menu-btn:first-child { background: none !important; box-shadow: none !important; border-radius: 999px; }
   .hdrBtns .pbthd-sos { box-sizing: border-box; height: 42px; padding: 0 14px !important; font-size: 14px !important; border-radius: 999px !important; }
+  /* MS#020 (#667): نسخے کا پورا صفحہ */
+  #rxFormBox.rxpgov { align-items: stretch; justify-content: center; background: linear-gradient(160deg, #ecfeff, #f5f3ff 50%, #fff1f2); backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .rxpage { width: 100%; max-width: 620px; height: 100%; display: flex; flex-direction: column;
+    background: radial-gradient(circle at 10% 5%, #a7f3d0 0, transparent 38%), radial-gradient(circle at 95% 40%, #c4b5fd 0, transparent 42%), radial-gradient(circle at 10% 80%, #fbcfe8 0, transparent 42%), linear-gradient(160deg, #ecfeff, #f5f3ff 50%, #fff1f2); }
+  .rxphead { display: grid; grid-template-columns: 48px 1fr 48px; align-items: center; gap: 4px; padding: 8px 12px 10px; padding-top: calc(8px + env(safe-area-inset-top, 0px));
+    background: linear-gradient(135deg, #0d9488, #0891b2 45%, #7c3aed); color: #fff; border-radius: 0 0 26px 26px; box-shadow: 0 6px 18px rgba(30,27,75,.3); flex: none; }
+  .rxpico { font-size: 30px; text-align: center; }
+  .rxptitle { text-align: center; line-height: 1.4; }
+  .rxphead h2 { margin: 0; font-family: 'NooriKasheeda', 'Noori', serif; font-size: 28px; font-weight: normal; color: #fff; text-shadow: 0 2px 3px rgba(0,0,0,.3); }
+  .rxpmode { font-size: 14px; opacity: .9; }
+  .rxpback { width: 44px; height: 44px; border: 0; border-radius: 50%; background: rgba(255,255,255,.25); color: #fff; font-size: 24px; line-height: 1; cursor: pointer; box-shadow: 0 3px 0 rgba(0,0,0,.2); }
+  .rxpbody { flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 12px 14px 18px; }
+  .rxpc { background: rgba(255,255,255,.93); border-radius: 22px; padding: 10px 12px 12px; margin-bottom: 12px; box-shadow: 0 4px 0 rgba(99,102,241,.16), 0 8px 16px rgba(30,27,75,.08); }
+  .rxpage label { margin-top: 6px; font-size: 16px; }
+  .rxpc > label:first-child { margin-top: 0; }
+  .rxpage .field { padding: 4px 12px; font-size: 17px; border-radius: 30px; }
+  .rxpage textarea.field { border-radius: 22px; min-height: 70px; }
+  .rxpph { display: flex; gap: 12px; align-items: center; }
+  .rxphbox { flex: none; width: 92px; height: 116px; border-radius: 16px; border: 2px dashed #14b8a6; background: #f0fdfa; display: flex; align-items: center; justify-content: center; overflow: hidden; text-align: center; font-size: 15px; color: #0f766e; cursor: pointer; line-height: 1.6; }
+  .rxphbox img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .rxphtxt { flex: 1; min-width: 0; }
+  .rxphtxt b { font-size: 20px; color: #6d28d9; }
+  .rxphbtns { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
+  .rxphbtns .btn { border-radius: 30px; padding: 2px 12px; font-size: 16px; }
+  .rxg2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; align-items: end; }
+  .rxg2 > div { min-width: 0; }
+  .rxmh b { color: #0f766e; font-size: 20px; }
+  .rmrow { display: flex; gap: 8px; align-items: flex-start; background: #fff; border-radius: 18px; padding: 10px; margin-top: 8px; border-right: 5px solid #14b8a6; box-shadow: 0 2px 10px rgba(15,23,42,.08); }
+  .rmph { flex: none; width: 52px; height: 52px; border-radius: 14px; background: #ede9fe; display: flex; align-items: center; justify-content: center; font-size: 26px; overflow: hidden; }
+  .rmph img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .rmph:not(.has) { display: none; }
+  .rmbody { flex: 1; min-width: 0; }
+  .rmbody .rxg2 { margin-top: 0; }
+  .rmdel { flex: none; width: 34px; height: 34px; border: 0; border-radius: 50%; background: linear-gradient(180deg, #fecdd3, #fb7185); color: #7f1d1d; font-size: 15px; cursor: pointer; box-shadow: 0 3px 0 #be123c; }
+  .rminfo { border: 0; background: linear-gradient(180deg, #dcfce7, #86efac); color: #14532d; border-radius: 30px; padding: 0 14px; font: inherit; font-size: 15px; margin-top: 8px; cursor: pointer; box-shadow: 0 3px 0 #15803d; }
+  .rmmore { margin-top: 2px; }
+  .rmmore[hidden] { display: none; }
+  .rmmore textarea.field { min-height: 62px; }
+  .rxpbar { flex: none; display: flex; gap: 8px; padding: 10px 12px; padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px)); background: rgba(255,255,255,.94); border-radius: 22px 22px 0 0; box-shadow: 0 -6px 16px rgba(30,27,75,.18); }
+  .rxpbar .btn { flex: 1; padding: 6px 4px; font-size: 17px; border-radius: 40px; white-space: nowrap; }
+  .rxpbar .btn.save { flex: 1.6; }
+  .rxpic { margin-top: 6px; max-height: 150px; border-radius: 16px; overflow: hidden; background: #fff; text-align: center; cursor: pointer; box-shadow: 0 3px 0 rgba(99,102,241,.2); }
+  .rxpic img { max-width: 100%; max-height: 150px; object-fit: contain; display: inline-block; }
+  .rxlight { position: fixed; inset: 0; z-index: 40; background: rgba(0,0,0,.88); display: flex; align-items: center; justify-content: center; padding: 12px; }
+  .rxlight img { max-width: 100%; max-height: 100%; object-fit: contain; }
+  #rxPrintArea { display: none; }
+  @media print {
+    body { background: #fff !important; }
+    body > *:not(#rxPrintArea) { display: none !important; }
+    #rxPrintArea { display: block !important; direction: rtl; color: #000; background: #fff; padding: 0 8px; font-size: 16px; line-height: 1.7; }
+    #rxPrintArea h1 { margin: 0 0 6px; font-size: 28px; font-weight: normal; }
+    #rxPrintArea table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+    #rxPrintArea td, #rxPrintArea th { border: 1px solid #777; padding: 3px 8px; text-align: right; font-size: 15px; vertical-align: top; }
+    #rxPrintArea img { max-width: 100%; max-height: 360px; margin-top: 10px; }
+  }
 </style>
 </head>
 <body>
@@ -511,7 +566,7 @@
       <button class="menu-btn" onclick="openBox('menuBox')" aria-label="مینو">☰</button>
     </div>
   </div>
-  <div class="sub" style="display:flex;justify-content:space-between;align-items:center">دوائیوں کا مکمل ریکارڈ <span class="badge" id="homeVersionBadge">MS#019</span></div>
+  <div class="sub" style="display:flex;justify-content:space-between;align-items:center">دوائیوں کا مکمل ریکارڈ <span class="badge" id="homeVersionBadge">MS#020</span></div>
   <div class="search">
     <span>🔍</span>
     <input id="q" type="search" dir="auto" placeholder="دوائی، طاقت، نام، بیماری یا تاریخ لکھیں…" autocomplete="off" oninput="render()">
@@ -664,7 +719,7 @@
     <input type="file" id="restoreFile" accept=".json,application/json" style="display:none" onchange="restore(this)">
     <input type="file" id="recvFile" accept=".json,application/json" style="display:none" onchange="receiveFile(this)">
     <button id="btnDriveOff" hidden>🔌 ڈرائیو سے الگ کریں</button>
-    <p class="hint" style="text-align:center">ورژن <span class="num">MS#019</span> — ڈیٹا اسی فون میں محفوظ ہے، وقتاً فوقتاً بیک اپ بنا لیں</p>
+    <p class="hint" style="text-align:center">ورژن <span class="num">MS#020</span> — ڈیٹا اسی فون میں محفوظ ہے، وقتاً فوقتاً بیک اپ بنا لیں</p>
   </div>
 </div>
 
@@ -681,8 +736,8 @@
 <div class="toast" id="toast"></div>
 
 <script>
-const APP_VERSION = 'MS#019';
-const UPDATE_NOTE = 'اوپر کے تینوں بٹن (Help Desk، ڈرائیو، مینو) ایک لائن میں، ایک سائز اور برابر فاصلے پر';
+const APP_VERSION = 'MS#020';
+const UPDATE_NOTE = 'نسخے کا نیا پورا صفحہ: تصویر، مریض، ڈاکٹر، دوائی کا نام اور علامات وہیں لکھیں، محفوظ کریں تو سرچ بار میں مل جائیں';
 const KEY = 'medicineShelf.v1';
 const KEY_BAK = 'medicineShelf.v1.bak';
 const OCR_SRC = 'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';
@@ -768,6 +823,12 @@ function people() {
   return map;
 }
 
+// دوائی جس نسخے میں ہے اس کا ڈاکٹر اور کلینک (دوائی کی تلاش میں بھی ملے)
+function rxDocParts(m) {
+  const r = rxs.find(x => (x.meds || []).includes(m.id));
+  if (!r || !r.doctor) return r && r.clinic ? [r.clinic] : [];
+  return [r.doctor, 'ڈاکٹر', ...(r.clinic ? [r.clinic] : [])];
+}
 function visibleList() {
   const raw = $('q').value.trim();
   const q = norm(raw);
@@ -781,11 +842,11 @@ function visibleList() {
       else if (n.includes(q)) score = 1;
       else if (norm(m.company).includes(q) || norm(m.potency).includes(q) || norm(m.form).includes(q)) score = 2;
       else if (norm(m.uses).includes(q) || norm(m.note).includes(q)) score = 3;
-      else if (norm(m.who).includes(q)) score = 4;
+      else if (norm(m.who).includes(q) || rxDocParts(m).some(p => norm(p).includes(q))) score = 4;
       else if (norm(fmtDate(m.date)).includes(q) || norm(m.date).includes(q)) score = 5;
       else if (words.length > 1) {
         // کئی الفاظ: کسی بھی ترتیب میں، ہر لفظ کسی نہ کسی خانے میں ہو
-        const hay = [m.name, m.potency, m.form, m.company, m.uses, m.note, m.who, fmtDate(m.date)].map(norm).join('|');
+        const hay = [m.name, m.potency, m.form, m.company, m.uses, m.note, m.who, fmtDate(m.date), ...rxDocParts(m)].map(norm).join('|');
         if (words.every(w => hay.includes(w))) score = 6;
       }
       return { m, score };
@@ -1486,7 +1547,7 @@ window.MS_HOST = {
   snapshotRx: () => rxs,
   replace: (arr, rxArr) => { meds = arr.filter(m => m && m.name).map(m => ({ ...m, id: m.id || newId() })); if (Array.isArray(rxArr)) rxs = rxArr; persist(); render(); },
   toast, openBox, closeBox, Photos,
-  photoIds: () => meds.map(m => m.photo).filter(Boolean),
+  photoIds: () => [...meds.map(m => m.photo), ...rxs.map(r => r.photo)].filter(Boolean),
   refresh: () => render()
 };
 
@@ -1497,6 +1558,6 @@ if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catc
 <script src="rx.js"></script>
 <script src="meddb.js"></script>
 <script src="drive.js"></script>
-<script src="https://pbtcodelabs-pbt.github.io/help/widget.js" data-app="MS" data-ver="MS#019" defer></script> <!-- 🆘 MS0511TH014: PBT Help Desk -->
+<script src="https://pbtcodelabs-pbt.github.io/help/widget.js" data-app="MS" data-ver="MS#020" defer></script> <!-- 🆘 MS0511TH014: PBT Help Desk -->
 </body>
 </html>

@@ -25,40 +25,69 @@
   </div>
 </div>
 
-<div class="overlay" id="rxFormBox" style="z-index:18" onclick="if(event.target===this)closeBox('rxFormBox')">
-  <div class="sheet">
-    <h2 id="rxFormTitle">نیا نسخہ</h2>
-    <label>کس کا نسخہ ہے؟</label>
-    <input class="field" id="rWho" dir="auto" list="whoList" placeholder="مثلاً عبدالحفیظ" onchange="rxWhoChanged()">
-    <div class="pfrow">
-      <div><label>عمر</label><input class="field num" id="rAge" inputmode="numeric" dir="ltr" placeholder="35"></div>
-      <div><label>جنس</label><select class="field" id="rSex"><option value="">—</option><option>مرد</option><option>عورت</option><option>بچہ</option></select></div>
+<div class="overlay rxpgov" id="rxFormBox" style="z-index:18">
+  <div class="rxpage">
+    <div class="rxphead">
+      <span class="rxpico">🩺</span>
+      <div class="rxptitle"><h2 id="rxFormTitle">ڈاکٹر کا نسخہ</h2><div class="rxpmode" id="rxFormMode">نیا نسخہ</div></div>
+      <button type="button" class="rxpback" onclick="closeBox('rxFormBox')" aria-label="واپس">←</button>
     </div>
-    <label>ڈاکٹر کا نام</label>
-    <input class="field" id="rDoctor" dir="auto" list="doctorList" placeholder="مثلاً ڈاکٹر احمد" onchange="rxDoctorChanged()">
-    <datalist id="doctorList"></datalist>
-    <label>کلینک / اسپتال <span class="hint">(اختیاری)</span></label>
-    <input class="field" id="rClinic" dir="auto" list="clinicList" placeholder="مثلاً الاحمد میڈیکل سنٹر">
-    <datalist id="clinicList"></datalist>
-    <label>تاریخ</label>
-    <input class="field num" id="rDate" type="date">
-    <label>نوٹ <span class="hint">(بیماری، اسپتال وغیرہ)</span></label>
-    <input class="field" id="rNote" dir="auto" placeholder="مثلاً بخار اور گلا خراب">
+    <div class="rxpbody" id="rxFormBody">
+      <div class="rxpc">
+        <div class="rxpph">
+          <div class="rxphbox" id="rxPhBox" onclick="$('rxPhCam').click()"><span>📷<br>تصویر</span></div>
+          <div class="rxphtxt">
+            <b>نسخے کی تصویر لیں</b>
+            <div class="hint">کیمرے سے پورا نسخہ اسکین کریں</div>
+            <div class="rxphbtns">
+              <button type="button" class="btn save" onclick="$('rxPhCam').click()">📷 تصویر لیں</button>
+              <button type="button" class="btn edit" onclick="$('rxPhGal').click()">🖼️ گیلری</button>
+              <button type="button" class="btn del" id="rxPhDel" onclick="rxPhotoRemove()" hidden>🗑️ ہٹائیں</button>
+            </div>
+          </div>
+        </div>
+        <input type="file" id="rxPhCam" accept="image/*" capture="environment" style="display:none" onchange="rxPhotoPick(this)">
+        <input type="file" id="rxPhGal" accept="image/*" style="display:none" onchange="rxPhotoPick(this)">
+      </div>
 
-    <label>اس نسخے کی دوائیاں</label>
-    <div id="rMeds" class="rmeds"></div>
-    <div class="rmadd">
-      <button type="button" class="btn save" onclick="rxNewMed()">➕ نئی دوائی لکھیں</button>
-      <button type="button" class="btn edit" onclick="rxTogglePick()">📂 پہلے سے موجود دوائی چنیں</button>
-    </div>
-    <div id="rPick" class="rpick" hidden>
-      <input class="field" id="rPickQ" dir="auto" placeholder="🔍 دوائی تلاش کریں…" oninput="rxRenderPick()">
-      <div id="rPickList"></div>
-    </div>
+      <div class="rxpc">
+        <label>کس کا نسخہ ہے؟</label>
+        <input class="field" id="rWho" dir="auto" list="whoList" placeholder="مثلاً عبدالحفیظ" onchange="rxWhoChanged()">
+        <div class="rxg2">
+          <div><label>ڈاکٹر کا نام</label><input class="field" id="rDoctor" dir="auto" list="doctorList" placeholder="مثلاً ڈاکٹر احمد" onchange="rxDoctorChanged()"><datalist id="doctorList"></datalist></div>
+          <div><label>تاریخ</label><input class="field num" id="rDate" type="date"></div>
+        </div>
+        <div class="rxg2">
+          <div><label>عمر</label><input class="field num" id="rAge" inputmode="numeric" dir="ltr" placeholder="35"></div>
+          <div><label>جنس</label><select class="field" id="rSex"><option value="">—</option><option>مرد</option><option>عورت</option><option>بچہ</option></select></div>
+        </div>
+        <label>کلینک / اسپتال <span class="hint">(اختیاری)</span></label>
+        <input class="field" id="rClinic" dir="auto" list="clinicList" placeholder="مثلاً الاحمد میڈیکل سنٹر"><datalist id="clinicList"></datalist>
+      </div>
 
-    <div class="row">
-      <button class="btn save" onclick="saveRx()">✔ نسخہ محفوظ کریں</button>
-      <button class="btn cancel" onclick="closeBox('rxFormBox')">واپس</button>
+      <div class="rxpc">
+        <div class="rxmh"><b>💊 اس نسخے کی دوائیاں</b></div>
+        <div id="rMeds"></div>
+        <div class="rmadd">
+          <button type="button" class="btn save" onclick="rxAddRow()">➕ نئی دوائی لکھیں</button>
+          <button type="button" class="btn edit" onclick="rxTogglePick()">📂 پہلے سے موجود دوائی چنیں</button>
+        </div>
+        <div id="rPick" class="rpick" hidden>
+          <input class="field" id="rPickQ" dir="auto" placeholder="🔍 دوائی تلاش کریں…" oninput="rxRenderPick()">
+          <div id="rPickList"></div>
+        </div>
+        <datalist id="rxMedNames"></datalist>
+      </div>
+
+      <div class="rxpc">
+        <label>نوٹ <span class="hint">(بیماری، اسپتال وغیرہ)</span></label>
+        <textarea class="field" id="rNote" dir="auto" placeholder="مثلاً بخار اور گلا خراب"></textarea>
+      </div>
+    </div>
+    <div class="rxpbar">
+      <button type="button" class="btn share" onclick="rxFormShare()">📤 شیئر</button>
+      <button type="button" class="btn save" onclick="saveRx()">✔ نسخہ محفوظ کریں</button>
+      <button type="button" class="btn edit" onclick="rxFormPrint()">🖨️ پرنٹ</button>
     </div>
   </div>
 </div>`);
@@ -76,7 +105,7 @@
     let list = rxs.filter(r => !curCat || (curCat === '-' ? !r.who : r.who === curCat));
     if (words.length) {
       list = list.filter(r => {
-        const hay = [r.who, r.doctor, r.clinic, r.note, fmtDate(r.date), ...rxMeds(r).map(m => `${m.name}|${m.company}|${m.uses}`)].map(norm).join('|');
+        const hay = [r.who, r.doctor, r.doctor ? 'ڈاکٹر' : '', r.clinic, r.note, fmtDate(r.date), ...rxMeds(r).map(m => `${m.name}|${m.company}|${m.uses}|${m.potency || ''}|${m.form || ''}|${m.note || ''}`)].map(norm).join('|');
         return words.every(w => hay.includes(w));
       });
     }
@@ -212,7 +241,10 @@
         <span class="cnt">${ms.length} دوائیاں</span>
         ${tot ? `<span class="price num">کل ${fmtPrice(tot)}</span>` : ''}
       </div>
-      ${r.note ? `<div class="note" dir="auto">📝 ${esc(r.note)}</div>` : ''}`;
+      ${r.note ? `<div class="note" dir="auto">📝 ${esc(r.note)}</div>` : ''}
+      ${r.photo ? `<div class="rxpic" data-photo="${esc(r.photo)}" onclick="rxPicOpen(this)">⏳</div>` : ''}`;
+    const rxpic = $('rxHead').querySelector('.rxpic');
+    if (rxpic) Photos.url(rxpic.dataset.photo).then(u => { rxpic.innerHTML = u ? `<img src="${u}" alt="">` : '☁️'; }).catch(() => {});
     $('rxList').innerHTML = ms.length ? ms.map(m => `
       <div class="rxrow on" data-id="${m.id}">
         <label class="ck"><input type="checkbox" checked onchange="rxPick('${m.id}', this.checked)"><span></span></label>
@@ -437,30 +469,143 @@
     if (typeof toggleSelect === 'function' && selMode) toggleSelect(false);
   };
 
-  // ---------- نسخہ بنانا / بدلنا ----------
-  let formRxId = null, formMeds = [];
+  // ---------- نسخہ بنانا / بدلنا (پورا صفحہ) ----------
+  // ہر دوائی صفحے پر ہی لکھی جاتی ہے (نام، کمپنی، پوٹینسی، علامات)؛ محفوظ کرتے ہی وہ شیلف میں شامل ہو کر سرچ بار میں ملتی ہے۔
+  let formRxId = null, formRows = [], rxPh = { id: null, blob: null, removed: false }, rxPhUrl = null, rxSaving = false;
+  const blankRow = () => ({ mid: null, name: '', company: '', potency: '', form: '', uses: '', note: '', photo: '', open: true });
+  const rowFromMed = (m, open) => ({ mid: m.id, name: m.name || '', company: m.company || '', potency: m.potency || '', form: m.form || '', uses: m.uses || '', note: m.note || '', photo: m.photo || '', open: !!open });
+  const rowHas = r => !!(r.name.trim() || r.company.trim() || r.potency.trim() || r.uses.trim() || r.note.trim());
+
   window.openRxForm = function (id) {
     formRxId = id || null;
     const r = rxs.find(x => x.id === id) || { who: curCat && curCat !== '-' ? curCat : '', date: today() };
-    $('rxFormTitle').textContent = id ? 'نسخہ تبدیل کریں' : 'نیا نسخہ';
+    $('rxFormMode').textContent = id ? 'نسخہ تبدیل کریں' : 'نیا نسخہ';
     $('rWho').value = r.who || ''; $('rDoctor').value = r.doctor || ''; $('rDate').value = r.date || ''; $('rNote').value = r.note || '';
     $('rAge').value = r.age || ''; $('rSex').value = r.sex || ''; $('rClinic').value = r.clinic || '';
-    formMeds = [...(r.meds || [])];
+    formRows = (r.meds || []).map(medById).filter(Boolean).map(m => rowFromMed(m, !!(m.uses || m.note)));
+    if (!formRows.length) formRows.push(blankRow());
+    rxPh = { id: r.photo || null, blob: null, removed: false };
     $('doctorList').innerHTML = [...new Set(rxs.map(x => x.doctor).filter(Boolean))].map(d => `<option value="${esc(d)}">`).join('');
     $('clinicList').innerHTML = [...new Set(rxs.map(x => x.clinic).filter(Boolean))].map(d => `<option value="${esc(d)}">`).join('');
     $('whoList').innerHTML = [...new Set([...meds, ...rxs].map(m => m.who).filter(Boolean))].map(n => `<option value="${esc(n)}">`).join('');
+    const names = new Set(meds.map(m => m.name).filter(Boolean));
+    if (window.MedDB) MedDB.all.forEach(e => { if (e.brand) names.add(e.brand); });
+    $('rxMedNames').innerHTML = [...names].map(n => `<option value="${esc(n)}">`).join('');
     $('rPick').hidden = true; $('rPickQ').value = '';
-    renderFormMeds();
+    renderFormMeds(); showRxPhoto();
     closeBox('rxBox');
     openBox('rxFormBox');
+    $('rxFormBody').scrollTop = 0;
   };
+
   function renderFormMeds() {
-    const ms = formMeds.map(medById).filter(Boolean);
-    $('rMeds').innerHTML = ms.length ? ms.map(m => `<span class="rmchip">💊 <span dir="auto">${esc(m.name)}</span><button type="button" onclick="rxRemoveMed('${m.id}')">✕</button></span>`).join('')
+    const box = $('rMeds');
+    box.innerHTML = formRows.length ? formRows.map((r, i) => `
+      <div class="rmrow" data-i="${i}">
+        <div class="rmph ${r.photo ? 'has' : ''}" data-photo="${esc(r.photo || '')}">💊</div>
+        <div class="rmbody">
+          <label>دوائی کا نام</label>
+          <input class="field" data-k="name" dir="auto" list="rxMedNames" value="${esc(r.name)}" placeholder="مثلاً Panadol" oninput="rxRowSet(${i},'name',this.value)" onchange="rxRowName(${i})">
+          <div class="rxg2">
+            <div><label>کمپنی</label><input class="field" data-k="company" dir="auto" value="${esc(r.company)}" oninput="rxRowSet(${i},'company',this.value)"></div>
+            <div><label>طاقت (پوٹینسی)</label><input class="field" data-k="potency" dir="ltr" value="${esc(r.potency)}" placeholder="500 mg" oninput="rxRowSet(${i},'potency',this.value)"></div>
+          </div>
+          <button type="button" class="rminfo" onclick="rxRowToggle(${i})">ℹ️ معلومات</button>
+          <div class="rmmore" ${r.open ? '' : 'hidden'}>
+            <label>علامات / کس بیماری کے لیے</label>
+            <textarea class="field" data-k="uses" dir="auto" placeholder="مثلاً بخار، سر درد، جسم درد" oninput="rxRowSet(${i},'uses',this.value)">${esc(r.uses)}</textarea>
+            <div class="rxg2">
+              <div><label>قسم</label><select class="field" data-k="form" onchange="rxRowSet(${i},'form',this.value)">${['', 'گولی', 'کیپسول', 'سیرپ', 'قطرے', 'انجکشن', 'کریم / مرہم', 'ساشے', 'انہیلر', 'دیگر'].map(o => `<option value="${o}" ${o === r.form ? 'selected' : ''}>${o || '—'}</option>`).join('')}</select></div>
+              <div><label>طریقۂ استعمال</label><input class="field" data-k="note" dir="auto" value="${esc(r.note)}" placeholder="دن میں دو بار" oninput="rxRowSet(${i},'note',this.value)"></div>
+            </div>
+          </div>
+        </div>
+        <button type="button" class="rmdel" onclick="rxRowDel(${i})" aria-label="نسخے سے ہٹائیں">🗑️</button>
+      </div>`).join('')
       : '<div class="hint">ابھی کوئی دوائی نہیں — نیچے سے شامل کریں</div>';
     if (!$('rPick').hidden) rxRenderPick();
+    for (const el of box.querySelectorAll('.rmph.has')) {
+      Photos.url(el.dataset.photo).then(u => { if (u) el.innerHTML = `<img src="${u}" alt="">`; }).catch(() => {});
+    }
   }
-  window.rxRemoveMed = id => { formMeds = formMeds.filter(x => x !== id); renderFormMeds(); };
+  const rowEl = i => document.querySelector(`#rMeds .rmrow[data-i="${i}"]`);
+  window.rxRowSet = (i, k, v) => { if (formRows[i]) formRows[i][k] = v; };
+  window.rxRowToggle = i => {
+    const r = formRows[i], el = rowEl(i); if (!r || !el) return;
+    r.open = !r.open; el.querySelector('.rmmore').hidden = !r.open;
+  };
+  window.rxRowDel = i => {
+    const r = formRows[i]; if (!r) return;
+    formRows.splice(i, 1); renderFormMeds();
+    if (r.mid) toast('دوائی اس نسخے سے ہٹ گئی (شیلف میں موجود رہے گی)');
+  };
+  window.rxAddRow = () => {
+    formRows.push(blankRow()); renderFormMeds();
+    const el = document.querySelector('#rMeds .rmrow:last-child [data-k="name"]');
+    if (el) { el.scrollIntoView({ block: 'center', behavior: 'smooth' }); el.focus(); }
+  };
+  // نام لکھتے ہی (شیلف یا اسکینر کی فہرست میں ملے تو) خالی خانے خود بھر جائیں
+  window.rxRowName = i => {
+    const r = formRows[i], el = rowEl(i); if (!r || !el) return;
+    const n = norm(r.name); if (!n) return;
+    const m = meds.find(x => norm(x.name) === n);
+    const d = !m && window.MedDB ? MedDB.all.find(e => norm(e.brand) === n) : null;
+    const src = m ? { company: m.company, potency: m.potency, form: m.form, uses: m.uses, note: m.note }
+      : d ? { company: d.company, potency: '', form: d.form, uses: d.uses, note: '' } : null;
+    if (!src) return;
+    let changed = false;
+    ['company', 'potency', 'form', 'uses', 'note'].forEach(k => {
+      if (r[k] || !src[k]) return;
+      const inp = el.querySelector(`[data-k="${k}"]`); if (!inp) return;
+      if (k === 'form' && ![...inp.options].some(o => o.value === src[k])) return;
+      r[k] = src[k]; inp.value = src[k]; changed = true;
+    });
+    if (changed) {
+      if (r.uses || r.note) { r.open = true; el.querySelector('.rmmore').hidden = false; }
+      toast('دوائی کی معلومات خود بھر دی گئیں');
+    }
+  };
+
+  // ---------- نسخے کی تصویر ----------
+  function packPhoto(file) {
+    return new Promise((res, rej) => {
+      const img = new Image();
+      img.onload = () => {
+        const k = Math.min(1, 1600 / Math.max(img.width, img.height));
+        const c = document.createElement('canvas');
+        c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+        URL.revokeObjectURL(img.src);
+        c.toBlob(b => b ? res(b) : rej(), 'image/jpeg', 0.85);
+      };
+      img.onerror = rej;
+      img.src = URL.createObjectURL(file);
+    });
+  }
+  async function showRxPhoto() {
+    if (rxPhUrl) { URL.revokeObjectURL(rxPhUrl); rxPhUrl = null; }
+    let u = null;
+    if (rxPh.blob) u = rxPhUrl = URL.createObjectURL(rxPh.blob);
+    else if (rxPh.id && !rxPh.removed) u = await Photos.url(rxPh.id).catch(() => null);
+    $('rxPhBox').innerHTML = u ? `<img src="${u}" alt="">` : '<span>📷<br>تصویر</span>';
+    $('rxPhDel').hidden = !u;
+  }
+  window.rxPhotoPick = async inp => {
+    const f = inp.files && inp.files[0]; inp.value = '';
+    if (!f) return;
+    try { rxPh.blob = await packPhoto(f); rxPh.removed = false; showRxPhoto(); }
+    catch (e) { toast('تصویر نہیں کھل سکی'); }
+  };
+  window.rxPhotoRemove = () => { rxPh.blob = null; rxPh.removed = true; showRxPhoto(); };
+  window.rxPicOpen = el => {
+    const im = el.querySelector('img'); if (!im) return;
+    const box = document.createElement('div'); box.className = 'rxlight';
+    box.innerHTML = `<img src="${im.src}" alt="">`;
+    box.onclick = () => box.remove();
+    document.body.appendChild(box);
+  };
+
+  // ---------- پہلے سے موجود دوائی چننا ----------
   window.rxTogglePick = () => { $('rPick').hidden = !$('rPick').hidden; if (!$('rPick').hidden) rxRenderPick(); };
   window.rxRenderPick = () => {
     const words = qWords($('rPickQ').value).map(norm).filter(Boolean);
@@ -468,25 +613,20 @@
     let list = meds.filter(m => !words.length || words.every(w => [m.name, m.company, m.uses, m.who].map(norm).join('|').includes(w)));
     list.sort((a, b) => ((b.who === who) - (a.who === who)) || a.name.localeCompare(b.name));
     $('rPickList').innerHTML = list.slice(0, 80).map(m => `
-      <label class="pkrow"><span class="ck"><input type="checkbox" ${formMeds.includes(m.id) ? 'checked' : ''} onchange="rxPickMed('${m.id}', this.checked)"><span></span></span>
+      <label class="pkrow"><span class="ck"><input type="checkbox" ${formRows.some(r => r.mid === m.id) ? 'checked' : ''} onchange="rxPickMed('${m.id}', this.checked)"><span></span></span>
       <span dir="auto"><b>${esc(m.name)}</b>${m.company ? ' — ' + esc(m.company) : ''}${m.who ? ' — 👤 ' + esc(m.who) : ''}</span></label>`).join('')
       || '<div class="hint">کوئی دوائی نہیں ملی</div>';
   };
   window.rxPickMed = (id, on) => {
-    if (on && !formMeds.includes(id)) formMeds.push(id);
-    if (!on) formMeds = formMeds.filter(x => x !== id);
+    const m = medById(id); if (!m) return;
+    if (on && !formRows.some(r => r.mid === id)) {
+      // خالی پہلی لائن ہو تو اسی کی جگہ
+      if (formRows.length === 1 && !rowHas(formRows[0]) && !formRows[0].mid) formRows = [];
+      formRows.push(rowFromMed(m, !!(m.uses || m.note)));
+    }
+    if (!on) formRows = formRows.filter(r => r.mid !== id);
     const keep = $('rPick').hidden; renderFormMeds(); $('rPick').hidden = keep;
   };
-  // نئی دوائی: دوائی کا فارم کھولیں، محفوظ ہوتے ہی اس نسخے میں
-  window.rxNewMed = () => {
-    const who = $('rWho').value.trim(), date = $('rDate').value;
-    window.onMedAdded = id => { if (!formMeds.includes(id)) formMeds.push(id); renderFormMeds(); };
-    openForm();
-    $('fWho').value = who; if (date) $('fDate').value = date;
-  };
-  // دوائی کا فارم بند ہو تو یہ عارضی جوڑ ختم
-  new MutationObserver(() => { if (!$('formBox').classList.contains('show')) setTimeout(() => { window.onMedAdded = null; }, 0); })
-    .observe($('formBox'), { attributes: true, attributeFilter: ['class'] });
 
   // مریض کا نام چنیں تو پچھلے نسخے سے عمر / جنس خود آ جائے؛ ڈاکٹر چنیں تو اس کا کلینک
   window.rxWhoChanged = () => {
@@ -500,20 +640,90 @@
     if (last) $('rClinic').value = last.clinic;
   };
 
-  window.saveRx = function () {
-    const data = { who: $('rWho').value.trim(), doctor: $('rDoctor').value.trim(), date: $('rDate').value, note: $('rNote').value.trim(), age: $('rAge').value.trim(), sex: $('rSex').value, clinic: $('rClinic').value.trim(), meds: [...formMeds], updated: Date.now() };
-    if (!data.meds.length && !data.doctor && !data.who) { toast('نام، ڈاکٹر یا کوئی دوائی لکھیں'); return; }
+  // ---------- محفوظ کرنا ----------
+  // دوائیاں شیلف میں (نئی بنتی ہیں یا پرانی کی معلومات بدلتی ہیں)، پھر نسخہ؛ کامیاب ہو تو نسخے کا id، ورنہ null
+  async function commitRx() {
+    const who = $('rWho').value.trim(), date = $('rDate').value;
+    const doctor = $('rDoctor').value.trim().replace(/^(ڈاکٹر\s+|dr\.\s*|dr\s+)/i, '');   // «ڈاکٹر» پہلے سے لکھا ہو تو دہرا نہ ہو
+    const bad = formRows.findIndex(r => !r.name.trim() && (rowHas(r) || r.mid));
+    if (bad >= 0) {
+      toast('دوائی کا نام لکھیں');
+      const el = document.querySelector(`#rMeds .rmrow[data-i="${bad}"] [data-k="name"]`);
+      if (el) { el.scrollIntoView({ block: 'center', behavior: 'smooth' }); el.focus(); }
+      return null;
+    }
+    const rows = formRows.filter(r => r.name.trim());
+    if (!rows.length && !doctor && !who) { toast('نام، ڈاکٹر یا کوئی دوائی لکھیں'); return null; }
+    const ids = [];
+    for (const r of rows) {
+      const f = { name: r.name.trim(), company: r.company.trim(), potency: r.potency.trim(), form: r.form, uses: r.uses.trim(), note: r.note.trim(), updated: Date.now() };
+      const ex = r.mid ? meds.find(x => x.id === r.mid) : null;
+      let mid;
+      if (ex) { Object.assign(ex, f); mid = ex.id; }
+      else { mid = newId(); meds.push({ id: mid, created: Date.now(), price: '', who, date, photo: '', ...f }); }
+      ids.push(mid);
+    }
+    let photo = formRxId ? ((rxs.find(x => x.id === formRxId) || {}).photo || '') : '';
+    if (rxPh.blob) {
+      const pid = 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+      try { await Photos.put(pid, rxPh.blob); if (photo) Photos.del(photo); photo = pid; }
+      catch (e) { toast('تصویر محفوظ نہیں ہو سکی'); }
+    } else if (rxPh.removed && photo) { Photos.del(photo); photo = ''; }
+    const data = { who, doctor, date, note: $('rNote').value.trim(), age: $('rAge').value.trim(), sex: $('rSex').value, clinic: $('rClinic').value.trim(), meds: ids, photo, updated: Date.now() };
     let id = formRxId;
-    if (id) { const r = rxs.find(x => x.id === id); if (r) Object.assign(r, data); }
-    else { id = 'r' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5); rxs.push({ id, created: Date.now(), ...data }); }
-    persist(); closeBox('rxFormBox');
+    if (id) { const r = rxs.find(x => x.id === id); if (r) Object.assign(r, data); else id = null; }
+    if (!id) { id = 'r' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5); rxs.push({ id, created: Date.now(), ...data }); }
+    persist();
+    return id;
+  }
+  function afterSave(id) {
+    closeBox('rxFormBox');
     if (curTab !== 'rx') setTab('rx'); else render();
     toast('نسخہ محفوظ ہو گیا ✔');
     openRx(id);
+  }
+  window.saveRx = async function () {
+    if (rxSaving) return; rxSaving = true;
+    try { const id = await commitRx(); if (id) afterSave(id); }
+    finally { rxSaving = false; }
   };
+  // محفوظ کر کے شیئر
+  window.rxFormShare = async function () {
+    if (rxSaving) return; rxSaving = true;
+    try {
+      const id = await commitRx(); if (!id) return;
+      afterSave(id);
+      const r = rxs.find(x => x.id === id);
+      if (r && (r.meds || []).length) shareMeds(r.meds, r); else toast('شیئر کے لیے کوئی دوائی لکھیں');
+    } finally { rxSaving = false; }
+  };
+
+  // ---------- پرنٹ (جو صفحے پر لکھا ہے وہی) ----------
+  window.rxFormPrint = async function () {
+    const rows = formRows.filter(r => r.name.trim());
+    const who = $('rWho').value.trim(), doctor = $('rDoctor').value.trim();
+    if (!rows.length && !who && !doctor) { toast('پرنٹ کے لیے کچھ لکھیں'); return; }
+    let area = $('rxPrintArea');
+    if (!area) { area = document.createElement('div'); area.id = 'rxPrintArea'; document.body.appendChild(area); }
+    let u = null;
+    if (rxPh.blob) u = URL.createObjectURL(rxPh.blob);
+    else if (rxPh.id && !rxPh.removed) u = await Photos.url(rxPh.id).catch(() => null);
+    const sex = $('rSex').value, age = $('rAge').value.trim(), clinic = $('rClinic').value.trim(), date = $('rDate').value, note = $('rNote').value.trim();
+    const info = [who ? `مریض: <b>${esc(who)}</b>${age || sex ? ' (' + esc([age ? age + ' سال' : '', sex].filter(Boolean).join(' / ')) + ')' : ''}` : '', doctor ? `ڈاکٹر: <b>${esc(doctor)}</b>` : '', clinic ? `کلینک: ${esc(clinic)}` : '', date ? `تاریخ: ${esc(fmtDate(date))}` : ''].filter(Boolean).join(' &nbsp;|&nbsp; ');
+    area.innerHTML = `<h1>📋 ڈاکٹر کا نسخہ</h1><div>${info}</div>
+      ${rows.length ? `<table><tr><th>#</th><th>دوائی</th><th>طاقت</th><th>کمپنی</th><th>قسم</th><th>علامات</th><th>طریقۂ استعمال</th></tr>${rows.map((r, i) => `<tr><td>${i + 1}</td><td dir="auto"><b>${esc(r.name)}</b></td><td dir="ltr">${esc(r.potency)}</td><td dir="auto">${esc(r.company)}</td><td>${esc(r.form)}</td><td dir="auto">${esc(r.uses)}</td><td dir="auto">${esc(r.note)}</td></tr>`).join('')}</table>` : ''}
+      ${note ? `<div style="margin-top:8px" dir="auto">📝 ${esc(note)}</div>` : ''}
+      ${u ? `<div><img id="rxPrintImg" src="${u}" alt=""></div>` : ''}
+      <div style="margin-top:10px;font-size:13px">💊 میڈیسن شیلف</div>`;
+    const im = $('rxPrintImg');
+    if (im && !im.complete) await new Promise(res => { im.onload = im.onerror = res; setTimeout(res, 2000); });
+    setTimeout(() => window.print(), 150);
+  };
+
   window.deleteRx = function (id) {
     const r = rxs.find(x => x.id === id); if (!r) return;
     if (!confirm(`یہ نسخہ (${rxTitle(r)}) حذف کریں؟ دوائیاں اپنی جگہ رہیں گی۔`)) return;
+    if (r.photo) Photos.del(r.photo);
     rxs = rxs.filter(x => x.id !== id);
     persist(); closeBox('rxBox'); render(); toast('نسخہ حذف ہو گیا');
   };
