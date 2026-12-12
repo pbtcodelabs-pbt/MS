@@ -1,4 +1,4 @@
-const CACHE_NAME = 'medicine-shelf-MS#031';
+const CACHE_NAME = 'medicine-record-MS#036';
 const FILES = ['./', './index.html', './manifest.json', './icon.svg', './icon-192.png', './icon-512.png', './drive.js', './rx.js', './meddb.js'];
 
 self.addEventListener('install', e => {
@@ -8,7 +8,7 @@ self.addEventListener('install', e => {
 
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys().then(keys =>
-    Promise.all(keys.filter(k => k.startsWith('medicine-shelf-') && k !== CACHE_NAME) /* 🛡️ صرف اپنے پرانے کیش */.map(k => caches.delete(k)))
+    Promise.all(keys.filter(k => (k.startsWith('medicine-shelf-') || k.startsWith('medicine-record-')) && k !== CACHE_NAME) /* 🛡️ صرف اپنے پرانے کیش */.map(k => caches.delete(k)))
   ).then(() => self.clients.claim()));
 });
 

@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="ur" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>میڈیسن شیلف</title>
+<title>Medicine Record</title>
 <meta name="theme-color" content="#0f766e">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.svg">
@@ -132,7 +132,7 @@
   .btn.save { background: var(--main); color: #fff; }
   .btn.cancel { background: #f1f5f9; color: var(--ink); }
   .menu-list > button {
-    display: block; width: 100%; text-align: right; background: #f8fafc; border: 0;
+    display: block; width: 100%; text-align: left; background: #f8fafc; border: 0;
     border-radius: 12px; padding: 8px 14px; margin-top: 8px; font: inherit; font-size: 19px; cursor: pointer;
   }
   .scanimg { width: 100%; max-height: 220px; object-fit: contain; border-radius: 12px; background: #f1f5f9; }
@@ -254,7 +254,7 @@
   .field { box-shadow: inset 0 2px 4px rgba(0,0,0,.07); }
   .empty { background: rgba(255,255,255,.7); border-radius: 22px; box-shadow: 0 6px 0 rgba(13,148,136,.15); }
 
-  /* ---------- ہر صفحہ (فارم، اسکین، مینو، وصول) رنگین ---------- */
+  /* ---------- ہر صفحہ (فارم, Scan, Menu, وصول) رنگین ---------- */
   .overlay { background: rgba(30,27,75,.5); backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); }
   .sheet {
     background:
@@ -309,14 +309,14 @@
   .selbar { background: linear-gradient(135deg, #0d9488, #0891b2 45%, #7c3aed); box-shadow: 0 -6px 20px rgba(30,27,75,.35); border-radius: 26px 26px 0 0; }
   .toast { background: linear-gradient(135deg, #0d9488, #7c3aed); box-shadow: 0 4px 0 #4c1d95, 0 8px 16px rgba(0,0,0,.3); }
 
-  /* ---------- ڈرائیو ---------- */
+  /* ---------- Drive ---------- */
   .dbox { background: rgba(255,255,255,.85); border-radius: 24px; padding: 10px 18px; box-shadow: 0 5px 0 rgba(13,148,136,.18), 0 8px 16px rgba(0,0,0,.08); }
   .dtitle { font-weight: 700; color: #1d4ed8; text-shadow: 0 1px 0 #fff, 0 2px 2px rgba(29,78,216,.25); }
   .dstatus { border-radius: 16px; padding: 4px 12px; margin: 4px 0; font-size: 17px; }
   .dstatus.ok { background: #dcfce7; color: #166534; }
   .dstatus.warn { background: #ffedd5; color: #9a3412; }
   .dstatus.busy { background: #e0f2fe; color: #075985; }
-  /* MS#019: گول ڈرائیو آئیکن (مدرسہ ایپ والا) */
+  /* MS#019: گول Drive آئیکن (مدرسہ ایپ والا) */
   .dchip { position: relative; width: 38px; height: 38px; min-width: 0; padding: 0 !important; border-radius: 50% !important; border: 2px solid #e53935 !important; background: #fff !important; box-shadow: 0 2px 6px rgba(0,0,0,.25) !important; display: inline-flex; align-items: center; justify-content: center; flex: none; margin-bottom: 14px; }
   .dchip .dl { width: 21px; height: 19px; }
   .dchip .lb { position: absolute; top: 100%; left: 50%; transform: translateX(-50%); white-space: nowrap; font: 400 12px/1.5 'NooriKasheeda', 'Noori', serif; color: #fff; margin-top: 1px; }
@@ -329,7 +329,7 @@
   @media (prefers-reduced-motion: reduce) { .dchip.warn::before { animation: none; opacity: .7; } }
   .dfile {
     display: flex; justify-content: space-between; align-items: center; gap: 8px; width: 100%; margin-top: 10px;
-    border: 0; border-radius: 40px; padding: 8px 18px; font: inherit; font-size: 17px; cursor: pointer; text-align: right;
+    border: 0; border-radius: 40px; padding: 8px 18px; font: inherit; font-size: 17px; cursor: pointer; text-align: left;
     background: linear-gradient(180deg, #ffffff, #e0f2fe); box-shadow: 0 4px 0 #0369a1, 0 6px 10px rgba(0,0,0,.12);
   }
   .dfile:active { transform: translateY(3px); box-shadow: 0 1px 0 #0369a1; }
@@ -349,8 +349,8 @@
   .card { padding: 8px 24px 8px 12px; margin-bottom: 10px; border-radius: 20px; line-height: 1.65; }
   .card::before { right: 8px; top: 12px; bottom: 12px; width: 8px; }
   .card .row1 { align-items: center; gap: 8px; }
-  .nbox { flex: 1; min-width: 0; text-align: right; }
-  .nbox .name, .uses, .note { text-align: right; }
+  .nbox { flex: 1; min-width: 0; text-align: left; }
+  .nbox .name, .uses, .note { text-align: left; }
   .name { font-size: 18px; line-height: 1.4; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .company { font-size: 14px; line-height: 1.3; }
   .price { font-size: 14px; padding: 2px 10px; border-radius: 20px; }
@@ -370,7 +370,7 @@
   .ibtn.edit  { background: linear-gradient(180deg, #a5f3fc, #22d3ee); --edge: #0e7490; }
   .ibtn.del   { background: linear-gradient(180deg, #fecdd3, #fb7185); --edge: #be123c; }
 
-  /* ---------- کارڈ پر تصویر ---------- */
+  /* ---------- کارڈ پر Photo ---------- */
   .card { display: flex; align-items: stretch; gap: 10px; }
   .cmain { flex: 1; min-width: 0; }
   .cphoto {
@@ -408,7 +408,7 @@
   .foot { flex-wrap: wrap-reverse; justify-content: flex-start; }
   .card .actions { margin-inline-start: auto; }
 
-  /* ---------- دوائیاں / نسخے ٹیب ---------- */
+  /* ---------- medicines / prescriptions ٹیب ---------- */
   .tabs { display: flex; gap: 8px; margin-top: 8px; }
   .tab {
     flex: 1; border: 0; border-radius: 30px; padding: 4px 10px; font: inherit; font-size: 18px; cursor: pointer; color: #fff;
@@ -419,7 +419,7 @@
   .tab:active { transform: translateY(3px); }
   .tabs .tab { padding: 4px 2px; font-size: 16px; white-space: nowrap; }
   .scansearch { flex: none; border: 0; border-radius: 12px; background: linear-gradient(180deg, #a78bfa, #6d28d9); color: #fff; font-size: 20px; padding: 2px 10px; margin-inline-start: 6px; cursor: pointer; box-shadow: 0 2px 0 #4c1d95; }
-  /* MS#017: ڈاکٹر / مریض کے ریکارڈ */
+  /* MS#017: Doctor / Patient کے ریکارڈ */
   .reccard { background: linear-gradient(180deg, #fff, #f0f9ff); border-radius: 22px; padding: 10px 14px; margin-bottom: 12px; box-shadow: 0 5px 0 rgba(37,99,235,.18), 0 10px 20px rgba(15,23,42,.08); border-right: 7px solid #2563eb; }
   .reccard.pt { background: linear-gradient(180deg, #fff, #f0fdf4); border-right-color: #16a34a; box-shadow: 0 5px 0 rgba(22,163,74,.2), 0 10px 20px rgba(15,23,42,.08); }
   .reccard .rn { font-size: 21px; font-weight: 700; color: #1e40af; }
@@ -436,7 +436,7 @@
   .btn.wa { background: linear-gradient(180deg, #86efac, #16a34a); color: #052e16; }
   .rxchip { display: inline-block; background: linear-gradient(180deg, #fef3c7, #fcd34d); color: #78350f; border-radius: 20px; padding: 0 8px; font-size: 13px; line-height: 1.8; white-space: nowrap; cursor: pointer; box-shadow: 0 2px 0 rgba(0,0,0,.12); }
 
-  /* ---------- نسخے ---------- */
+  /* ---------- prescriptions ---------- */
   .rxcard {
     position: relative; cursor: pointer; margin-bottom: 12px; padding: 10px 26px 10px 14px; border-radius: 22px; line-height: 1.65;
     background: linear-gradient(180deg, rgba(255,255,255,.97), rgba(255,251,235,.92));
@@ -490,7 +490,7 @@
   .rpick { margin-top: 10px; background: rgba(255,255,255,.8); border-radius: 20px; padding: 10px; max-height: 320px; overflow-y: auto; }
   .rpick[hidden] { display: none; }
   .pkrow { display: flex; align-items: center; gap: 8px; padding: 6px 4px; border-bottom: 1px solid #e2e8f0; font-size: 16px; color: #0f172a; margin: 0; font-weight: normal; text-shadow: none; }
-  /* MS#019 (#624): اوپر کے تینوں بٹن (Help Desk، ڈرائیو، مینو) ایک لائن میں، ایک جیسی اونچائی/سائز، ایک جیسا فاصلہ */
+  /* MS#019 (#624): اوپر کے تینوں بٹن (Help Desk, Drive, Menu) ایک لائن میں, ایک جیسی اونچائی/سائز, ایک جیسا فاصلہ */
   .hdrBtns { display: flex; flex-direction: row; flex-wrap: nowrap; align-items: center; justify-content: center; gap: 12px; margin-bottom: 14px; }
   .hdrBtns > .menu-btn { box-sizing: border-box; height: 42px; min-width: 42px; margin: 0 !important; padding: 0 !important; display: inline-flex; align-items: center; justify-content: center; flex: none; line-height: 1; vertical-align: middle; }
   .hdrBtns > .menu-btn:last-child { width: 42px; border-radius: 50%; font-size: 22px; }
@@ -498,7 +498,7 @@
   .hdrBtns > .dchip .dl { width: 23px; height: 21px; }
   .hdrBtns > .menu-btn:first-child { background: none !important; box-shadow: none !important; border-radius: 999px; }
   .hdrBtns .pbthd-sos { box-sizing: border-box; height: 42px; padding: 0 14px !important; font-size: 14px !important; border-radius: 999px !important; }
-  /* MS#025 (#667): نسخے کا پورا صفحہ — دیے گئے ڈیزائن کے مطابق (پیمانہ: ڈیزائن کی 1024 یونٹ = پوری چوڑائی، u(N) = N یونٹ) */
+  /* MS#025 (#667): prescriptions کا پورا صفحہ — دیے گئے ڈیزائن کے مطابق (پیمانہ: ڈیزائن کی 1024 یونٹ = پوری چوڑائی, u(N) = N یونٹ) */
   #rxFormBox.rxpgov { align-items: stretch; justify-content: center; background: #e7ecfb; backdrop-filter: none; -webkit-backdrop-filter: none; }
   .rxpage { --u: calc(min(100vw, 620px) / 1024); width: 100%; max-width: 620px; height: 100%; display: flex; flex-direction: column; position: relative;
     background: linear-gradient(180deg, #e6f0ff 0%, #efeaff 60%, #f5f0ff 100%); color: #1e1b4b; line-height: 1.5;
@@ -520,7 +520,7 @@
   .rxpback { width: calc(var(--u) * 72); height: calc(var(--u) * 72); border-radius: 50%; background: #6a3fd6; color: #fff; display: flex; align-items: center; justify-content: center; font-size: calc(var(--u) * 40); justify-self: end; }
   .rxpdots { width: calc(var(--u) * 72); height: calc(var(--u) * 72); display: flex; align-items: center; justify-content: center; color: #fff; font-size: calc(var(--u) * 44); justify-self: start; }
 
-  /* ۲) نسخے کی تصویر */
+  /* ۲) prescriptions کی Photo */
   .rxpbody { flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: calc(var(--u) * 10) calc(var(--u) * 12) calc(var(--u) * 6); }
   .rxpbody > section { margin-bottom: calc(var(--u) * 14); }
   .rxscan { display: flex; align-items: center; gap: calc(var(--u) * 14); height: calc(var(--u) * 268); padding: calc(var(--u) * 6) calc(var(--u) * 8); border-radius: calc(var(--u) * 30); background: linear-gradient(135deg, #e9f1ff, #f1ecff); border: calc(var(--u) * 2.5) solid #d3def7; box-shadow: 0 calc(var(--u) * 3) calc(var(--u) * 10) rgba(70, 50, 160, .12); }
@@ -551,7 +551,7 @@
   .vfpill { position: absolute; left: 50%; bottom: calc(var(--u) * 18); transform: translateX(-50%); height: calc(var(--u) * 44); padding: 0 calc(var(--u) * 22); border-radius: calc(var(--u) * 24); background: rgba(24, 21, 56, .9); color: #fff; display: flex; align-items: center; gap: calc(var(--u) * 10); font-size: calc(var(--u) * 27); white-space: nowrap; }
   .vfpill .i { font-size: calc(var(--u) * 30); --lens: #181538; }
 
-  /* ۳) تاریخ، ڈاکٹر، مریض */
+  /* ۳) Date, Doctor, Patient */
   .rxinfo { border-radius: calc(var(--u) * 30); border: calc(var(--u) * 2.5) solid #a9dca4; background: linear-gradient(135deg, #dcf3d7, #f0fbea); box-shadow: 0 calc(var(--u) * 3) calc(var(--u) * 10) rgba(60, 120, 60, .12); padding: calc(var(--u) * 10) 0 calc(var(--u) * 10); }
   .rxcols { display: flex; align-items: stretch; }
   .rxcol { min-width: 0; padding: calc(var(--u) * 2) calc(var(--u) * 14); display: flex; flex-direction: column; justify-content: center; gap: calc(var(--u) * 4); }
@@ -624,7 +624,7 @@
   .rxnh .i { font-size: calc(var(--u) * 54); color: #5b2bc7; }
   .rxnote textarea { display: block; margin-top: calc(var(--u) * 8); background: #fff; border: calc(var(--u) * 4) solid #b9a3ea; border-radius: calc(var(--u) * 20); padding: calc(var(--u) * 8) calc(var(--u) * 22); font-size: calc(var(--u) * 38); font-weight: 600; line-height: 1.8; min-height: calc(var(--u) * 120); resize: none; }
 
-  /* ۷) نیچے کے تین بٹن */
+  /* ۷) Press کے تین بٹن */
   .rxpbar { flex: none; display: flex; gap: calc(var(--u) * 14); padding: calc(var(--u) * 8) calc(var(--u) * 14) calc(calc(var(--u) * 12) + env(safe-area-inset-bottom, 0px)); background: linear-gradient(180deg, rgba(240, 235, 255, 0), #f0ebff 28%); }
   .rxbtn { height: calc(var(--u) * 124); border-radius: calc(var(--u) * 46); display: flex; align-items: center; justify-content: center; gap: calc(var(--u) * 16); font-family: 'NooriKasheeda', 'Noori', serif; font-size: calc(var(--u) * 44); line-height: 1.4; white-space: nowrap; }
   .rxbtn .i { font-size: calc(var(--u) * 60); flex: none; }
@@ -632,7 +632,7 @@
   .rxbtn.save { flex: 320; color: #fff; background: linear-gradient(180deg, #38c551, #0f8a2a); border: calc(var(--u) * 5) solid #aae8b5; box-shadow: 0 calc(var(--u) * 4) 0 #0b6a20; --cut: #16a34a; }
   .rxbtn.print { flex: 347; color: #2563eb; background: #fff; border: calc(var(--u) * 5) solid #7fb0ff; box-shadow: 0 calc(var(--u) * 4) 0 #a9c8f7; }
 
-  /* تصویر سے پڑھی دوائیں کی حالت */
+  /* Photo سے پڑھی دوائیں کی حالت */
   .rxscanst { margin: calc(var(--u) * 6) calc(var(--u) * 4) calc(var(--u) * 4); padding: calc(var(--u) * 8) calc(var(--u) * 18); border-radius: calc(var(--u) * 22); background: #fff; border: calc(var(--u) * 3) solid #d9e8dc; font-size: calc(var(--u) * 30); line-height: 1.7; color: #1e1b4b; text-align: center; }
   .rxscanst.busy { background: #fff8e1; border-color: #f2d36b; }
   .rxscanst.ok { background: #e8f8ec; border-color: #7cc98c; color: #14532d; }
@@ -659,8 +659,8 @@
   .rxlight { position: fixed; inset: 0; z-index: 40; background: rgba(0,0,0,.88); display: flex; align-items: center; justify-content: center; padding: 12px; }
   .rxlight img { max-width: 100%; max-height: 100%; object-fit: contain; }
   /* =====================================================================
-     MS#031 — نیا یکساں ڈیزائن (صرف UI/UX): ایک ہی رنگ، نرم سائے، گول کارڈ، کم جگہ
-     منطق، ڈیٹا، بٹنوں کے نام اور ان کے فنکشن بالکل وہی ہیں
+     MS#034 — New uniform design (only UI/UX): one colour, soft shadows, round cards, less space
+     logic, data, button names and functions are exactly the same
      ===================================================================== */
   :root {
     --bg: #eef6f5; --card: #ffffff; --ink: #12302d; --muted: #5b7370;
@@ -708,7 +708,7 @@
   main { padding: 10px 12px 110px; }
   .stats { color: var(--muted); text-shadow: none; font-size: 15px; margin-bottom: 4px; }
   .selbtn { background: var(--t-tint); color: var(--t-pri); box-shadow: none; border: 1px solid var(--t-edge); border-radius: 12px; }
-  /* ---------- دوائی کا کارڈ (سب برابر سائز) ---------- */
+  /* ---------- دوائی کا کارڈ (All برابر سائز) ---------- */
   .card {
     background: #fff; border: 1px solid var(--t-edge); border-right: 0;
     border-radius: 18px; padding: 8px 20px 8px 10px; margin-bottom: 8px; gap: 10px;
@@ -754,7 +754,7 @@
     background: var(--ic, var(--t-pri)); -webkit-mask: var(--m) center/contain no-repeat; mask: var(--m) center/contain no-repeat;
   }
   .ibtn.share { --m: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='18' cy='5' r='3'/%3E%3Ccircle cx='6' cy='12' r='3'/%3E%3Ccircle cx='18' cy='19' r='3'/%3E%3Cpath d='m8.6 10.5 6.8-4M8.6 13.5l6.8 4'/%3E%3C/svg%3E"); --ic: #15803d; background: #e8f8ee; border-color: #c4ebd1; }
-  .ibtn.share[aria-label="تصویر کے ساتھ شیئر"] { --m: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='4' width='18' height='16' rx='3'/%3E%3Ccircle cx='9' cy='10' r='1.8'/%3E%3Cpath d='m21 16-5-5-8 9'/%3E%3C/svg%3E"); --ic: #0369a1; background: #e6f3fb; border-color: #bfdff2; }
+  .ibtn.share[aria-label="Share with photo"] { --m: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='4' width='18' height='16' rx='3'/%3E%3Ccircle cx='9' cy='10' r='1.8'/%3E%3Cpath d='m21 16-5-5-8 9'/%3E%3C/svg%3E"); --ic: #0369a1; background: #e6f3fb; border-color: #bfdff2; }
   .ibtn.edit { background: var(--t-tint); border-color: var(--t-edge); --m: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z'/%3E%3Cpath d='m13.5 6.5 4 4'/%3E%3C/svg%3E"); --ic: var(--t-pri); }
   .ibtn.del { --m: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 7h16M9.5 7V4.5h5V7M6 7l1 13h10l1-13M10 11v6M14 11v6'/%3E%3C/svg%3E"); --ic: #dc2626; background: #fdecec; border-color: #f7cdcd; }
   /* ---------- عام بٹن (ہر صفحے پر ایک جیسے) ---------- */
@@ -830,7 +830,7 @@
   .dfile:active { transform: scale(.98); box-shadow: none; }
   .dfile .dn { background: var(--t-tint); color: var(--t-pri); }
   .empty { background: rgba(255,255,255,.85); border-radius: 18px; box-shadow: var(--sh-s); border: 1px solid var(--t-edge); }
-  /* ---------- نسخے، ڈاکٹر اور مریض کے کارڈ ---------- */
+  /* ---------- prescriptions, Doctor اور Patient کے کارڈ ---------- */
   .rxcard, .reccard {
     background: #fff; border: 1px solid var(--t-edge); border-right: 0; border-radius: 18px;
     box-shadow: var(--sh-s); padding: 8px 20px 8px 12px; margin-bottom: 8px; line-height: 1.55;
@@ -847,7 +847,7 @@
   .rxt { box-shadow: none; border: 1px solid var(--t-edge); background: var(--t-tint); width: 48px; height: 48px; border-radius: 12px; }
   .reccard .rs { color: var(--muted); }
   .reccard .rbtns .btn { padding: 0 8px; }
-  /* نسخہ کھولنے کی شیٹ */
+  /* Prescription کھولنے کی شیٹ */
   .rxrow { background: #fff; border: 1px solid var(--t-edge); box-shadow: none; border-radius: 16px; margin-top: 8px; padding: 8px 10px; }
   .rxrow.on { box-shadow: var(--sh-s); border-color: #a9d8d1; }
   .rxph { border: 1.5px dashed #9bcfc8; background: var(--t-tint); border-radius: 14px; width: 74px; height: 74px; }
@@ -861,7 +861,7 @@
   .rmchip { background: var(--t-tint); box-shadow: none; border: 1px solid var(--t-edge); }
   .rpick { background: #fff; border: 1px solid var(--t-edge); }
   .rxpic { box-shadow: var(--sh-s); }
-  /* ---------- نسخہ بنانے / تبدیل کرنے کا پورا صفحہ: وہی رنگ، وہی نرم انداز (ناپ وہی) ---------- */
+  /* ---------- Prescription بنانے / Edit کرنے کا پورا صفحہ: وہی رنگ, وہی نرم انداز (ناپ وہی) ---------- */
   #rxFormBox.rxpgov { background: #dfeeed; }
   .rxpage { background: linear-gradient(180deg, #e6f4f2 0%, #f1f7f8 60%, #f4f7fa 100%); color: var(--ink); }
   .rxphead { background: linear-gradient(135deg, #0f766e, #0d9488); box-shadow: 0 calc(var(--u) * 4) calc(var(--u) * 14) rgba(15,70,64,.3); }
@@ -912,7 +912,7 @@
   .rxscanst.ok { background: #e6f7f3; border-color: #7fcbbf; color: var(--t-dark); }
   @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
 
-  /* MS#031: نسخے میں دنوں کا خانہ */
+  /* MS#034: prescriptions میں دنوں کا خانہ */
   .rxdays { display: flex; flex-wrap: wrap; align-items: center; gap: calc(var(--u) * 10); margin-top: calc(var(--u) * 10); }
   .rxdays .dl { font-size: calc(var(--u) * 33); font-weight: bold; color: var(--t-dark); }
   .rxdays input { width: calc(var(--u) * 150); text-align: center; background: #fff; border: calc(var(--u) * 3) solid #9fd3cc; border-radius: calc(var(--u) * 20); font-size: calc(var(--u) * 38); font-weight: bold; padding: calc(var(--u) * 4) 0; font-family: system-ui, sans-serif; }
@@ -923,14 +923,14 @@
   @media print {
     body { background: #fff !important; }
     body > *:not(#rxPrintArea) { display: none !important; }
-    #rxPrintArea { display: block !important; direction: rtl; color: #000; background: #fff; padding: 0 8px; font-size: 16px; line-height: 1.7; }
+    #rxPrintArea { display: block !important; direction: ltr; color: #000; background: #fff; padding: 0 8px; font-size: 16px; line-height: 1.7; }
     #rxPrintArea h1 { margin: 0 0 6px; font-size: 28px; font-weight: normal; }
     #rxPrintArea table { width: 100%; border-collapse: collapse; margin-top: 8px; }
-    #rxPrintArea td, #rxPrintArea th { border: 1px solid #777; padding: 3px 8px; text-align: right; font-size: 15px; vertical-align: top; }
+    #rxPrintArea td, #rxPrintArea th { border: 1px solid #777; padding: 3px 8px; text-align: left; font-size: 15px; vertical-align: top; }
     #rxPrintArea img { max-width: 100%; max-height: 360px; margin-top: 10px; }
   }
 
-/* MS#031: home, nav, update */
+/* MS#034: home, nav, update */
 #home,.bnav,.bk,#updBar,#updCard,.hback,#hsRes,.grpbar{font-family:Arial,Helvetica,sans-serif}
 #home{display:none;min-height:100vh;padding-bottom:30px;background:linear-gradient(#eef6ff,#f5faff);direction:ltr;text-align:left}
 body.home #home{display:block}
@@ -992,7 +992,7 @@ body.home .bnav{display:none}
 #updCard .vv s{opacity:.4;font-weight:400}
 #updCard ul{text-align:left;font-size:14px;color:#334155;padding-left:20px}
 #updCard button{background:#0f766e;color:#fff;border:0;border-radius:14px;padding:10px 40px;font-size:16px;margin-top:8px}
-  /* MS#031: crop editor */
+  /* MS#034: crop editor */
   .cropov { position: fixed; inset: 0; z-index: 80; background: #0b1b1a; display: flex; flex-direction: column; font-family: Arial, sans-serif; touch-action: none; }
   .crtop { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: calc(8px + env(safe-area-inset-top, 0px)) 10px 8px; color: #fff; font-size: 14px; }
   .crtop button { background: rgba(255,255,255,.14); color: #fff; border: 0; border-radius: 8px; padding: 7px 11px; font: 13px Arial, sans-serif; }
@@ -1007,6 +1007,39 @@ body.home .bnav{display:none}
   .crbar { display: flex; gap: 6px; padding: 8px 8px calc(10px + env(safe-area-inset-bottom, 0px)); }
   .crbar button { flex: 1; background: rgba(255,255,255,.14); color: #fff; border: 0; border-radius: 8px; padding: 9px 2px; font: 12px Arial, sans-serif; }
   .crbar .pri { background: #10b981; font-weight: bold; }
+  /* MS#034: camera guide */
+  .rxcamov { overflow: hidden; }
+  .rxcamov .rxguide { position: absolute; left: 6%; right: 6%; top: 10%; bottom: 26%; border: 2px dashed #fff; border-radius: 12px; box-shadow: 0 0 0 9999px rgba(0,0,0,.55); pointer-events: none; }
+  .rxcamov .rxzoom { position: absolute; left: 12%; right: 12%; bottom: calc(122px + env(safe-area-inset-bottom, 0px)); display: flex; align-items: center; gap: 10px; color: #fff; font: bold 20px Arial, sans-serif; direction: ltr; }
+  .rxcamov .rxzoom[hidden] { display: none; }
+  .rxcamov .rxzoom input { flex: 1; }
+  /* MS#034: order sheet */
+  .rxord { margin: 6px 0; display: flex; flex-direction: column; gap: 5px; direction: ltr; font-family: Arial, sans-serif; }
+  .rxord > input { width: 100%; box-sizing: border-box; padding: 7px 9px; font: 14px Arial, sans-serif; border: 1px solid #cbd5e1; border-radius: 8px; }
+  .rxchips { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+  .rxchips button { min-width: 34px; padding: 5px 7px; border: 1px solid #99d5cf; background: #f0fdfa; color: #0f766e; border-radius: 14px; font: bold 13px Arial, sans-serif; }
+  .rxchips button.on { background: #0f766e; color: #fff; }
+  .rxchips input { width: 64px; padding: 5px 7px; font: 13px Arial, sans-serif; border: 1px solid #cbd5e1; border-radius: 14px; }
+  .qty .qu { font: 12px Arial, sans-serif; color: #0f766e; min-width: 0; text-align: left; font-weight: 700; }
+  .rxmd input { width: 52px; padding: 3px 5px; font: 13px Arial, sans-serif; border: 1px solid #cbd5e1; border-radius: 8px; }
+  /* MS#034: English, Arial, left to right. User-written text keeps dir=auto */
+  html, body, button, input, select, textarea, h1, h2, h3, h4, .en, .num, .sheet h2, .rxptitle h2, :where(.rxpage), .tab, .chip, .btn, .hint, .field { font-family: Arial, Helvetica, 'Noori', sans-serif !important; }
+  h1, .sheet h2, .rxptitle h2 { font-weight: bold; }
+  body { direction: ltr; }
+  .hint, .empty, .sheet h2, .dtitle { text-align: left; }
+  /* MS#036: left-to-right fixes (cards stripe, header buttons, compact labels) */
+  .rxmn { text-align: left !important; }
+  .rxpback { order: -1; justify-self: start !important; }
+  .rxpdots { order: 1; justify-self: end !important; }
+  .rxscmid b { font-size: calc(var(--u) * 40); line-height: 1.4; white-space: nowrap; }
+  .rxch { font-size: calc(var(--u) * 33); }
+  .rxmh .tt { font-size: calc(var(--u) * 36); white-space: nowrap; }
+  .rxweb .a b { font-size: calc(var(--u) * 38); }
+  .rxcambig span { font-size: calc(var(--u) * 27); white-space: nowrap; }
+  .rxcard, .reccard { border-right: 1px solid var(--t-edge) !important; border-left: 0 !important; padding: 8px 12px 8px 20px !important; }
+  .rxcard::before, .reccard::before { right: auto !important; left: 0 !important; border-radius: 18px 0 0 18px !important; }
+  .card { border-right: 1px solid var(--t-edge) !important; border-left: 0 !important; padding-right: 10px !important; padding-left: 22px !important; }
+  .card::before { right: auto !important; left: 0 !important; border-radius: 18px 0 0 18px !important; }
 </style>
 </head>
 <body class="home">
@@ -1017,7 +1050,7 @@ body.home .bnav{display:none}
 <div id="home">
   <div class="hhead">
     <div class="htop"><button class="hmenu" onclick="openBox('menuBox')" aria-label="Menu">☰</button><div class="hlogo">💚</div>
-      <div class="htit"><b>Medical Prescription Manager</b><small>Your best health companion</small></div></div>
+      <div class="htit"><b>Medicine Record</b><small>Your best health companion</small></div></div>
     <div class="hsb"><span>🔍</span><input id="hq" type="search" dir="auto" placeholder="Search patient, doctor, medicine…" autocomplete="off" oninput="homeSearch()"><button onclick="homeMic()" aria-label="Voice search">🎤</button></div>
   </div>
   <div class="hbody">
@@ -1050,25 +1083,25 @@ body.home .bnav{display:none}
 
 <header>
   <div class="top">
-    <h1><button class="hback" onclick="goBack()" aria-label="Back">←</button>💊 میڈیسن شیلف</h1>
+    <h1><button class="hback" onclick="goBack()" aria-label="Back">←</button>💊 Medicine Record</h1>
     <div class="hdrBtns">
       <button class="menu-btn" onclick="openHelpDesk()" title="PBT Help Desk"><span class="pbthd-sos" style="display:inline-flex;align-items:center;gap:4px;background:linear-gradient(#fde047,#facc15);color:#111;border-radius:999px;padding:2px 9px;font:800 12px/1.35 Arial,sans-serif;box-shadow:0 2px 0 #ca8a04;white-space:nowrap;vertical-align:middle;direction:ltr"><b style="background:#111;color:#facc15;border-radius:50%;width:15px;height:15px;display:inline-flex;align-items:center;justify-content:center;font-size:11px">?</b>Help Desk</span></button>
-      <button class="menu-btn dchip warn" id="driveChip" onclick="openBox('menuBox')" aria-label="ڈرائیو"><svg class="dl" viewBox="0 0 87.3 78" xmlns="http://www.w3.org/2000/svg"><path d="m6.6 66.85 3.85 6.65c.8 1.4 1.95 2.5 3.3 3.3l13.75-23.8h-27.5c0 1.55.4 3.1 1.2 4.5z" fill="#0066da"/><path d="m43.65 25-13.75-23.8c-1.35.8-2.5 1.9-3.3 3.3l-25.4 44a9.06 9.06 0 0 0 -1.2 4.5h27.5z" fill="#00ac47"/><path d="m73.55 76.8c1.35-.8 2.5-1.9 3.3-3.3l1.6-2.75 7.65-13.25c.8-1.4 1.2-2.95 1.2-4.5h-27.502l5.852 11.5z" fill="#ea4335"/><path d="m43.65 25 13.75-23.8c-1.35-.8-2.9-1.2-4.5-1.2h-18.5c-1.6 0-3.15.45-4.5 1.2z" fill="#00832d"/><path d="m59.8 53h-32.3l-13.75 23.8c1.35.8 2.9 1.2 4.5 1.2h50.8c1.6 0 3.15-.45 4.5-1.2z" fill="#2684fc"/><path d="m73.4 26.5-12.7-22c-.8-1.4-1.95-2.5-3.3-3.3l-13.75 23.8 16.15 28h27.45c0-1.55-.4-3.1-1.2-4.5z" fill="#ffba00"/></svg><span class="lb">بیک اپ</span><span class="bd no">؟</span></button>
-      <button class="menu-btn" onclick="openBox('menuBox')" aria-label="مینو">☰</button>
+      <button class="menu-btn dchip warn" id="driveChip" onclick="openBox('menuBox')" aria-label="Drive"><svg class="dl" viewBox="0 0 87.3 78" xmlns="http://www.w3.org/2000/svg"><path d="m6.6 66.85 3.85 6.65c.8 1.4 1.95 2.5 3.3 3.3l13.75-23.8h-27.5c0 1.55.4 3.1 1.2 4.5z" fill="#0066da"/><path d="m43.65 25-13.75-23.8c-1.35.8-2.5 1.9-3.3 3.3l-25.4 44a9.06 9.06 0 0 0 -1.2 4.5h27.5z" fill="#00ac47"/><path d="m73.55 76.8c1.35-.8 2.5-1.9 3.3-3.3l1.6-2.75 7.65-13.25c.8-1.4 1.2-2.95 1.2-4.5h-27.502l5.852 11.5z" fill="#ea4335"/><path d="m43.65 25 13.75-23.8c-1.35-.8-2.9-1.2-4.5-1.2h-18.5c-1.6 0-3.15.45-4.5 1.2z" fill="#00832d"/><path d="m59.8 53h-32.3l-13.75 23.8c1.35.8 2.9 1.2 4.5 1.2h50.8c1.6 0 3.15-.45 4.5-1.2z" fill="#2684fc"/><path d="m73.4 26.5-12.7-22c-.8-1.4-1.95-2.5-3.3-3.3l-13.75 23.8 16.15 28h27.45c0-1.55-.4-3.1-1.2-4.5z" fill="#ffba00"/></svg><span class="lb">Backup</span><span class="bd no">?</span></button>
+      <button class="menu-btn" onclick="openBox('menuBox')" aria-label="Menu">☰</button>
     </div>
   </div>
-  <div class="sub" style="display:flex;justify-content:space-between;align-items:center">دوائیوں کا مکمل ریکارڈ <span class="badge" id="homeVersionBadge">MS#031</span></div>
+  <div class="sub" style="display:flex;justify-content:space-between;align-items:center">Complete record of medicines <span class="badge" id="homeVersionBadge">MS#036</span></div>
   <div class="search">
     <span>🔍</span>
-    <input id="q" type="search" dir="auto" placeholder="دوائی، طاقت، نام، بیماری یا تاریخ لکھیں…" autocomplete="off" oninput="render()">
+    <input id="q" type="search" dir="auto" placeholder="Type medicine, strength, name, disease or date…" autocomplete="off" oninput="render()">
     <button class="clear" id="clearBtn" onclick="clearSearch()">✕</button>
-    <button class="scansearch" id="scanSearchBtn" onclick="startSearchScan()" aria-label="اسکین کر کے تلاش">📷</button>
+    <button class="scansearch" id="scanSearchBtn" onclick="startSearchScan()" aria-label="Scan to search">📷</button>
   </div>
   <div class="tabs">
-    <button class="tab on" id="tabMeds" onclick="setTab('meds')">💊 دوائیاں</button>
-    <button class="tab" id="tabRx" onclick="setTab('rx')">📋 نسخے</button>
-    <button class="tab" id="tabDr" onclick="setTab('dr')">👨‍⚕️ ڈاکٹر</button>
-    <button class="tab" id="tabPt" onclick="setTab('pt')">👤 مریض</button>
+    <button class="tab on" id="tabMeds" onclick="setTab('meds')">💊 Medicines</button>
+    <button class="tab" id="tabRx" onclick="setTab('rx')">📋 Prescriptions</button>
+    <button class="tab" id="tabDr" onclick="setTab('dr')">👨‍⚕️ Doctors</button>
+    <button class="tab" id="tabPt" onclick="setTab('pt')">👤 Patients</button>
   </div>
   <div class="cats" id="cats"></div>
 </header>
@@ -1077,19 +1110,19 @@ body.home .bnav{display:none}
   <div class="stats">
     <span id="countText"></span>
     <span id="totalText"></span>
-    <button class="selbtn" id="selToggle" onclick="toggleSelect()">☑️ کئی منتخب کریں</button>
+    <button class="selbtn" id="selToggle" onclick="toggleSelect()">☑️ Select multiple</button>
   </div>
   <div id="list"></div>
 </main>
 
-<button class="fab" id="fab" onclick="curTab === 'meds' ? openForm() : openRxForm()" aria-label="نیا">+</button>
+<button class="fab" id="fab" onclick="curTab === 'meds' ? openForm() : openRxForm()" aria-label="New">+</button>
 
 <div class="selbar" id="selbar">
-  <span id="selCount">0 منتخب</span>
+  <span id="selCount">0 selected</span>
   <div style="display:flex;gap:8px">
-    <button class="btn" style="background:#334155;color:#fff" onclick="selectAllVisible()">سب</button>
-    <button class="btn share" onclick="shareSelected()">📤 شیئر کریں</button>
-    <button class="btn wa" onclick="msShareSelected()">🖼️ تصویر کے ساتھ</button>
+    <button class="btn" style="background:#334155;color:#fff" onclick="selectAllVisible()">All</button>
+    <button class="btn share" onclick="shareSelected()">📤 Share</button>
+    <button class="btn wa" onclick="msShareSelected()">🖼️ With photo</button>
     <button class="btn cancel" onclick="toggleSelect(false)">✕</button>
   </div>
 </div>
@@ -1097,139 +1130,139 @@ body.home .bnav{display:none}
 <!-- دوائی کا فارم -->
 <div class="overlay" id="formBox" onclick="if(event.target===this)closeBox('formBox')">
   <div class="sheet">
-    <h2 id="formTitle">نئی دوائی</h2>
-    <!-- MS#016 (مالک کا حکم): ایک ہی اسکین — ڈبے / پتے / سیرپ کی ایک تصویر سے نام، طاقت، قسم اور تصویر خود؛ کمپنی کا خانہ اور ہر خانے کے الگ کیمرے ختم -->
-    <button type="button" class="scanbig" onclick="startScan()">📷 دوائی کا ڈبہ / پتہ / سیرپ اسکین کریں<small>نام، طاقت (پوٹینسی) اور تصویر خود لگ جائیں گے</small></button>
+    <h2 id="formTitle">New medicine</h2>
+    <!-- MS#016 (مالک کا حکم): ایک ہی Scan — ڈبے / پتے / سیرپ کی ایک Photo سے Name, strength, Type اور Photo خود؛ Company کا خانہ اور ہر خانے کے الگ کیمرے ختم -->
+    <button type="button" class="scanbig" onclick="startScan()">📷 Scan medicine box / strip / syrup<small>Name, strength (potency) and photo will be added automatically</small></button>
 
-    <label>دوائی کا نام * <span class="hint">(اردو یا انگلش)</span></label>
-    <input class="field" id="fName" dir="auto" placeholder="Panadol / پیناڈول">
-    <label>کمپنی کا نام <span class="hint">(اختیاری)</span></label>
-    <input class="field" id="fCompany" dir="auto" placeholder="مثلاً GSK / ایبٹ">
+    <label>Medicine name * <span class="hint">(Urdu or English)</span></label>
+    <input class="field" id="fName" dir="auto" placeholder="Panadol">
+    <label>Company name <span class="hint">(optional)</span></label>
+    <input class="field" id="fCompany" dir="auto" placeholder="e.g. GSK / Abbott">
 
     <div class="pfrow">
-      <div><label>طاقت (پوٹینسی)</label><input class="field" id="fPot" dir="ltr" placeholder="500 mg"></div>
-      <div><label>قسم</label><select class="field" id="fForm"><option value="">—</option><option>گولی</option><option>کیپسول</option><option>سیرپ</option><option>قطرے</option><option>انجکشن</option><option>کریم / مرہم</option><option>ساشے</option><option>انہیلر</option><option>دیگر</option></select></div>
+      <div><label>Strength (potency)</label><input class="field" id="fPot" dir="ltr" placeholder="500 mg"></div>
+      <div><label>Type</label><select class="field" id="fForm"><option value="">—</option><option>Tablet</option><option>Capsule</option><option>Syrup</option><option>Drops</option><option>Injection</option><option>Cream / Ointment</option><option>Sachet</option><option>Inhaler</option><option>Other</option></select></div>
     </div>
 
-    <label>قیمت (روپے)</label>
+    <label>Price (Rs)</label>
     <input class="field num" id="fPrice" type="number" inputmode="decimal" placeholder="0">
 
-    <label>کس تاریخ کو استعمال ہوئی؟</label>
+    <label>Date of use</label>
     <input class="field num" id="fDate" type="date">
 
-    <label>کس کی دوائی ہے؟ <span class="hint">(زمرہ)</span></label>
-    <input class="field" id="fWho" dir="auto" list="whoList" placeholder="مثلاً عبدالحفیظ">
+    <label>Whose medicine is it? <span class="hint">(category)</span></label>
+    <input class="field" id="fWho" dir="auto" list="whoList" placeholder="e.g. Abdul Hafeez">
     <datalist id="whoList"></datalist>
     <div class="whochips" id="whoChips"></div>
 
-    <label>علامات / کس بیماری کے لیے</label>
-    <textarea class="field" id="fUses" dir="auto" placeholder="مثلاً بخار، سر درد، جسم درد"></textarea>
+    <label>Uses / for which disease</label>
+    <textarea class="field" id="fUses" dir="auto" placeholder="e.g. fever, headache, body pain"></textarea>
 
-    <label>طریقۂ استعمال / خوراک</label>
-    <input class="field" id="fNote" dir="auto" placeholder="مثلاً دن میں دو بار کھانے کے بعد">
+    <label>Directions / dose</label>
+    <input class="field" id="fNote" dir="auto" placeholder="e.g. twice a day after meals">
 
-    <label>دوائی کی تصویر <span class="hint">(بوتل، پتہ یا ڈبہ)</span></label>
+    <label>Medicine photo <span class="hint">(bottle, strip or box)</span></label>
     <div class="fphoto">
-      <div class="fpbox" id="fPhotoBox" onclick="$('photoFile').click()"><span>📷<br>تصویر لگائیں</span></div>
+      <div class="fpbox" id="fPhotoBox" onclick="$('photoFile').click()"><span>📷<br>Add photo</span></div>
       <div class="fpbtns">
-        <button type="button" class="btn edit" onclick="$('photoFile').click()">📷 تصویر لیں / چنیں</button>
-        <button type="button" class="btn del" id="fPhotoDel" onclick="removeFormPhoto()" hidden>🗑️ تصویر ہٹائیں</button>
+        <button type="button" class="btn edit" onclick="$('photoFile').click()">📷 Take photo / choose</button>
+        <button type="button" class="btn del" id="fPhotoDel" onclick="removeFormPhoto()" hidden>🗑️ Remove photo</button>
       </div>
     </div>
     <input type="file" id="photoFile" accept="image/*" style="display:none" onchange="onPhotoPicked(this)">
 
     <div class="row">
-      <button class="btn save" onclick="saveMed()">✔ محفوظ کریں</button>
-      <button class="btn cancel" onclick="closeBox('formBox')">واپس</button>
+      <button class="btn save" onclick="saveMed()">✔ Save</button>
+      <button class="btn cancel" onclick="closeBox('formBox')">Back</button>
     </div>
   </div>
 </div>
 
-<!-- تصویر بڑی -->
+<!-- Photo بڑی -->
 <div class="viewer" id="viewer" onclick="if(event.target===this||event.target.id==='viewImg')closeViewer()">
   <img id="viewImg" alt="">
   <div class="vtitle" id="viewTitle" dir="auto"></div>
   <div class="vbtns">
-    <button class="btn edit" onclick="changeViewerPhoto()">📷 تصویر بدلیں</button>
-    <button class="btn del" onclick="deleteViewerPhoto()">🗑️ ہٹائیں</button>
-    <button class="btn cancel" onclick="closeViewer()">✕ بند</button>
+    <button class="btn edit" onclick="changeViewerPhoto()">📷 Change photo</button>
+    <button class="btn del" onclick="deleteViewerPhoto()">🗑️ Remove</button>
+    <button class="btn cancel" onclick="closeViewer()">✕ Close</button>
   </div>
 </div>
 <input type="file" id="viewFile" accept="image/*" style="display:none" onchange="onViewerPhoto(this)">
 
-<!-- اسکینر -->
+<!-- Scanر -->
 <input type="file" id="camFile" accept="image/*" capture="environment" style="display:none" onchange="onScanImage(this)">
 <div class="overlay" id="scanBox" style="z-index:25" onclick="if(event.target===this)closeBox('scanBox')">
   <div class="sheet">
-    <h2 id="scanTitle">اسکین</h2>
+    <h2 id="scanTitle">Scan</h2>
     <img id="scanImg" class="scanimg" alt="">
     <div id="scanStatus" class="hint"></div>
     <div class="bar"><div id="scanBar"></div></div>
     <div id="scanPick" style="display:none;margin-top:6px"></div>
     <div class="ocrlines" id="ocrLines" style="display:none"></div>
     <div class="row">
-      <button class="btn save" id="scanOk" onclick="applyScan()" style="display:none">✔ یہ لگا دیں</button>
-      <button class="btn share" id="scanAdd" onclick="scanToForm()" style="display:none">➕ شیلف میں شامل</button>
-      <button class="btn edit" onclick="rxCam(onScanImage,'camFile')">📷 دوبارہ</button>
-      <button class="btn cancel" onclick="closeBox('scanBox')">واپس</button>
+      <button class="btn save" id="scanOk" onclick="applyScan()" style="display:none">✔ Use this</button>
+      <button class="btn share" id="scanAdd" onclick="scanToForm()" style="display:none">➕ Add to records</button>
+      <button class="btn edit" onclick="rxCam(onScanImage,'camFile')">📷 Again</button>
+      <button class="btn cancel" onclick="closeBox('scanBox')">Back</button>
     </div>
   </div>
 </div>
 
-<!-- وصول شدہ دوائیاں -->
+<!-- وصول شدہ medicines -->
 <div class="overlay" id="recvBox">
   <div class="sheet">
-    <h2>📥 دوائیاں وصول ہوئیں</h2>
+    <h2>📥 Medicines received</h2>
     <div id="recvInfo" class="hint"></div>
     <div id="recvList" class="rlist"></div>
-    <label>کس کی دوائی کے نام سے محفوظ کریں؟</label>
-    <input class="field" id="recvWho" dir="auto" list="whoList" placeholder="مثلاً عبدالحفیظ">
+    <label>Save under whose name?</label>
+    <input class="field" id="recvWho" dir="auto" list="whoList" placeholder="e.g. Abdul Hafeez">
     <div class="row">
-      <button class="btn save" onclick="saveReceived()">✔ محفوظ کریں</button>
-      <button class="btn cancel" onclick="cancelReceived()">نہیں</button>
+      <button class="btn save" onclick="saveReceived()">✔ Save</button>
+      <button class="btn cancel" onclick="cancelReceived()">No</button>
     </div>
   </div>
 </div>
 
-<!-- مینو -->
+<!-- Menu -->
 <div class="overlay" id="menuBox" onclick="if(event.target===this)closeBox('menuBox')">
   <div class="sheet menu-list">
-    <h2>مینو</h2>
+    <h2>Menu</h2>
     <div class="dbox">
-      <div class="dtitle">☁️ گوگل ڈرائیو بیک اپ</div>
+      <div class="dtitle">☁️ Google Drive backup</div>
       <div id="driveStatus" class="dstatus warn"></div>
-      <div class="hint">جڑنے کے بعد ہر نئی دوائی خود ڈرائیو پر محفوظ ہوگی۔ فون کا ڈیٹا صاف ہو جائے تو بھی ریکارڈ ڈرائیو سے واپس آ جائے گا۔</div>
+      <div class="hint">Once connected, every new medicine is saved to Google Drive automatically. If your phone data is lost, the records can be restored from Drive.</div>
     </div>
-    <button id="btnDriveConnect">☁️ گوگل ڈرائیو سے جوڑیں</button>
-    <button id="btnDriveNow" hidden>⬆️ ابھی ڈرائیو پر محفوظ کریں</button>
-    <button id="btnDriveRestore">⬇️ ڈرائیو سے ریکارڈ واپس لائیں</button>
-    <button onclick="shareAll()">📤 جو دوائیاں سامنے ہیں وہ سب شیئر کریں</button>
-    <button onclick="document.getElementById('recvFile').click()">📥 شیئر شدہ فائل وصول کریں</button>
-    <button onclick="backup()">💾 مکمل بیک اپ فائل محفوظ کریں</button>
-    <button onclick="document.getElementById('restoreFile').click()">♻️ بیک اپ سے واپس لائیں</button>
-    <button onclick="closeBox('menuBox')">✕ بند کریں</button>
+    <button id="btnDriveConnect">☁️ Connect Google Drive</button>
+    <button id="btnDriveNow" hidden>⬆️ Save to Drive now</button>
+    <button id="btnDriveRestore">⬇️ Restore records from Drive</button>
+    <button onclick="shareAll()">📤 Share all medicines currently shown</button>
+    <button onclick="document.getElementById('recvFile').click()">📥 Receive shared file</button>
+    <button onclick="backup()">💾 Save full backup file</button>
+    <button onclick="document.getElementById('restoreFile').click()">♻️ Restore from backup</button>
+    <button onclick="closeBox('menuBox')">✕ Close</button>
     <input type="file" id="restoreFile" accept=".json,application/json" style="display:none" onchange="restore(this)">
     <input type="file" id="recvFile" accept=".json,application/json" style="display:none" onchange="receiveFile(this)">
-    <button id="btnDriveOff" hidden>🔌 ڈرائیو سے الگ کریں</button>
-    <p class="hint" style="text-align:center">ورژن <span class="num">MS#031</span> — ڈیٹا اسی فون میں محفوظ ہے، وقتاً فوقتاً بیک اپ بنا لیں</p>
+    <button id="btnDriveOff" hidden>🔌 Disconnect from Drive</button>
+    <p class="hint" style="text-align:center">Version <span class="num">MS#036</span> — data is stored on this phone only, make a backup from time to time</p>
   </div>
 </div>
 
-<!-- ڈرائیو کی فائلیں -->
+<!-- Drive کی فائلیں -->
 <div class="overlay" id="driveBox" style="z-index:25" onclick="if(event.target===this)closeBox('driveBox')">
   <div class="sheet">
-    <h2>⬇️ ڈرائیو سے واپس لائیں</h2>
-    <div class="hint">جو بیک اپ واپس لانا ہو اس پر ٹیپ کریں:</div>
+    <h2>⬇️ Restore from Drive</h2>
+    <div class="hint">Tap the backup you want to restore:</div>
     <div id="driveFiles"></div>
-    <div class="row"><button class="btn cancel" onclick="closeBox('driveBox')">واپس</button></div>
+    <div class="row"><button class="btn cancel" onclick="closeBox('driveBox')">Back</button></div>
   </div>
 </div>
 
 <div class="toast" id="toast"></div>
 
 <script>
-const APP_VERSION = 'MS#031';
-const UPDATE_NOTE = 'نسخے کا نیا ڈیزائن: نسخے کی تصویر سے دوائیں خود پڑھ کر لگتی ہیں اور ہر دوا کا آن لائن چیک';
+const APP_VERSION = 'MS#036';
+const UPDATE_NOTE = 'New prescription design: medicines are read from the prescription photo and each one is checked online';
 const KEY = 'medicineShelf.v1';
 const KEY_BAK = 'medicineShelf.v1.bak';
 const OCR_SRC = 'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';
@@ -1240,7 +1273,7 @@ let selMode = false;
 let selected = new Set();
 let scanField = null;
 let received = null;
-let rxs = [];            // نسخے
+let rxs = [];            // prescriptions
 let curTab = 'home';
 const KEY_RX = 'medicineShelf.rx.v1';
 
@@ -1259,7 +1292,7 @@ function persist() {
     localStorage.setItem(KEY, s);
     localStorage.setItem(KEY_BAK, s);
     localStorage.setItem(KEY_RX, JSON.stringify(rxs));
-  } catch (e) { toast('محفوظ نہیں ہو سکا'); }
+  } catch (e) { toast('Could not save'); }
   window.dispatchEvent(new Event('ms-data-changed'));
 }
 
@@ -1296,6 +1329,8 @@ function hl(text, q) {
   }
   return out + (on ? '</mark>' : '');
 }
+const FORM_EN_MAP = { 'گولی': 'Tablet', 'کیپسول': 'Capsule', 'سیرپ': 'Syrup', 'قطرے': 'Drops', 'انجکشن': 'Injection', 'کریم / مرہم': 'Cream / Ointment', 'ساشے': 'Sachet', 'انہیلر': 'Inhaler', 'دیگر': 'Other' };
+function formEn(f) { f = String(f || '').trim().replace(/\s*\/\s*/g, ' / '); return FORM_EN_MAP[f] || f; }
 function isLatin(s) { return /^[\x00-\x7F\s]*$/.test(String(s || '')); }
 function fmtPrice(p) {
   if (p === '' || p === null || p === undefined || isNaN(p)) return '';
@@ -1319,7 +1354,7 @@ function people() {
 function rxDocParts(m) {
   const r = rxs.find(x => (x.meds || []).includes(m.id));
   if (!r || !r.doctor) return r && r.clinic ? [r.clinic] : [];
-  return [r.doctor, 'ڈاکٹر', ...(r.clinic ? [r.clinic] : [])];
+  return [r.doctor, 'Doctor', ...(r.clinic ? [r.clinic] : [])];
 }
 function visibleList() {
   const raw = $('q').value.trim();
@@ -1338,7 +1373,7 @@ function visibleList() {
       else if (norm(fmtDate(m.date)).includes(q) || norm(m.date).includes(q)) score = 5;
       else if (words.length > 1) {
         // کئی الفاظ: کسی بھی ترتیب میں، ہر لفظ کسی نہ کسی خانے میں ہو
-        const hay = [m.name, m.potency, m.form, m.company, m.uses, m.note, m.who, fmtDate(m.date), ...rxDocParts(m)].map(norm).join('|');
+        const hay = [m.name, m.potency, m.form, formEn(m.form), m.company, m.uses, m.note, m.who, fmtDate(m.date), ...rxDocParts(m)].map(norm).join('|');
         if (words.every(w => hay.includes(w))) score = 6;
       }
       return { m, score };
@@ -1356,9 +1391,9 @@ function renderCats() {
   const p = {};
   src.forEach(m => { const w = m.who || ''; p[w] = (p[w] || 0) + 1; });
   const names = Object.keys(p).filter(Boolean).sort((a, b) => a.localeCompare(b));
-  let html = `<button class="chip ${curCat === '' ? 'on' : ''}" onclick="setCat('')">سب (${src.length})</button>`;
+  let html = `<button class="chip ${curCat === '' ? 'on' : ''}" onclick="setCat('')">All (${src.length})</button>`;
   html += names.map(n => `<button class="chip ${curCat === n ? 'on' : ''}" onclick="setCat(this.dataset.n)" data-n="${esc(n)}">👤 ${esc(n)} (${p[n]})</button>`).join('');
-  if (p[''] && names.length) html += `<button class="chip ${curCat === '-' ? 'on' : ''}" onclick="setCat('-')">بغیر نام (${p['']})</button>`;
+  if (p[''] && names.length) html += `<button class="chip ${curCat === '-' ? 'on' : ''}" onclick="setCat('-')">No name (${p['']})</button>`;
   $('cats').innerHTML = html;
   const allNames = [...new Set([...meds, ...rxs].map(m => m.who).filter(Boolean))];
   $('whoList').innerHTML = allNames.map(n => `<option value="${esc(n)}">`).join('');
@@ -1372,7 +1407,7 @@ function setTab(t) {
   $('tabRx').classList.toggle('on', t === 'rx');
   $('tabDr').classList.toggle('on', t === 'dr');
   $('tabPt').classList.toggle('on', t === 'pt');
-  $('q').placeholder = t === 'rx' ? 'نام، ڈاکٹر، دوائی یا تاریخ لکھیں…' : t === 'dr' ? 'ڈاکٹر یا کلینک کا نام لکھیں…' : t === 'pt' ? 'مریض کا نام لکھیں…' : 'دوائی، طاقت، نام، بیماری یا تاریخ لکھیں…';
+  $('q').placeholder = t === 'rx' ? 'Type name, doctor, medicine or date…' : t === 'dr' ? 'Type doctor or clinic name…' : t === 'pt' ? 'Type the patient name…' : 'Type medicine, strength, name, disease or date…';
   $('scanSearchBtn').style.display = t === 'meds' ? '' : 'none';
   render();
 }
@@ -1387,16 +1422,16 @@ function render() {
   $('clearBtn').style.display = raw ? 'block' : 'none';
   const list = visibleList();
 
-  $('countText').textContent = raw || curCat ? `${list.length} دوائیاں` : `کل ${meds.length} دوائیاں`;
+  $('countText').textContent = raw || curCat ? `${list.length} medicines` : `Total ${meds.length} medicines`;
   const total = list.reduce((s, m) => s + (Number(m.price) || 0), 0);
-  $('totalText').textContent = total ? `قیمت: ${fmtPrice(total)}` : '';
+  $('totalText').textContent = total ? `Price: ${fmtPrice(total)}` : '';
   $('selToggle').style.display = meds.length ? '' : 'none';
 
   const box = $('list');
   if (!list.length) {
     box.innerHTML = meds.length
-      ? `<div class="empty"><div class="big">🔎</div>کوئی دوائی نہیں ملی</div>`
-      : `<div class="empty"><div class="big">💊</div>ابھی کوئی دوائی شامل نہیں<br>نیچے <b>+</b> دبا کر پہلی دوائی شامل کریں<br><button class="btn edit" style="margin-top:14px" onclick="MS_DRIVE.openRestore()">☁️ ڈرائیو سے پرانا ریکارڈ واپس لائیں</button></div>`;
+      ? `<div class="empty"><div class="big">🔎</div>No medicine found</div>`
+      : `<div class="empty"><div class="big">💊</div>No medicines added yet<br>Press <b>+</b> below to add your first medicine<br><button class="btn edit" style="margin-top:14px" onclick="MS_DRIVE.openRestore()">☁️ Restore old records from Drive</button></div>`;
     updateSelBar();
     return;
   }
@@ -1407,25 +1442,25 @@ function render() {
         ${selMode ? `<div class="check">${selected.has(m.id) ? '✓' : ''}</div>` : ''}
         <div class="nbox">
           <div class="name ${isLatin(m.name) ? 'en' : ''}" dir="auto">${hl(m.name, raw)}</div>
-          ${(m.potency || m.form) ? `<div class="pot"><span dir="ltr">${hl(m.potency || '', raw)}</span>${m.form ? ` <b>${esc(m.form)}</b>` : ''}</div>` : ''}
+          ${(m.potency || m.form) ? `<div class="pot"><span dir="ltr">${hl(m.potency || '', raw)}</span>${m.form ? ` <b>${esc(formEn(m.form))}</b>` : ''}</div>` : ''}
           ${m.company ? `<div class="company">🏭 <span class="${isLatin(m.company) ? 'en' : ''}" dir="auto">${hl(m.company, raw)}</span></div>` : ''}
         </div>
         ${m.price !== '' && m.price != null ? `<div class="price num">${fmtPrice(m.price)}</div>` : ''}
       </div>
-      ${m.uses ? `<div class="uses" dir="auto"><b>علامات:</b> ${hl(m.uses, raw)}</div>` : ''}
+      ${m.uses ? `<div class="uses" dir="auto"><b>Uses:</b> ${hl(m.uses, raw)}</div>` : ''}
       ${m.note ? `<div class="note" dir="auto">📝 ${hl(m.note, raw)}</div>` : ''}
       <div class="foot">
         <div class="tags">${m.who ? `<span class="who">👤 ${hl(m.who, raw)}</span>` : ''}${m.date ? `<span class="date num">📅 ${fmtDate(m.date)}</span>` : ''}${rxChip(m.id)}</div>
         ${selMode ? '' : `<div class="actions">
-          <button class="ibtn share" onclick="shareMeds(['${m.id}'])" aria-label="شیئر">📤</button>
-          <button class="ibtn share" onclick="msShareImage(['${m.id}'])" aria-label="تصویر کے ساتھ شیئر">🖼️</button>
-          <button class="ibtn edit" onclick="openForm('${m.id}')" aria-label="تبدیل">✏️</button>
-          <button class="ibtn del" onclick="delMed('${m.id}')" aria-label="حذف">🗑️</button>
+          <button class="ibtn share" onclick="shareMeds(['${m.id}'])" aria-label="Share">📤</button>
+          <button class="ibtn share" onclick="msShareImage(['${m.id}'])" aria-label="Share with photo">🖼️</button>
+          <button class="ibtn edit" onclick="openForm('${m.id}')" aria-label="Edit">✏️</button>
+          <button class="ibtn del" onclick="delMed('${m.id}')" aria-label="Delete">🗑️</button>
         </div>`}
       </div>
      </div>
      <div class="cphoto ${m.photo ? 'has' : ''}" data-photo="${m.photo || ''}" ${selMode ? '' : `onclick="event.stopPropagation();cardPhoto('${m.id}')"`}>
-       ${m.photo ? '<span class="pload">⏳</span>' : '<span class="padd">📷<br>تصویر</span>'}
+       ${m.photo ? '<span class="pload">⏳</span>' : '<span class="padd">📷<br>Photo</span>'}
      </div>
     </div>`).join('');
   fillPhotos();
@@ -1435,7 +1470,7 @@ function render() {
 function rxChip(mid) {
   const r = rxs.find(x => (x.meds || []).includes(mid));
   if (!r) return '';
-  return `<span class="rxchip" onclick="event.stopPropagation();openRx('${r.id}')">📋 ${esc(r.doctor ? 'ڈاکٹر ' + r.doctor : 'نسخہ')}</span>`;
+  return `<span class="rxchip" onclick="event.stopPropagation();openRx('${r.id}')">📋 ${esc(r.doctor ? 'Dr ' + r.doctor : 'Prescription')}</span>`;
 }
 function clearSearch() { $('q').value = ''; render(); $('q').focus(); }
 
@@ -1447,11 +1482,11 @@ function closeBox(id) { $(id).classList.remove('show'); }
 function openForm(id) {
   editId = id || null;
   const m = meds.find(x => x.id === id) || { who: curCat && curCat !== '-' ? curCat : '' };
-  $('formTitle').textContent = id ? 'دوائی تبدیل کریں' : 'نئی دوائی';
+  $('formTitle').textContent = id ? 'Edit medicine' : 'New medicine';
   $('fName').value = m.name || '';
   $('fCompany').value = m.company || '';
   $('fPot').value = m.potency || '';
-  $('fForm').value = m.form || '';
+  $('fForm').value = formEn(m.form || '');
   $('fPrice').value = m.price ?? '';
   $('fWho').value = m.who || '';
   $('fDate').value = m.date || (id ? '' : today());
@@ -1466,14 +1501,14 @@ function openForm(id) {
 
 async function saveMed() {
   const name = $('fName').value.trim();
-  if (!name) { toast('دوائی کا نام لکھیں'); return; }
+  if (!name) { toast('Type the medicine name'); return; }
   const priceVal = $('fPrice').value.trim();
   // تصویر
   let photo = editId ? (meds.find(x => x.id === editId) || {}).photo || '' : '';
   if (formPhoto.blob) {
     const pid = 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
     try { await Photos.put(pid, formPhoto.blob); if (photo) Photos.del(photo); photo = pid; }
-    catch (e) { toast('تصویر محفوظ نہیں ہو سکی'); }
+    catch (e) { toast('Photo could not be saved'); }
   } else if (formPhoto.removed && photo) { Photos.del(photo); photo = ''; }
   const data = {
     name,
@@ -1491,11 +1526,11 @@ async function saveMed() {
   if (editId) {
     const i = meds.findIndex(x => x.id === editId);
     if (i >= 0) meds[i] = { ...meds[i], ...data };
-    toast('دوائی تبدیل ہو گئی');
+    toast('Medicine updated');
   } else {
     const nid = newId();
     meds.push({ id: nid, created: Date.now(), ...data });
-    toast('دوائی محفوظ ہو گئی');
+    toast('Medicine saved');
     if (window.onMedAdded) window.onMedAdded(nid);
   }
   persist(); closeBox('formBox'); render();
@@ -1504,11 +1539,11 @@ function newId() { return 'm' + Date.now().toString(36) + Math.random().toString
 
 function delMed(id) {
   const m = meds.find(x => x.id === id);
-  if (!m || !confirm(`"${m.name}" کو حذف کریں؟`)) return;
+  if (!m || !confirm(`Delete "${m.name}"?`)) return;
   if (m.photo) Photos.del(m.photo);
   meds = meds.filter(x => x.id !== id);
   rxs.forEach(r => { r.meds = (r.meds || []).filter(x => x !== id); });
-  persist(); render(); toast('حذف ہو گئی');
+  persist(); render(); toast('Deleted');
 }
 
 
@@ -1564,7 +1599,7 @@ async function fillPhotos() {
     const id = el.dataset.photo;
     try {
       const u = await Photos.url(id);
-      el.innerHTML = u ? `<img src="${u}" alt="">` : '<span class="padd">☁️<br>تصویر</span>';
+      el.innerHTML = u ? `<img src="${u}" alt="">` : '<span class="padd">☁️<br>Photo</span>';
     } catch (e) { el.innerHTML = '<span class="padd">📷</span>'; }
   }
 }
@@ -1578,7 +1613,7 @@ async function showFormPhoto() {
   let u = null;
   if (formPhoto.blob) u = formPhotoUrl = URL.createObjectURL(formPhoto.blob);
   else if (formPhoto.id && !formPhoto.removed) u = await Photos.url(formPhoto.id).catch(() => null);
-  box.innerHTML = u ? `<img src="${u}" alt="">` : '<span>📷<br>تصویر لگائیں</span>';
+  box.innerHTML = u ? `<img src="${u}" alt="">` : '<span>📷<br>Add photo</span>';
   box.classList.toggle('has', !!u);
   $('fPhotoDel').hidden = !u;
 }
@@ -1586,7 +1621,7 @@ async function onPhotoPicked(input) {
   const f = input.files[0]; input.value = '';
   if (!f) return;
   try { const cb = await cropImage(f); if (!cb) return; formPhoto.blob = cb; formPhoto.removed = false; showFormPhoto(); }
-  catch (e) { toast('تصویر نہیں کھل سکی'); }
+  catch (e) { toast('Photo could not be opened'); }
 }
 function removeFormPhoto() { formPhoto.blob = null; formPhoto.removed = true; showFormPhoto(); }
 
@@ -1597,7 +1632,7 @@ async function cardPhoto(id) {
   viewMedId = id;
   if (!m.photo) { $('viewFile').click(); return; }
   const u = await Photos.url(m.photo).catch(() => null);
-  if (!u) { toast('تصویر اس فون میں نہیں — ڈرائیو سے واپس لائیں'); return; }
+  if (!u) { toast('Photo is not on this phone — Restore from Drive'); return; }
   $('viewImg').src = u;
   $('viewTitle').textContent = m.name + (m.company ? ' — ' + m.company : '');
   $('viewer').classList.add('show');
@@ -1614,14 +1649,14 @@ async function onViewerPhoto(input) {
     await Photos.put(pid, blob);
     if (m.photo) Photos.del(m.photo);
     m.photo = pid; m.updated = Date.now();
-    persist(); render(); closeViewer(); toast('تصویر لگ گئی ✔');
-  } catch (e) { toast('تصویر محفوظ نہیں ہو سکی'); }
+    persist(); render(); closeViewer(); toast('Photo added ✔');
+  } catch (e) { toast('Photo could not be saved'); }
 }
 function deleteViewerPhoto() {
   const m = meds.find(x => x.id === viewMedId);
-  if (!m || !confirm('یہ تصویر ہٹا دیں؟')) return;
+  if (!m || !confirm('Remove this photo?')) return;
   Photos.del(m.photo); m.photo = ''; m.updated = Date.now();
-  persist(); render(); closeViewer(); toast('تصویر ہٹا دی');
+  persist(); render(); closeViewer(); toast('Photo removed');
 }
 
 // ---------- اسکینر (تصویر سے لکھائی پڑھنا) ----------
@@ -1666,10 +1701,10 @@ function shrink(file, invert) {
     img.src = URL.createObjectURL(file);
   });
 }
-/* MS#016: ایک تصویر → (1) دوائی کی رنگین تصویر خود محفوظ، (2) سب سے بڑے حروف والا نام، (3) طاقت (mg / ml…)، (4) قسم (سیرپ، گولی…) — پورا صفحہ نہیں، صرف یہ تین */
+/* MS#016: ایک Photo → (1) دوائی کی رنگین Photo خود محفوظ, (2) All سے بڑے حروف والا نام, (3) Strength (mg / ml…), (4) Type (سیرپ, گولی…) — پورا صفحہ No, only یہ تین */
 let scanRes = null;
 const STOP = /^(tablets?|tabs?|capsules?|caps?|syrup|suspension|injection|drops?|cream|ointment|gel|sachets?|film|coated|each|contains?|composition|usp|bp|ip|ph\.?eur|for|oral|use|only|keep|out|of|reach|children|store|below|dry|place|protect|from|light|batch|b\.?no|mfg|mfd|exp|expiry|date|price|retail|rs|pkr|mrp|reg|no|drug|manufactured|marketed|by|pakistan|ltd|limited|pvt|pharma|pharmaceuticals?|laboratories|labs?|industries|the|and|with|dosage|directions?|see|leaflet|insert|warning|caution|prescription|medicine|sugar|free|flavou?r|orange|strawberry|mint|each\.|ml|mg|mcg|gm?|iu|blister|strips?|pack|x|n|w|v|plus|forte)$/i;
-const FORMS = [[/syrup|suspension|elixir|linctus|\bsusp\b/i, 'سیرپ'], [/capsule|\bcaps?\b/i, 'کیپسول'], [/tablet|\btabs?\b|caplet/i, 'گولی'], [/injection|\binj\b|vial|ampoule|ampule/i, 'انجکشن'], [/drops?\b/i, 'قطرے'], [/cream|ointment|gel\b|lotion/i, 'کریم / مرہم'], [/sachet|granules|powder/i, 'ساشے'], [/inhaler|respules|nebul/i, 'انہیلر']];
+const FORMS = [[/syrup|suspension|elixir|linctus|\bsusp\b/i, 'Syrup'], [/capsule|\bcaps?\b/i, 'Capsule'], [/tablet|\btabs?\b|caplet/i, 'Tablet'], [/injection|\binj\b|vial|ampoule|ampule/i, 'Injection'], [/drops?\b/i, 'Drops'], [/cream|ointment|gel\b|lotion/i, 'Cream / Ointment'], [/sachet|granules|powder/i, 'Sachet'], [/inhaler|respules|nebul/i, 'Inhaler']];
 function potencies(text) {
   const re = /(\d+(?:[.,]\d+)?)\s*(mg|mcg|µg|μg|gm|g|ml|iu|%)\b(?:\s*(?:\/|per)\s*(\d+(?:[.,]\d+)?)?\s*(ml|g|tab))?/gi, out = {};
   let mm; while ((mm = re.exec(text))) {
@@ -1739,10 +1774,10 @@ async function onScanImage(input) {
   if (scanMode !== 'search') { const cb = await cropImage(f); if (!cb) return; f = new File([cb], 'crop.jpg', { type: 'image/jpeg' }); }
   scanRes = null; scanPhotoBlob = null;
   const search = scanMode === 'search';
-  $('scanTitle').textContent = search ? '🔎 اسکین سے تلاش' : '📷 دوائی اسکین';
+  $('scanTitle').textContent = search ? '🔎 Scan search' : '📷 Scan medicine';
   $('ocrLines').innerHTML = ''; $('scanPick').style.display = 'none'; $('scanOk').style.display = 'none'; $('scanAdd').style.display = 'none';
   $('scanBar').style.width = '5%';
-  $('scanStatus').textContent = 'تصویر پڑھی جا رہی ہے… (پہلی بار انٹرنیٹ ضروری ہے، دو بار پڑھتا ہے اس لیے تھوڑا انتظار)';
+  $('scanStatus').textContent = 'Reading the photo… (first time needs internet; it reads twice, so please wait a little)';
   openBox('scanBox');
   let photoBlob = null;
   try {
@@ -1757,7 +1792,7 @@ async function onScanImage(input) {
     showScanResult(res);
   } catch (e) {
     if (scanMode === 'rx') { closeBox('scanBox'); rxAddScanned({}, photoBlob); return; }
-    $('scanStatus').textContent = photoBlob ? (search ? '✅ تصویر لے لی — لکھائی نہیں پڑھی جا سکی (انٹرنیٹ چیک کریں)، نام خود لکھ کر تلاش کریں' : '✅ تصویر لگ گئی — لکھائی نہیں پڑھی جا سکی (انٹرنیٹ چیک کریں)، نام خود لکھ دیں') : 'اسکین نہیں ہو سکا — دوبارہ کوشش کریں';
+    $('scanStatus').textContent = photoBlob ? (search ? '✅ Photo taken — text could not be read (check internet). Type the name yourself and search' : '✅ Photo added — text could not be read (check internet). Type the name yourself') : 'Scan failed — try again';
     if (scanMode === 'form' && photoBlob) { const _st = $('scanStatus').textContent; showScanResult({ text: '', names: [] }); $('scanStatus').textContent = _st; }
     if (search && photoBlob) $('scanAdd').style.display = '';
   }
@@ -1771,27 +1806,27 @@ function showScanResult(res) {
   const seen = new Set(), names = [];
   [...hits.map(h => h.brand), ...res.names].forEach(n => { const k = n.toLowerCase(); if (!seen.has(k)) { seen.add(k); names.push(n); } });
   const top = hits[0] || null;
-  let form = top && top.form ? top.form : '';
+  let form = top && top.form ? formEn(top.form) : '';
   if (!form) for (const [re, ur] of FORMS) if (re.test(text)) { form = ur; break; }
-  if (!form && pots.some(p => /ml/.test(p))) form = 'سیرپ';
+  if (!form && pots.some(p => /ml/.test(p))) form = 'Syrup';
   scanRes = { name: names[0] || '', pot: pots[0] || '', form, company: comps[0] || '', uses: top ? top.uses : '', hit: top };
   const chips = (arr, key) => arr.map((v, i) => `<button type="button" class="${i === 0 ? 'on' : ''}" data-k="${key}" data-v="${esc(v)}" dir="auto">${esc(v)}</button>`).join('');
   const edt = (k, ph, d) => `<input type="text" class="field" data-e="${k}" dir="${d}" placeholder="${ph}" value="${esc(scanRes[k] || '')}" style="margin-top:6px">`;
   let h = '';
   if (top) {
-    h += `<div class="dbhit">🔎 <b class="en">${esc(top.brand)}</b>${top.generic && top.generic !== top.brand ? ` (<span class="en">${esc(top.generic)}</span>)` : ''}${top.company ? ` — 🏭 <span class="en">${esc(top.company)}</span>` : ''}${top.uses ? `<br>علامات: ${esc(top.uses)}` : ''}<br><span class="hint">یہ اندازہ ہے — ڈبے پر لکھی معلومات اور ڈاکٹر کی ہدایت ہی آخری ہے</span></div>`;
+    h += `<div class="dbhit">🔎 <b class="en">${esc(top.brand)}</b>${top.generic && top.generic !== top.brand ? ` (<span class="en">${esc(top.generic)}</span>)` : ''}${top.company ? ` — 🏭 <span class="en">${esc(top.company)}</span>` : ''}${top.uses ? `<br>Uses: ${esc(top.uses)}` : ''}<br><span class="hint">This is a guess — the information on the box and the doctor's advice are final</span></div>`;
   }
   const nn = norm(text);
   const mine = meds.filter(m => norm(m.name).length >= 4 && nn.includes(norm(m.name))).slice(0, 3);
-  if (mine.length) h += `<div class="dbhit">✅ آپ کی شیلف میں پہلے سے ہے: ${mine.map(m => `<b dir="auto">${esc(m.name)}</b>${m.potency ? ' ' + esc(m.potency) : ''}${m.company ? ' — ' + esc(m.company) : ''}`).join('، ')}</div>`;
-  h += `<div class="sres"><div class="sl">💊 دوائی کا نام</div>${names.length ? `<div class="ocrlines">${chips(names, 'name')}</div>` : '<div class="hint">نام نہیں پڑھا جا سکا — خود لکھ دیں</div>'}${edt('name', 'دوائی کا نام خود لکھیں', 'auto')}</div>`;
-  h += `<div class="sres"><div class="sl">🏭 کمپنی</div>${comps.length ? `<div class="ocrlines">${chips(comps, 'company')}</div>` : '<div class="hint">کمپنی نہیں ملی</div>'}${edt('company', 'کمپنی کا نام خود لکھیں', 'auto')}</div>`;
-  h += `<div class="sres"><div class="sl">⚖️ طاقت (پوٹینسی)</div>${pots.length ? `<div class="ocrlines">${chips(pots, 'pot')}</div>` : '<div class="hint">طاقت نہیں ملی</div>'}${edt('pot', 'طاقت خود لکھیں (مثلاً 500 mg)', 'ltr')}</div>`;
-  h += `<div class="sres"><div class="sl">🧴 قسم</div><div class="ocrlines">${['گولی', 'کیپسول', 'سیرپ', 'قطرے', 'انجکشن', 'کریم / مرہم', 'ساشے', 'انہیلر'].map(v => `<button type="button" class="${v === form ? 'on' : ''}" data-k="form" data-v="${v}">${v}</button>`).join('')}</div></div>`;
-  h += search ? '<div class="hint">درست چیز پر ٹیپ کریں۔ «تلاش کریں» سے شیلف میں ڈھونڈیں، یا «شیلف میں شامل» سے نئی دوائی بنا لیں</div>' : '<div class="hint">✅ تصویر لگ گئی۔ درست چیز پر ٹیپ کریں، پھر «یہ لگا دیں»</div>';
+  if (mine.length) h += `<div class="dbhit">✅ Already in your records: ${mine.map(m => `<b dir="auto">${esc(m.name)}</b>${m.potency ? ' ' + esc(m.potency) : ''}${m.company ? ' — ' + esc(m.company) : ''}`).join(', ')}</div>`;
+  h += `<div class="sres"><div class="sl">💊 Medicine name</div>${names.length ? `<div class="ocrlines">${chips(names, 'name')}</div>` : '<div class="hint">Name could not be read — type the name yourself</div>'}${edt('name', 'Type the medicine name yourself', 'auto')}</div>`;
+  h += `<div class="sres"><div class="sl">🏭 Company</div>${comps.length ? `<div class="ocrlines">${chips(comps, 'company')}</div>` : '<div class="hint">Company not found</div>'}${edt('company', 'Type the company name yourself', 'auto')}</div>`;
+  h += `<div class="sres"><div class="sl">⚖️ Strength (potency)</div>${pots.length ? `<div class="ocrlines">${chips(pots, 'pot')}</div>` : '<div class="hint">Strength not found</div>'}${edt('pot', 'Type the strength yourself (e.g. 500 mg)', 'ltr')}</div>`;
+  h += `<div class="sres"><div class="sl">🧴 Type</div><div class="ocrlines">${['Tablet', 'Capsule', 'Syrup', 'Drops', 'Injection', 'Cream / Ointment', 'Sachet', 'Inhaler'].map(v => `<button type="button" class="${v === form ? 'on' : ''}" data-k="form" data-v="${v}">${v}</button>`).join('')}</div></div>`;
+  h += search ? '<div class="hint">Tap the correct item. «Search» finds it in your records, or «Add to records» creates a new medicine</div>' : '<div class="hint">✅ Photo added. Tap the correct item, then «Use this»</div>';
   $('scanStatus').textContent = '';
   $('scanPick').innerHTML = h; $('scanPick').style.display = 'block';
-  $('scanOk').textContent = search ? '🔎 تلاش کریں' : (scanMode === 'rx' ? '✔ نسخے میں لگا دیں' : '✔ یہ لگا دیں');
+  $('scanOk').textContent = search ? '🔎 Search' : (scanMode === 'rx' ? '✔ Use in prescription' : '✔ Use this');
   $('scanOk').style.display = '';
   $('scanAdd').style.display = search ? '' : 'none';
   // ہاتھ سے درست کرنا: لکھتے ہی وہی قیمت لگ جائے، چنی ہوئی پٹی ہٹ جائے
@@ -1822,20 +1857,20 @@ function applyScan() {
   if (scanMode === 'search') {
     closeBox('scanBox');
     const q = r.name || r.company || r.pot || '';
-    if (!q) { toast('نام نہیں ملا — خود لکھ کر تلاش کریں'); return; }
+    if (!q) { toast('Name not found — type the name yourself and search'); return; }
     $('q').value = q;
     curCat = '';
     if (curTab !== 'meds') setTab('meds'); else render();
-    toast(`🔎 تلاش: ${q}`);
+    toast(`🔎 Search: ${q}`);
     return;
   }
   if (r.name) $('fName').value = r.name;
   if (r.pot) $('fPot').value = r.pot;
-  if (r.form) $('fForm').value = r.form;
+  if (r.form) $('fForm').value = formEn(r.form);
   if (r.company) $('fCompany').value = r.company;
   if (r.uses && !$('fUses').value.trim()) $('fUses').value = r.uses;
   closeBox('scanBox');
-  toast(r.uses ? '✔ نام، کمپنی، طاقت، علامات اور تصویر لگ گئے — ڈبے سے ایک بار چیک کر لیں' : '✔ نام، کمپنی، طاقت اور تصویر لگ گئے — علامات خود لکھیں');
+  toast(r.uses ? '✔ Name, company, strength, uses and photo added — please check once against the box' : '✔ Name, company, strength and photo added — type the uses yourself');
   setTimeout(() => { try { $('fUses').focus(); } catch (e) {} }, 300);
 }
 // اسکین سے سیدھا نئی دوائی بنانا (تلاش والے اسکین کے بعد)
@@ -1845,7 +1880,7 @@ function scanToForm() {
   openForm();
   if (r.name) $('fName').value = r.name;
   if (r.pot) $('fPot').value = r.pot;
-  if (r.form) $('fForm').value = r.form;
+  if (r.form) $('fForm').value = formEn(r.form);
   if (r.company) $('fCompany').value = r.company;
   if (r.uses) $('fUses').value = r.uses;
   if (scanPhotoBlob) { formPhoto = { id: null, blob: scanPhotoBlob, removed: false }; showFormPhoto(); }
@@ -1861,7 +1896,7 @@ function toggleSelect(on) {
   selMode = on === undefined ? !selMode : on;
   if (!selMode) selected.clear();
   $('fab').style.display = selMode ? 'none' : '';
-  $('selToggle').textContent = selMode ? '✕ منسوخ' : '☑️ کئی منتخب کریں';
+  $('selToggle').textContent = selMode ? '✕ Cancel' : '☑️ Select multiple';
   render();
 }
 function toggleOne(id) { selected.has(id) ? selected.delete(id) : selected.add(id); render(); }
@@ -1873,20 +1908,20 @@ function selectAllVisible() {
 }
 function updateSelBar() {
   $('selbar').classList.toggle('show', selMode);
-  $('selCount').textContent = `${selected.size} منتخب`;
+  $('selCount').textContent = `${selected.size} selected`;
 }
 function shareSelected() {
-  if (!selected.size) { toast('پہلے دوائیاں منتخب کریں'); return; }
+  if (!selected.size) { toast('Select medicines first'); return; }
   shareMeds([...selected]);
 }
 function msShareSelected() {
-  if (!selected.size) { toast('پہلے دوائیاں منتخب کریں'); return; }
+  if (!selected.size) { toast('Select medicines first'); return; }
   msShareImage([...selected]);
 }
 function shareAll() {
   closeBox('menuBox');
   const ids = visibleList().map(m => m.id);
-  if (!ids.length) { toast('کوئی دوائی نہیں'); return; }
+  if (!ids.length) { toast('No medicines'); return; }
   shareMeds(ids);
 }
 
@@ -1910,39 +1945,41 @@ function unpackMeds(arr) {
     who: x.w ?? x.who ?? '', uses: x.u ?? x.uses ?? '', note: x.t ?? x.note ?? '', date: x.d ?? x.date ?? ''
   }));
 }
-async function shareMeds(ids, rx) {
+async function shareMeds(ids, rx, opt) {
   const list = ids.map(id => meds.find(m => m.id === id)).filter(Boolean);
   if (!list.length) return;
   const whos = [...new Set(list.map(m => m.who).filter(Boolean))];
-  let text = '💊 *میڈیسن شیلف*\n';
+  let text = '💊 *Medicine Record*\n';
   if (rx) {
-    text += `📋 *نسخہ*${rx.who ? ` — 👤 ${rx.who}` : ''}\n`;
-    if (rx.doctor) text += `👨‍⚕️ ڈاکٹر: ${rx.doctor}\n`;
-    if (rx.date) text += `📅 تاریخ: ${fmtDate(rx.date)}\n`;
+    text += `📋 *Prescription*${rx.who ? ` — 👤 ${rx.who}` : ''}\n`;
+    if (rx.doctor) text += `👨‍⚕️ Dr: ${rx.doctor}\n`;
+    if (rx.date) text += `📅 Date: ${fmtDate(rx.date)}\n`;
     if (rx.note) text += `📝 ${rx.note}\n`;
-  } else if (whos.length === 1) text += `👤 ${whos[0]} کی دوائیاں\n`;
+  } else if (whos.length === 1) text += `👤 ${whos[0]}'s medicines\n`;
+  if (opt && opt.days) text += `⏳ *${opt.days} ${opt.days === 1 ? 'DAY' : 'DAYS'}*\n`;
   text += '\n';
   list.forEach((m, i) => {
     text += `${i + 1}) *${m.name}*`;
     if (m.potency) text += ` ${m.potency}`;
-    if (m.form) text += ` (${m.form})`;
+    if (m.form) text += ` (${formEn(m.form)})`;
     if (m.company) text += ` — ${m.company}`;
     if (m.price !== '' && m.price != null) text += ` — ${fmtPrice(m.price)}`;
     text += '\n';
+    if (opt && opt.line) text += `   👉 ${opt.line(m.id)}\n`;
     if (m.who && whos.length > 1) text += `   👤 ${m.who}\n`;
-    if (m.date) text += `   📅 تاریخ: ${fmtDate(m.date)}\n`;
-    if (m.uses) text += `   علامات: ${m.uses}\n`;
-    if (m.note) text += `   طریقۂ استعمال: ${m.note}\n`;
+    if (m.date) text += `   📅 Date: ${fmtDate(m.date)}\n`;
+    if (m.uses) text += `   Uses: ${m.uses}\n`;
+    if (m.note) text += `   Directions: ${m.note}\n`;
   });
   const tot = list.reduce((s, m) => s + (Number(m.price) || 0), 0);
-  if (rx && tot) text += `\n💰 کل قیمت: ${fmtPrice(tot)}\n`;
+  if (rx && tot) text += `\n💰 Total price: ${fmtPrice(tot)}\n`;
   const pkt = { v: 1, m: packMeds(list) };
   if (rx) pkt.rx = { w: rx.who || '', dr: rx.doctor || '', d: rx.date || '', t: rx.note || '' };
   const link = location.origin + location.pathname + '#share=' + b64enc(JSON.stringify(pkt));
-  text += `\n📲 اپنی میڈیسن شیلف ایپ میں محفوظ کرنے کے لیے یہ لنک کھولیں:\n${link}`;
+  text += `\n📲 Open this link to save in your Medicine Record app:\n${link}`;
 
   try {
-    if (navigator.share) { await navigator.share({ title: 'میڈیسن شیلف', text }); toggleSelect(false); return; }
+    if (navigator.share) { await navigator.share({ title: 'Medicine Record', text }); toggleSelect(false); return; }
   } catch (e) { if (e && e.name === 'AbortError') return; }
   window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank');
   toggleSelect(false);
@@ -1955,7 +1992,7 @@ function checkIncoming() {
   try {
     const data = JSON.parse(b64dec(h.slice(7)));
     showReceived(unpackMeds(data.m || []), data.rx);
-  } catch (e) { toast('لنک درست نہیں'); }
+  } catch (e) { toast('Invalid link'); }
   history.replaceState(null, '', location.pathname);
 }
 function receiveFile(input) {
@@ -1968,20 +2005,20 @@ function receiveFile(input) {
       const d = JSON.parse(r.result);
       const arr = Array.isArray(d) ? d : (d.m || d.meds);
       showReceived(unpackMeds(arr || []));
-    } catch (e) { toast('یہ درست فائل نہیں'); }
+    } catch (e) { toast('This is not a valid file'); }
   };
   r.readAsText(f);
 }
 let receivedRx = null;
 function showReceived(list, rx) {
-  if (!list.length) { toast('کوئی دوائی نہیں ملی'); return; }
+  if (!list.length) { toast('No medicine found'); return; }
   received = list; receivedRx = rx || null;
   const whos = [...new Set(list.map(m => m.who).filter(Boolean))];
-  $('recvInfo').textContent = `${list.length} دوائیاں` + (rx ? ` — 📋 نسخہ${rx.dr ? ' ڈاکٹر ' + rx.dr : ''}${rx.d ? '، ' + fmtDate(rx.d) : ''}` : '');
+  $('recvInfo').textContent = `${list.length} medicines` + (rx ? ` — 📋 Prescription${rx.dr ? ' Dr ' + rx.dr : ''}${rx.d ? ', ' + fmtDate(rx.d) : ''}` : '');
   $('recvList').innerHTML = list.map(m =>
     `<div>💊 <b dir="auto">${esc(m.name)}</b>${m.company ? ' — ' + esc(m.company) : ''}${m.price !== '' ? ' — ' + fmtPrice(m.price) : ''}${m.who ? ' — 👤 ' + esc(m.who) : ''}${m.date ? ' — 📅 ' + fmtDate(m.date) : ''}</div>`).join('');
   $('recvWho').value = whos.length === 1 ? whos[0] : '';
-  $('recvWho').placeholder = whos.length > 1 ? 'خالی چھوڑیں تو ہر ایک اپنے نام سے محفوظ ہوگی' : 'مثلاً عبدالحفیظ';
+  $('recvWho').placeholder = whos.length > 1 ? 'Leave empty to save each one under its own name' : 'e.g. Abdul Hafeez';
   openBox('recvBox');
 }
 function saveReceived() {
@@ -2003,7 +2040,7 @@ function saveReceived() {
   persist(); received = null; closeBox('recvBox');
   if (who) curCat = who;
   render();
-  toast(`${added} نئی محفوظ${updated ? `، ${updated} تازہ` : ''}`);
+  toast(`${added} new saved${updated ? `, ${updated} updated` : ''}`);
 }
 function cancelReceived() { received = null; closeBox('recvBox'); }
 
@@ -2013,10 +2050,10 @@ function backup() {
   const a = document.createElement('a');
   const d = new Date();
   a.href = URL.createObjectURL(blob);
-  a.download = `medicine-shelf-${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}.json`;
+  a.download = `medicine-record-${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}.json`;
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 2000);
-  closeBox('menuBox'); toast('بیک اپ فائل محفوظ ہو گئی');
+  closeBox('menuBox'); toast('Backup file saved');
 }
 function restore(input) {
   const f = input.files[0];
@@ -2027,11 +2064,11 @@ function restore(input) {
       const data = JSON.parse(r.result);
       const arr = Array.isArray(data) ? data : data.meds;
       if (!Array.isArray(arr)) throw 0;
-      if (!confirm(`${arr.length} دوائیاں واپس لائی جائیں؟ موجودہ ریکارڈ بدل جائے گا۔`)) return;
+      if (!confirm(`${arr.length} medicines will be restored? The current records will be replaced.`)) return;
       meds = arr.filter(m => m && m.name).map(m => ({ ...m, id: m.id || newId() }));
       if (Array.isArray(data.rx)) rxs = data.rx;
-      persist(); render(); closeBox('menuBox'); toast('ریکارڈ واپس آ گیا');
-    } catch (e) { toast('یہ درست بیک اپ فائل نہیں'); }
+      persist(); render(); closeBox('menuBox'); toast('Records restored');
+    } catch (e) { toast('This is not a valid backup file'); }
     input.value = '';
   };
   r.readAsText(f);
@@ -2064,7 +2101,7 @@ load(); render(); checkIncoming();
 if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 
-// ---------- MS#031: crop editor ----------
+// ---------- MS#034: crop editor ----------
 let _cropCur = null;
 function cropClose() { if (_cropCur) _cropCur(null); }
 function cropImage(file) {
@@ -2149,8 +2186,8 @@ function cropImage(file) {
   });
 }
 
-// ---------- MS#031: home / navigation ----------
-const WHATS_NEW = ['New home page with search and voice search', 'Home and Back buttons on every page', 'Automatic update bar and this update card', 'Photo crop editor (Auto fit, Zoom in, Reset)'];
+// ---------- MS#034: home / navigation ----------
+const WHATS_NEW = ['Age and sex words removed everywhere', 'Prescription list, form and sheets now fit left to right', 'Header buttons and card stripe moved for English layout', 'Names in Urdu still work (auto direction)', 'Singular and plural fixed (1 medicine, 1 prescription)'];
 function navMark() { document.querySelectorAll('#bnav button').forEach(b => b.classList.toggle('on', b.dataset.t === curTab)); }
 function goInner() { document.body.classList.remove('home'); }
 function stopMedia() {
@@ -2195,7 +2232,7 @@ function renderHome() {
   row.innerHTML = list.length ? list.map(r => {
     const ms = window.rxMedsOf ? window.rxMedsOf(r) : [];
     const ph = r.photo || (ms.find(m => m.photo) || {}).photo || '';
-    return `<div class="lcard" onclick="goInner();setTab('rx');openRx('${r.id}')"><div class="ph" data-photo="${esc(ph)}">📋</div><div class="in"><b dir="auto">${esc(r.doctor || r.who || 'Prescription')}</b><span>📅 ${esc(fmtDate(r.date))}</span><br><span class="pill">${ms.length} medicines</span></div></div>`;
+    return `<div class="lcard" onclick="goInner();setTab('rx');openRx('${r.id}')"><div class="ph" data-photo="${esc(ph)}">📋</div><div class="in"><b dir="auto">${esc(r.doctor || r.who || 'Prescription')}</b><span>📅 ${esc(fmtDate(r.date))}</span><br><span class="pill">${ms.length} ${ms.length === 1 ? 'medicine' : 'medicines'}</span></div></div>`;
   }).join('') : '<div style="padding:10px;font-size:13px;color:#475569">No prescriptions yet</div>';
   row.querySelectorAll('.ph').forEach(el => { if (el.dataset.photo) Photos.url(el.dataset.photo).then(u => { if (u) el.innerHTML = `<img src="${u}" alt="">`; }).catch(() => {}); });
   homeSearch();
@@ -2211,7 +2248,7 @@ function addBk(o) {
 document.querySelectorAll('.overlay').forEach(addBk);
 new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(n => { if (n.nodeType === 1) { if (n.classList.contains('overlay')) addBk(n); n.querySelectorAll && n.querySelectorAll('.overlay').forEach(addBk); } }))).observe(document.body, { childList: true, subtree: true });
 
-// ---------- MS#031: update system ----------
+// ---------- MS#034: update system ----------
 function updOk() {
   try { localStorage.setItem('ms.lastVer', APP_VERSION); } catch (e) {}
   $('updCard').style.display = 'none';
@@ -2238,6 +2275,6 @@ $('hq') && renderHome();
 <script src="rx.js?v=030"></script>
 <script src="meddb.js"></script>
 <script src="drive.js"></script>
-<script src="https://pbtcodelabs-pbt.github.io/help/widget.js" data-app="MS" data-ver="MS#031" defer></script> <!-- 🆘 MS0511TH014: PBT Help Desk -->
+<script src="https://pbtcodelabs-pbt.github.io/help/widget.js" data-app="MS" data-ver="MS#036" defer></script> <!-- 🆘 MS0511TH014: PBT Help Desk -->
 </body>
 </html>
