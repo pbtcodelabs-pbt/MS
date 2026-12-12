@@ -659,7 +659,7 @@
   .rxlight { position: fixed; inset: 0; z-index: 40; background: rgba(0,0,0,.88); display: flex; align-items: center; justify-content: center; padding: 12px; }
   .rxlight img { max-width: 100%; max-height: 100%; object-fit: contain; }
   /* =====================================================================
-     MS#029 — نیا یکساں ڈیزائن (صرف UI/UX): ایک ہی رنگ، نرم سائے، گول کارڈ، کم جگہ
+     MS#031 — نیا یکساں ڈیزائن (صرف UI/UX): ایک ہی رنگ، نرم سائے، گول کارڈ، کم جگہ
      منطق، ڈیٹا، بٹنوں کے نام اور ان کے فنکشن بالکل وہی ہیں
      ===================================================================== */
   :root {
@@ -912,7 +912,7 @@
   .rxscanst.ok { background: #e6f7f3; border-color: #7fcbbf; color: var(--t-dark); }
   @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
 
-  /* MS#029: نسخے میں دنوں کا خانہ */
+  /* MS#031: نسخے میں دنوں کا خانہ */
   .rxdays { display: flex; flex-wrap: wrap; align-items: center; gap: calc(var(--u) * 10); margin-top: calc(var(--u) * 10); }
   .rxdays .dl { font-size: calc(var(--u) * 33); font-weight: bold; color: var(--t-dark); }
   .rxdays input { width: calc(var(--u) * 150); text-align: center; background: #fff; border: calc(var(--u) * 3) solid #9fd3cc; border-radius: calc(var(--u) * 20); font-size: calc(var(--u) * 38); font-weight: bold; padding: calc(var(--u) * 4) 0; font-family: system-ui, sans-serif; }
@@ -929,20 +929,135 @@
     #rxPrintArea td, #rxPrintArea th { border: 1px solid #777; padding: 3px 8px; text-align: right; font-size: 15px; vertical-align: top; }
     #rxPrintArea img { max-width: 100%; max-height: 360px; margin-top: 10px; }
   }
+
+/* MS#031: home, nav, update */
+#home,.bnav,.bk,#updBar,#updCard,.hback,#hsRes,.grpbar{font-family:Arial,Helvetica,sans-serif}
+#home{display:none;min-height:100vh;padding-bottom:30px;background:linear-gradient(#eef6ff,#f5faff);direction:ltr;text-align:left}
+body.home #home{display:block}
+body.home header,body.home main,body.home .fab,body.home .bnav,body.home .selbar{display:none!important}
+.tabs{display:none!important}
+main{padding-bottom:78px}
+.hhead{background:linear-gradient(135deg,#0f9d73,#0e6ea8);color:#fff;padding:14px 14px 38px;border-radius:0 0 30px 30px}
+.htop{display:flex;align-items:center;gap:10px}
+.hlogo{font-size:34px}
+.htit{flex:1;text-align:center}
+.htit b{display:block;font-size:19px;line-height:1.15}
+.htit small{font-size:12px;opacity:.9}
+.hmenu{background:rgba(255,255,255,.2);border:0;color:#fff;border-radius:12px;width:40px;height:40px;font-size:22px}
+.hsb{margin:12px 0 -58px;background:#fff;border-radius:26px;display:flex;align-items:center;gap:8px;padding:8px 12px;box-shadow:0 6px 16px rgba(0,0,0,.15)}
+.hsb input{flex:1;border:0;outline:0;font-size:15px;min-width:0;font-family:Arial,sans-serif;background:transparent}
+.hsb button{border:0;background:none;font-size:20px}
+.hbody{padding:16px 12px 0}
+#hsRes{background:#fff;border-radius:16px;padding:6px;margin-bottom:12px;box-shadow:0 4px 14px rgba(0,0,0,.1);display:none}
+#hsRes h4{margin:8px 8px 4px;font-size:13px;color:#0e6ea8}
+#hsRes div.hit{padding:9px 10px;border-bottom:1px solid #eef;font-size:14px}
+.t4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.t3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.tile{border:1px solid rgba(0,0,0,.08);border-radius:18px;padding:10px 4px;text-align:center;font-family:Arial,sans-serif;color:#1e293b;box-shadow:0 3px 8px rgba(0,0,0,.08)}
+.tile i{display:block;font-style:normal;font-size:30px}
+.tile b{display:block;font-size:12px;margin-top:4px}
+.tile small{display:block;font-size:10px;color:#475569;margin-top:2px}
+.t3 .tile{padding:16px 4px}.t3 .tile i{font-size:36px}.t3 .tile b{font-size:13px}
+.c1{background:linear-gradient(#e0efff,#fff)}.c2{background:linear-gradient(#c8f5c8,#f0fff0)}.c3{background:linear-gradient(#e6d6ff,#faf5ff)}.c4{background:linear-gradient(#ffe2b0,#fff8ec)}
+.c5{background:linear-gradient(#ffc2d8,#fff0f5)}.c6{background:linear-gradient(#b9dcff,#eef7ff)}.c7{background:linear-gradient(#c3f3c3,#f2fff2)}.c8{background:linear-gradient(#d9c4ff,#f6f0ff)}.c9{background:linear-gradient(#b5f0e6,#effffc)}.c10{background:linear-gradient(#ffd89b,#fff6e5)}
+.lat{margin-top:14px;background:linear-gradient(#d7f1fb,#eef9ff);border-radius:20px;padding:10px}
+.lath{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.lath b{background:#0b3d66;color:#fff;border-radius:16px;padding:6px 12px;font-size:14px}
+.lath button{border:0;background:#fff;border-radius:16px;padding:6px 12px;font-size:13px}
+.latrow{display:flex;gap:8px;overflow-x:auto}
+.lcard{flex:0 0 78%;background:#fff;border-radius:16px;padding:8px;display:flex;gap:8px;align-items:center}
+.lcard .ph{width:60px;height:70px;border-radius:8px;background:#e2e8f0;display:flex;align-items:center;justify-content:center;overflow:hidden;font-size:26px;flex:none}
+.lcard .ph img{width:100%;height:100%;object-fit:cover}
+.lcard .in{font-size:13px;min-width:0}.lcard .in b{display:block;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lcard .pill{display:inline-block;margin-top:4px;background:#dff7d6;border-radius:12px;padding:2px 10px;color:#166534;font-weight:700}
+.hban{margin-top:14px;background:linear-gradient(90deg,#d8f5c8,#f3ffd9);border-radius:18px;padding:16px;text-align:center;font-size:19px;font-weight:700;color:#166534}
+.bnav{position:fixed;bottom:0;left:0;right:0;z-index:15;background:#fff;display:flex;box-shadow:0 -3px 12px rgba(0,0,0,.12);padding-bottom:env(safe-area-inset-bottom,0)}
+.bnav button{flex:1;border:0;background:none;padding:7px 0 6px;font-size:11px;color:#64748b;font-family:Arial,sans-serif}
+.bnav button i{display:block;font-style:normal;font-size:20px}
+.bnav button.on{color:#0f766e;font-weight:700}
+body.home .bnav{display:none}
+.hback{background:rgba(255,255,255,.22);border:0;color:#fff;border-radius:10px;width:36px;height:34px;font-size:20px;margin-inline-end:8px}
+.bk{display:flex;justify-content:space-between;gap:8px;margin:-4px 0 8px;direction:ltr}
+.bk button{border:0;background:#e2e8f0;border-radius:14px;padding:7px 14px;font-size:14px;font-weight:700;font-family:Arial,sans-serif}
+.grpbar{display:flex;justify-content:flex-end;margin:2px 0 6px}
+.grpbar button{border:1px solid #0f766e;background:#fff;color:#0f766e;border-radius:14px;padding:4px 12px;font-size:12px}
+.grpbar button.on{background:#0f766e;color:#fff}
+.dhead{margin:10px 2px 4px;font-weight:700;color:#0e6ea8;font-family:Arial,sans-serif;font-size:14px}
+#updBar{position:fixed;top:0;left:0;right:0;height:4px;z-index:99;background:#cbd5e1;display:none;overflow:hidden}
+#updBar::after{content:"";position:absolute;top:0;height:100%;width:35%;background:#0f766e;animation:updm 1s linear infinite}
+@keyframes updm{from{left:-35%}to{left:100%}}
+#updCard{position:fixed;inset:0;z-index:100;background:rgba(15,23,42,.55);display:none;align-items:center;justify-content:center;padding:20px}
+#updCard .box{background:#fff;border-radius:22px;padding:20px;max-width:380px;width:100%;text-align:center;direction:ltr}
+#updCard .vv{font-size:22px;font-weight:700;margin:8px 0}
+#updCard .vv s{opacity:.4;font-weight:400}
+#updCard ul{text-align:left;font-size:14px;color:#334155;padding-left:20px}
+#updCard button{background:#0f766e;color:#fff;border:0;border-radius:14px;padding:10px 40px;font-size:16px;margin-top:8px}
+  /* MS#031: crop editor */
+  .cropov { position: fixed; inset: 0; z-index: 80; background: #0b1b1a; display: flex; flex-direction: column; font-family: Arial, sans-serif; touch-action: none; }
+  .crtop { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: calc(8px + env(safe-area-inset-top, 0px)) 10px 8px; color: #fff; font-size: 14px; }
+  .crtop button { background: rgba(255,255,255,.14); color: #fff; border: 0; border-radius: 8px; padding: 7px 11px; font: 13px Arial, sans-serif; }
+  .crstage { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; padding: 10px; }
+  .crwrap { position: relative; display: inline-block; line-height: 0; overflow: hidden; }
+  .crwrap img { display: block; max-width: calc(100vw - 20px); max-height: calc(100vh - 150px); max-height: calc(100dvh - 150px); user-select: none; -webkit-user-drag: none; }
+  .crbox { position: absolute; border: 2px solid #34d399; box-shadow: 0 0 0 9999px rgba(0,0,0,.6); cursor: move; touch-action: none; }
+  .crbox .h { position: absolute; width: 26px; height: 26px; background: #34d399; border: 2px solid #fff; border-radius: 50%; box-sizing: border-box; }
+  .crbox .tl { left: -13px; top: -13px; } .crbox .tr { right: -13px; top: -13px; } .crbox .bl { left: -13px; bottom: -13px; } .crbox .br { right: -13px; bottom: -13px; }
+  .crbox .t, .crbox .b { left: 50%; margin-left: -13px; width: 26px; height: 14px; border-radius: 7px; } .crbox .t { top: -8px; } .crbox .b { bottom: -8px; }
+  .crbox .l, .crbox .r { top: 50%; margin-top: -13px; width: 14px; height: 26px; border-radius: 7px; } .crbox .l { left: -8px; } .crbox .r { right: -8px; }
+  .crbar { display: flex; gap: 6px; padding: 8px 8px calc(10px + env(safe-area-inset-bottom, 0px)); }
+  .crbar button { flex: 1; background: rgba(255,255,255,.14); color: #fff; border: 0; border-radius: 8px; padding: 9px 2px; font: 12px Arial, sans-serif; }
+  .crbar .pri { background: #10b981; font-weight: bold; }
 </style>
 </head>
-<body>
+<body class="home">
+
+<div id="updBar"></div>
+<div id="updCard"><div class="box"><div style="font-size:34px">✅</div><div class="vv"><s id="updOld"></s> → <span id="updNew"></span></div><div><b>Version <span id="updNew2"></span> has been updated in this app</b></div><p style="margin:10px 0 2px;font-weight:700;text-align:left">What's new</p><ul id="updList"></ul><button onclick="updOk()">OK</button></div></div>
+
+<div id="home">
+  <div class="hhead">
+    <div class="htop"><button class="hmenu" onclick="openBox('menuBox')" aria-label="Menu">☰</button><div class="hlogo">💚</div>
+      <div class="htit"><b>Medical Prescription Manager</b><small>Your best health companion</small></div></div>
+    <div class="hsb"><span>🔍</span><input id="hq" type="search" dir="auto" placeholder="Search patient, doctor, medicine…" autocomplete="off" oninput="homeSearch()"><button onclick="homeMic()" aria-label="Voice search">🎤</button></div>
+  </div>
+  <div class="hbody">
+    <div id="hsRes"></div>
+    <div class="t4">
+      <button class="tile c1" onclick="goInner();openForm()"><i>💊</i><b>Single Medicine</b><small>Save one medicine</small></button>
+      <button class="tile c2" onclick="goInner();setTab('rx');openRxForm()"><i>📷</i><b>Save Prescription</b><small>By photo or manually</small></button>
+      <button class="tile c3" onclick="goInner();setTab('rx');openRxForm()"><i>💊</i><b>Multiple Medicines</b><small>All medicines of one prescription</small></button>
+      <button class="tile c4" onclick="byDate()"><i>🗓️</i><b>Prescriptions by Date</b><small>View by date</small></button>
+    </div>
+    <div class="lat"><div class="lath"><b>🕘 Latest Prescriptions</b><button onclick="goInner();setTab('rx')">View all</button></div><div class="latrow" id="latRow"></div></div>
+    <div class="t3">
+      <button class="tile c5" onclick="goInner();setTab('meds');$('q').focus()"><i>🔍</i><b>Find Medicine</b><small>Search by name</small></button>
+      <button class="tile c6" onclick="goInner();setTab('pt')"><i>👤</i><b>Find Patient</b><small>View patient prescriptions</small></button>
+      <button class="tile c7" onclick="goInner();setTab('dr')"><i>👨‍⚕️</i><b>Find Doctor</b><small>View doctor prescriptions</small></button>
+      <button class="tile c8" onclick="byDate()"><i>📅</i><b>By Date</b><small>View prescriptions</small></button>
+      <button class="tile c9" onclick="goInner();setTab('rx')"><i>💾</i><b>Saved Prescriptions</b><small>All your prescriptions</small></button>
+      <button class="tile c10" onclick="openBox('menuBox')"><i>⚙️</i><b>Settings</b><small>App settings</small></button>
+    </div>
+    <div class="hban">🩺 Stay healthy, stay happy 🌿</div>
+  </div>
+</div>
+<div class="bnav" id="bnav">
+  <button data-t="home" onclick="goHome()"><i>🏠</i>Home</button>
+  <button data-t="meds" onclick="setTab('meds')"><i>💊</i>Medicines</button>
+  <button data-t="rx" onclick="setTab('rx')"><i>📋</i>Prescriptions</button>
+  <button data-t="dr" onclick="setTab('dr')"><i>👨‍⚕️</i>Doctors</button>
+  <button data-t="pt" onclick="setTab('pt')"><i>👤</i>Patients</button>
+</div>
 
 <header>
   <div class="top">
-    <h1>💊 میڈیسن شیلف</h1>
+    <h1><button class="hback" onclick="goBack()" aria-label="Back">←</button>💊 میڈیسن شیلف</h1>
     <div class="hdrBtns">
       <button class="menu-btn" onclick="openHelpDesk()" title="PBT Help Desk"><span class="pbthd-sos" style="display:inline-flex;align-items:center;gap:4px;background:linear-gradient(#fde047,#facc15);color:#111;border-radius:999px;padding:2px 9px;font:800 12px/1.35 Arial,sans-serif;box-shadow:0 2px 0 #ca8a04;white-space:nowrap;vertical-align:middle;direction:ltr"><b style="background:#111;color:#facc15;border-radius:50%;width:15px;height:15px;display:inline-flex;align-items:center;justify-content:center;font-size:11px">?</b>Help Desk</span></button>
       <button class="menu-btn dchip warn" id="driveChip" onclick="openBox('menuBox')" aria-label="ڈرائیو"><svg class="dl" viewBox="0 0 87.3 78" xmlns="http://www.w3.org/2000/svg"><path d="m6.6 66.85 3.85 6.65c.8 1.4 1.95 2.5 3.3 3.3l13.75-23.8h-27.5c0 1.55.4 3.1 1.2 4.5z" fill="#0066da"/><path d="m43.65 25-13.75-23.8c-1.35.8-2.5 1.9-3.3 3.3l-25.4 44a9.06 9.06 0 0 0 -1.2 4.5h27.5z" fill="#00ac47"/><path d="m73.55 76.8c1.35-.8 2.5-1.9 3.3-3.3l1.6-2.75 7.65-13.25c.8-1.4 1.2-2.95 1.2-4.5h-27.502l5.852 11.5z" fill="#ea4335"/><path d="m43.65 25 13.75-23.8c-1.35-.8-2.9-1.2-4.5-1.2h-18.5c-1.6 0-3.15.45-4.5 1.2z" fill="#00832d"/><path d="m59.8 53h-32.3l-13.75 23.8c1.35.8 2.9 1.2 4.5 1.2h50.8c1.6 0 3.15-.45 4.5-1.2z" fill="#2684fc"/><path d="m73.4 26.5-12.7-22c-.8-1.4-1.95-2.5-3.3-3.3l-13.75 23.8 16.15 28h27.45c0-1.55-.4-3.1-1.2-4.5z" fill="#ffba00"/></svg><span class="lb">بیک اپ</span><span class="bd no">؟</span></button>
       <button class="menu-btn" onclick="openBox('menuBox')" aria-label="مینو">☰</button>
     </div>
   </div>
-  <div class="sub" style="display:flex;justify-content:space-between;align-items:center">دوائیوں کا مکمل ریکارڈ <span class="badge" id="homeVersionBadge">MS#029</span></div>
+  <div class="sub" style="display:flex;justify-content:space-between;align-items:center">دوائیوں کا مکمل ریکارڈ <span class="badge" id="homeVersionBadge">MS#031</span></div>
   <div class="search">
     <span>🔍</span>
     <input id="q" type="search" dir="auto" placeholder="دوائی، طاقت، نام، بیماری یا تاریخ لکھیں…" autocomplete="off" oninput="render()">
@@ -1096,7 +1211,7 @@
     <input type="file" id="restoreFile" accept=".json,application/json" style="display:none" onchange="restore(this)">
     <input type="file" id="recvFile" accept=".json,application/json" style="display:none" onchange="receiveFile(this)">
     <button id="btnDriveOff" hidden>🔌 ڈرائیو سے الگ کریں</button>
-    <p class="hint" style="text-align:center">ورژن <span class="num">MS#029</span> — ڈیٹا اسی فون میں محفوظ ہے، وقتاً فوقتاً بیک اپ بنا لیں</p>
+    <p class="hint" style="text-align:center">ورژن <span class="num">MS#031</span> — ڈیٹا اسی فون میں محفوظ ہے، وقتاً فوقتاً بیک اپ بنا لیں</p>
   </div>
 </div>
 
@@ -1113,7 +1228,7 @@
 <div class="toast" id="toast"></div>
 
 <script>
-const APP_VERSION = 'MS#029';
+const APP_VERSION = 'MS#031';
 const UPDATE_NOTE = 'نسخے کا نیا ڈیزائن: نسخے کی تصویر سے دوائیں خود پڑھ کر لگتی ہیں اور ہر دوا کا آن لائن چیک';
 const KEY = 'medicineShelf.v1';
 const KEY_BAK = 'medicineShelf.v1.bak';
@@ -1126,7 +1241,7 @@ let selected = new Set();
 let scanField = null;
 let received = null;
 let rxs = [];            // نسخے
-let curTab = 'meds';
+let curTab = 'home';
 const KEY_RX = 'medicineShelf.rx.v1';
 
 const $ = id => document.getElementById(id);
@@ -1251,7 +1366,7 @@ function renderCats() {
 function setCat(c) { curCat = c; render(); }
 
 function setTab(t) {
-  curTab = t;
+  curTab = t; document.body.classList.remove('home'); navMark();
   if (selMode) toggleSelect(false);
   $('tabMeds').classList.toggle('on', t === 'meds');
   $('tabRx').classList.toggle('on', t === 'rx');
@@ -1262,6 +1377,7 @@ function setTab(t) {
   render();
 }
 function render() {
+  if (curTab === 'home') { renderHome(); return; }
   if ((curTab === 'dr' || curTab === 'pt') && window.renderRec) { $('cats').innerHTML = ''; window.renderRec(curTab); return; }
   if (curTab === 'rx' && window.renderRx) { if (curCat && curCat !== '-' && !rxs.some(r => r.who === curCat)) curCat = ''; renderCats(); window.renderRx(); return; }
   $('selToggle').hidden = false;
@@ -1469,7 +1585,7 @@ async function showFormPhoto() {
 async function onPhotoPicked(input) {
   const f = input.files[0]; input.value = '';
   if (!f) return;
-  try { formPhoto.blob = await compressPhoto(f); formPhoto.removed = false; showFormPhoto(); }
+  try { const cb = await cropImage(f); if (!cb) return; formPhoto.blob = cb; formPhoto.removed = false; showFormPhoto(); }
   catch (e) { toast('تصویر نہیں کھل سکی'); }
 }
 function removeFormPhoto() { formPhoto.blob = null; formPhoto.removed = true; showFormPhoto(); }
@@ -1493,7 +1609,7 @@ async function onViewerPhoto(input) {
   const m = meds.find(x => x.id === viewMedId);
   if (!f || !m) return;
   try {
-    const blob = await compressPhoto(f);
+    const blob = await cropImage(f); if (!blob) return;
     const pid = 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
     await Photos.put(pid, blob);
     if (m.photo) Photos.del(m.photo);
@@ -1617,9 +1733,10 @@ async function runOCR(file, onProg) {
   return { text: results.map(d => d.text || '').join('\n'), names: names.slice(0, 6) };
 }
 async function onScanImage(input) {
-  const f = input.files[0];
+  let f = input.files[0];
   input.value = '';
   if (!f) return;
+  if (scanMode !== 'search') { const cb = await cropImage(f); if (!cb) return; f = new File([cb], 'crop.jpg', { type: 'image/jpeg' }); }
   scanRes = null; scanPhotoBlob = null;
   const search = scanMode === 'search';
   $('scanTitle').textContent = search ? '🔎 اسکین سے تلاش' : '📷 دوائی اسکین';
@@ -1946,10 +2063,181 @@ window.MS_HOST = {
 load(); render(); checkIncoming();
 if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+
+// ---------- MS#031: crop editor ----------
+let _cropCur = null;
+function cropClose() { if (_cropCur) _cropCur(null); }
+function cropImage(file) {
+  return new Promise(resolve => {
+    const url = URL.createObjectURL(file), img = new Image();
+    img.onerror = () => { URL.revokeObjectURL(url); toast('Photo could not be opened'); resolve(null); };
+    img.onload = () => {
+      const o = document.createElement('div'); o.className = 'cropov'; o.dir = 'ltr';
+      o.innerHTML = '<div class="crtop"><button type="button" data-a="back">← Back</button><b>Crop photo</b><button type="button" data-a="home">🏠 Home</button></div>'
+        + '<div class="crstage"><div class="crwrap"><img alt=""><div class="crbox">'
+        + ['tl', 'tr', 'bl', 'br', 't', 'b', 'l', 'r'].map(h => '<i class="h ' + h + '" data-h="' + h + '"></i>').join('')
+        + '</div></div></div>'
+        + '<div class="crbar"><button type="button" data-a="auto">Auto fit</button><button type="button" data-a="zoom">Zoom in</button><button type="button" data-a="reset">Reset</button><button type="button" data-a="full">Keep full photo</button><button type="button" data-a="ok" class="pri">Crop &amp; use</button></div>';
+      document.body.appendChild(o);
+      const im = o.querySelector('img'), wrap = o.querySelector('.crwrap'), box = o.querySelector('.crbox');
+      im.src = url;
+      let r = { x: .05, y: .05, w: .9, h: .9 };
+      const MIN = .08;
+      const draw = () => { box.style.left = r.x * 100 + '%'; box.style.top = r.y * 100 + '%'; box.style.width = r.w * 100 + '%'; box.style.height = r.h * 100 + '%'; };
+      const clamp = () => { r.w = Math.min(1, Math.max(MIN, r.w)); r.h = Math.min(1, Math.max(MIN, r.h)); r.x = Math.min(1 - r.w, Math.max(0, r.x)); r.y = Math.min(1 - r.h, Math.max(0, r.y)); };
+      draw();
+      const done = v => { _cropCur = null; o.remove(); URL.revokeObjectURL(url); resolve(v); };
+      _cropCur = done;
+      const out = (full) => new Promise(res => {
+        const q = full ? { x: 0, y: 0, w: 1, h: 1 } : r;
+        const sw = img.naturalWidth * q.w, sh = img.naturalHeight * q.h, k = Math.min(1, 1800 / Math.max(sw, sh));
+        const c = document.createElement('canvas'); c.width = Math.max(1, Math.round(sw * k)); c.height = Math.max(1, Math.round(sh * k));
+        c.getContext('2d').drawImage(img, img.naturalWidth * q.x, img.naturalHeight * q.y, sw, sh, 0, 0, c.width, c.height);
+        c.toBlob(b => res(b), 'image/jpeg', .9);
+      });
+      const auto = () => {
+        const s = Math.min(1, 240 / Math.max(img.naturalWidth, img.naturalHeight)), W = Math.max(8, Math.round(img.naturalWidth * s)), H = Math.max(8, Math.round(img.naturalHeight * s));
+        const c = document.createElement('canvas'); c.width = W; c.height = H;
+        const g = c.getContext('2d'); g.drawImage(img, 0, 0, W, H);
+        const d = g.getImageData(0, 0, W, H).data, px = (x, y) => { const i = (y * W + x) * 4; return [d[i], d[i + 1], d[i + 2]]; };
+        const e = [], bw = Math.max(1, Math.round(Math.min(W, H) * .03));
+        for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (x < bw || y < bw || x >= W - bw || y >= H - bw) e.push(px(x, y));
+        const med = i => { const a = e.map(p => p[i]).sort((m, n) => m - n); return a[a.length >> 1]; };
+        const bg = [med(0), med(1), med(2)];
+        const rows = new Array(H).fill(0), cols = new Array(W).fill(0);
+        for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const p = px(x, y); if (Math.abs(p[0] - bg[0]) + Math.abs(p[1] - bg[1]) + Math.abs(p[2] - bg[2]) > 70) { rows[y]++; cols[x]++; } }
+        const first = (a, n) => { const t = Math.max(2, n * .03); let i = 0; while (i < a.length && a[i] < t) i++; return i; };
+        const last = (a, n) => { const t = Math.max(2, n * .03); let i = a.length - 1; while (i >= 0 && a[i] < t) i--; return i; };
+        const x0 = first(cols, H), x1 = last(cols, H), y0 = first(rows, W), y1 = last(rows, W);
+        if (x1 - x0 < W * .1 || y1 - y0 < H * .1) { toast('Could not find the box — drag the corners'); return; }
+        const pd = .015;
+        r = { x: x0 / W - pd, y: y0 / H - pd, w: (x1 - x0 + 1) / W + 2 * pd, h: (y1 - y0 + 1) / H + 2 * pd };
+        clamp(); draw();
+      };
+      let drag = null;
+      box.addEventListener('pointerdown', ev => {
+        const h = ev.target.dataset && ev.target.dataset.h || 'move';
+        drag = { h, sx: ev.clientX, sy: ev.clientY, r: { ...r } };
+        try { box.setPointerCapture(ev.pointerId); } catch (e) {}
+        ev.preventDefault();
+      });
+      box.addEventListener('pointermove', ev => {
+        if (!drag) return;
+        const b = wrap.getBoundingClientRect(), dx = (ev.clientX - drag.sx) / b.width, dy = (ev.clientY - drag.sy) / b.height, s = drag.r, h = drag.h;
+        if (h === 'move') { r = { ...s, x: Math.min(1 - s.w, Math.max(0, s.x + dx)), y: Math.min(1 - s.h, Math.max(0, s.y + dy)) }; draw(); return; }
+        let x0 = s.x, y0 = s.y, x1 = s.x + s.w, y1 = s.y + s.h;
+        if (h.includes('l')) x0 = Math.min(x1 - MIN, Math.max(0, s.x + dx));
+        if (h.includes('r')) x1 = Math.max(x0 + MIN, Math.min(1, s.x + s.w + dx));
+        if (h.includes('t')) y0 = Math.min(y1 - MIN, Math.max(0, s.y + dy));
+        if (h.includes('b')) y1 = Math.max(y0 + MIN, Math.min(1, s.y + s.h + dy));
+        r = { x: x0, y: y0, w: x1 - x0, h: y1 - y0 }; draw();
+      });
+      const up = () => { drag = null; };
+      box.addEventListener('pointerup', up); box.addEventListener('pointercancel', up);
+      o.addEventListener('click', async ev => {
+        const a = ev.target.dataset && ev.target.dataset.a; if (!a) return;
+        if (a === 'back') done(null);
+        else if (a === 'home') { done(null); goHome(); }
+        else if (a === 'auto') auto();
+        else if (a === 'zoom') { const cx = r.x + r.w / 2, cy = r.y + r.h / 2; r.w = Math.max(MIN, r.w * .85); r.h = Math.max(MIN, r.h * .85); r.x = cx - r.w / 2; r.y = cy - r.h / 2; clamp(); draw(); }
+        else if (a === 'reset') { r = { x: .05, y: .05, w: .9, h: .9 }; draw(); }
+        else if (a === 'full') { const b = await out(true); done(b); }
+        else if (a === 'ok') { const b = await out(false); done(b); }
+      });
+    };
+    img.src = url;
+  });
+}
+
+// ---------- MS#031: home / navigation ----------
+const WHATS_NEW = ['New home page with search and voice search', 'Home and Back buttons on every page', 'Automatic update bar and this update card', 'Photo crop editor (Auto fit, Zoom in, Reset)'];
+function navMark() { document.querySelectorAll('#bnav button').forEach(b => b.classList.toggle('on', b.dataset.t === curTab)); }
+function goInner() { document.body.classList.remove('home'); }
+function stopMedia() {
+  document.querySelectorAll('video').forEach(v => { try { v.srcObject && v.srcObject.getTracks().forEach(t => t.stop()); v.srcObject = null; } catch (e) {} });
+  ['rxCamClose', 'cropClose'].forEach(f => { try { window[f] && window[f](); } catch (e) {} });
+}
+function goHome() {
+  document.querySelectorAll('.overlay.show').forEach(o => o.classList.remove('show'));
+  stopMedia();
+  try { if (selMode) toggleSelect(false); } catch (e) {}
+  $('q').value = ''; $('hq').value = ''; curCat = ''; window.rxGroup = false;
+  curTab = 'home'; document.body.classList.add('home'); navMark();
+  renderHome(); window.scrollTo(0, 0);
+}
+function goBack() {
+  const o = [...document.querySelectorAll('.overlay.show')].pop();
+  if (o) { o.classList.remove('show'); return; }
+  goHome();
+}
+function byDate() { goInner(); window.rxGroup = true; setTab('rx'); }
+function hasWords(words, hay) { const h = norm(hay); return words.every(w => h.includes(w)); }
+function homeSearch() {
+  const raw = $('hq').value.trim(), box = $('hsRes');
+  if (!raw) { box.style.display = 'none'; box.innerHTML = ''; return; }
+  const words = raw.split(/\s+/).map(norm).filter(Boolean);
+  const rr = rxs.filter(r => hasWords(words, [r.who, r.doctor, r.clinic, r.note, r.date, fmtDate(r.date), ...(window.rxMedsOf ? window.rxMedsOf(r).map(m => m.name) : [])].join(' '))).slice(0, 8);
+  const mm = meds.filter(m => hasWords(words, [m.name, m.company, m.potency, m.uses, m.who].join(' '))).slice(0, 8);
+  box.style.display = 'block';
+  box.innerHTML = (rr.length ? '<h4>Prescriptions</h4>' + rr.map(r => `<div class="hit" dir="auto" onclick="goInner();setTab('rx');openRx('${r.id}')">📋 ${esc(r.who || 'Prescription')}${r.doctor ? ' — ' + esc(r.doctor) : ''} <small>${esc(fmtDate(r.date))}</small></div>`).join('') : '')
+    + (mm.length ? '<h4>Medicines</h4>' + mm.map(m => `<div class="hit" dir="auto" onclick="$('q').value=this.dataset.n;goInner();setTab('meds')" data-n="${esc(m.name)}">💊 ${esc(m.name)} <small>${esc(m.potency || '')}</small></div>`).join('') : '')
+    + (!rr.length && !mm.length ? '<div class="hit">No results found</div>' : '');
+}
+function homeMic() {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) { toast('Voice search is not supported on this device'); return; }
+  const r = new SR(); r.lang = 'en-US'; r.onresult = e => { $('hq').value = e.results[0][0].transcript; homeSearch(); };
+  r.onerror = () => toast('Could not hear you'); try { r.start(); } catch (e) {}
+}
+function renderHome() {
+  const list = rxs.slice().sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')) || (b.created || 0) - (a.created || 0)).slice(0, 8);
+  const row = $('latRow');
+  row.innerHTML = list.length ? list.map(r => {
+    const ms = window.rxMedsOf ? window.rxMedsOf(r) : [];
+    const ph = r.photo || (ms.find(m => m.photo) || {}).photo || '';
+    return `<div class="lcard" onclick="goInner();setTab('rx');openRx('${r.id}')"><div class="ph" data-photo="${esc(ph)}">📋</div><div class="in"><b dir="auto">${esc(r.doctor || r.who || 'Prescription')}</b><span>📅 ${esc(fmtDate(r.date))}</span><br><span class="pill">${ms.length} medicines</span></div></div>`;
+  }).join('') : '<div style="padding:10px;font-size:13px;color:#475569">No prescriptions yet</div>';
+  row.querySelectorAll('.ph').forEach(el => { if (el.dataset.photo) Photos.url(el.dataset.photo).then(u => { if (u) el.innerHTML = `<img src="${u}" alt="">`; }).catch(() => {}); });
+  homeSearch();
+}
+// Back / Home strip on every sheet
+function addBk(o) {
+  const sh = o.querySelector(':scope > .sheet'); if (!sh || sh.querySelector(':scope > .bk')) return;
+  const d = document.createElement('div'); d.className = 'bk';
+  d.innerHTML = '<button type="button">← Back</button><button type="button">🏠 Home</button>';
+  d.children[0].onclick = () => o.classList.remove('show'); d.children[1].onclick = goHome;
+  sh.insertBefore(d, sh.firstChild);
+}
+document.querySelectorAll('.overlay').forEach(addBk);
+new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(n => { if (n.nodeType === 1) { if (n.classList.contains('overlay')) addBk(n); n.querySelectorAll && n.querySelectorAll('.overlay').forEach(addBk); } }))).observe(document.body, { childList: true, subtree: true });
+
+// ---------- MS#031: update system ----------
+function updOk() {
+  try { localStorage.setItem('ms.lastVer', APP_VERSION); } catch (e) {}
+  $('updCard').style.display = 'none';
+}
+(function () {
+  let prev = null; try { prev = localStorage.getItem('ms.lastVer'); } catch (e) {}
+  if (!prev) { try { localStorage.setItem('ms.lastVer', APP_VERSION); } catch (e) {} }
+  else if (prev !== APP_VERSION) {
+    $('updOld').textContent = prev; $('updNew').textContent = APP_VERSION; $('updNew2').textContent = APP_VERSION;
+    $('updList').innerHTML = WHATS_NEW.map(x => `<li>${x}</li>`).join('');
+    $('updCard').style.display = 'flex';
+  }
+  if (!('serviceWorker' in navigator)) return;
+  const had = !!navigator.serviceWorker.controller; let done = false;
+  const bar = () => { $('updBar').style.display = 'block'; };
+  navigator.serviceWorker.getRegistration().then(r => { if (r) r.addEventListener('updatefound', bar); }).catch(() => {});
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (!had || done) return; done = true; bar();
+    const t = setInterval(() => { if (!document.querySelector('.overlay.show')) { clearInterval(t); location.reload(); } }, 500);
+  });
+})();
+$('hq') && renderHome();
 </script>
-<script src="rx.js?v=029"></script>
+<script src="rx.js?v=030"></script>
 <script src="meddb.js"></script>
 <script src="drive.js"></script>
-<script src="https://pbtcodelabs-pbt.github.io/help/widget.js" data-app="MS" data-ver="MS#029" defer></script> <!-- 🆘 MS0511TH014: PBT Help Desk -->
+<script src="https://pbtcodelabs-pbt.github.io/help/widget.js" data-app="MS" data-ver="MS#031" defer></script> <!-- 🆘 MS0511TH014: PBT Help Desk -->
 </body>
 </html>

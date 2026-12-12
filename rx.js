@@ -69,7 +69,7 @@
           <b>نسخے کی تصویر لیں</b>
           <div class="sb">کیمرے سے پورا نسخہ اسکین کریں</div>
           <div class="rxtools">
-            <button type="button" class="rxtool" onclick="rxSoon('کراپ')"><svg class="i"><use href="#rx-crop"/></svg><span>کراپ</span></button>
+            <button type="button" class="rxtool" onclick="rxCropPhoto()"><svg class="i"><use href="#rx-crop"/></svg><span>کراپ</span></button>
             <button type="button" class="rxtool" onclick="rxZoomView()"><svg class="i"><use href="#rx-search"/></svg><span>زوم</span></button>
             <button type="button" class="rxtool sun" onclick="rxSoon('روشنی (لائٹ)')"><svg class="i"><use href="#rx-sun"/></svg><span>روشنی<br>(لائٹ)</span></button>
           </div>
@@ -187,6 +187,15 @@
     return list.sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')) || (b.created || 0) - (a.created || 0));
   }
 
+  window.rxJoin = function (list, cards) {
+    const g = !!window.rxGroup;
+    let h = `<div class="grpbar"><button class="${g ? 'on' : ''}" onclick="window.rxGroup=!window.rxGroup;renderRx()">Group by date</button></div>`;
+    if (!g) return h + cards.join('');
+    let last = null;
+    list.forEach((r, i) => { const d = r.date || ''; if (d !== last) { h += `<div class="dhead">📅 ${d ? fmtDate(d) : 'No date'}</div>`; last = d; } h += cards[i]; });
+    return h;
+  };
+  window.rxMedsOf = r => rxMeds(r);
   window.renderRx = function () {
     const raw = $('q').value.trim();
     $('clearBtn').style.display = raw ? 'block' : 'none';
@@ -202,7 +211,7 @@
         : `<div class="empty"><div class="big">📋</div>ابھی کوئی نسخہ نہیں<br>ڈاکٹر نے جو دوائیاں اکٹھی دیں، انہیں ایک نسخے میں رکھیں<br>نیچے <b>+</b> دبا کر نیا نسخہ بنائیں</div>`;
       return;
     }
-    box.innerHTML = list.map(r => {
+    const _cards = list.map(r => {
       const ms = rxMeds(r), tot = rxTotal(ms);
       const thumbs = ms.slice(0, 5).map(m => `<span class="rxt ${m.photo ? 'has' : ''}" data-photo="${m.photo || ''}">💊</span>`).join('');
       return `<div class="rxcard" onclick="openRx('${r.id}')">
@@ -215,7 +224,8 @@
         <div class="rxmn" dir="auto">${ms.map(m => hl(m.name, raw)).join(' • ')}</div>
         <div class="rxthumbs">${thumbs}</div>
       </div>`;
-    }).join('');
+    });
+    box.innerHTML = window.rxJoin(list, _cards);
     fillThumbs(box);
   };
 
@@ -824,6 +834,13 @@
     const el = document.querySelector('#rMeds .rmrow:last-child [data-k="name"]');
     if (el) { el.scrollIntoView({ block: 'center', behavior: 'smooth' }); if (!row.name) el.focus(); }
     toast(row.name ? '✔ دوائی کی معلومات لگ گئیں — غلط ہو تو درست کر لیں' : 'لکھائی نہیں پڑھی گئی — دوائی کا نام خود لکھیں');
+  };
+  window.rxCropPhoto = async () => {
+    let src = rxPh.blob;
+    if (!src && rxPh.id && !rxPh.removed) { try { const u = await Photos.url(rxPh.id); src = await (await fetch(u)).blob(); } catch (e) {} }
+    if (!src) { toast('Take the prescription photo first'); return; }
+    const cb = await cropImage(src); if (!cb) return;
+    rxPh.blob = cb; rxPh.removed = false; showRxPhoto();
   };
   window.rxSoon = what => toast(what + ' — یہ سہولت جلد شامل ہو گی');
   window.rxThumbTap = () => { const b = $('rxPhBox'); if (b.querySelector('img')) rxPicOpen(b); else rxCam(rxPhotoPick, 'rxPhCam'); };
